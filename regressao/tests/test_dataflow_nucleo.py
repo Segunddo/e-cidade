@@ -1,0 +1,75 @@
+"""Nucleo generico do rastreio diferencial (regressao/dataflow): nada aqui conhece o e-Cidade, o PHP ou o Docker.
+
+Prova que alinhar dois rastros e achar a primeira divergencia que nao reconverge funciona so com a `Politica` injetada.
+"""
+from regressao.dataflow import Divergencia, Evento, Politica, alinha, classifica
+
+
+def v(r, t="int"):
+    return {"t": t, "r": str(r), "h": "h" + str(r)}
+
+
+def ev(seq, sonda, linha, tipo, nome, valor=None, arq="a.x"):
+    return Evento(seq=seq, sonda=sonda, arquivo=arq, linha=linha, tipo=tipo, nome=nome, valor=valor)
+
+
+OK = (200, b"ok")
+RUIM = (500, b"erro")
+
+
+def test_rastros_iguais_sao_identicos_sem_politica_nenhuma():
+    t = [ev(1, 1, 3, "a", "x", v(1)), ev(2, 2, 4, "a", "y", v(2))]
+    assert classifica(t, list(t), list(t), OK, OK).veredito == "IDENTICO"
+
+
+def test_primeira_divergencia_que_nao_reconverge_e_a_causa():
+    ref = [ev(1, 1, 3, "a", "x", v(1)), ev(2, 2, 4, "a", "y", v(2)), ev(3, 3, 5, "a", "z", v(3))]
+    alvo = [ev(1, 1, 3, "a", "x", v(1)), ev(2, 2, 4, "a", "y", v(99)), ev(3, 3, 5, "a", "z", v(98))]
+    r = classifica(ref, alvo, list(ref), OK, RUIM)
+    assert r.veredito == "DIVERGE-CAUSAL" and (r.causal.linha, r.causal.nome) == (4, "y")
+
+
+def test_politica_normaliza_o_que_so_difere_por_volatil():
+    # a politica do projeto diz que "ts=<n>" e volatil: sem ela e divergencia, com ela e igual
+    ref = [ev(1, 1, 3, "a", "x", {"t": "string", "r": "ts=111"})]
+    alvo = [ev(1, 1, 3, "a", "x", {"t": "string", "r": "ts=222"})]
+    sem = Politica()
+    com = Politica(normaliza_valor=lambda b: b.split(b"=")[0])
+    assert [d.nome for d in alinha(ref, alvo, sem)] == ["x"]
+    assert alinha(ref, alvo, com) == []
+
+
+def test_politica_marca_infraestrutura_e_ela_nao_vira_causa():
+    # divergencia so em arquivo de infraestrutura, resposta diferente, sem excecao: INCONCLUSIVO, nunca causa
+    ref = [ev(1, 1, 3, "a", "boot", v(1), arq="infra/boot.x")]
+    alvo = [ev(1, 1, 3, "a", "boot", v(2), arq="infra/boot.x")]
+    sem = classifica(ref, alvo, list(ref), OK, RUIM, politica=Politica())
+    com = classifica(ref, alvo, list(ref), OK, RUIM, politica=Politica(prefixos_infra=("infra/",)))
+    assert sem.veredito == "DIVERGE-CAUSAL" and com.veredito == "INCONCLUSIVO"
+
+
+def test_politica_normaliza_o_corpo_da_resposta():
+    ref = [ev(1, 1, 3, "a", "x", v(1))]
+    alvo = [ev(1, 1, 3, "a", "x", v(2))]
+    corpo_a, corpo_b = (200, b"porta=80"), (200, b"porta=81")
+    assert classifica(ref, alvo, list(ref), corpo_a, corpo_b).veredito == "DIVERGE-CAUSAL"
+    pol = Politica(normaliza_corpo=lambda b: b.split(b"=")[0])
+    assert classifica(ref, alvo, list(ref), corpo_a, corpo_b, politica=pol).veredito == "DIVERGE-RECONVERGENTE"
+
+
+def test_aviso_informativo_vem_da_politica():
+    d = Divergencia(0, 0, "a.x", 1, "w", "deprecated", None, None, "so_alvo")
+    assert Politica().comportamental(d) is True
+    assert Politica(avisos_informativos=frozenset({"deprecated"})).comportamental(d) is False
+
+
+def test_o_nucleo_nao_importa_nada_do_projeto():
+    # o que faz o nucleo reutilizavel: nenhum import de regressao.rastro/nucleo/php/laravel/... so de regressao.dataflow
+    import ast
+    from pathlib import Path
+    pasta = Path(__file__).resolve().parent.parent / "dataflow"
+    for arq in pasta.glob("*.py"):
+        for no in ast.walk(ast.parse(arq.read_text(encoding="utf-8"))):
+            modulos = [no.module] if isinstance(no, ast.ImportFrom) and no.module else                       [a.name for a in no.names] if isinstance(no, ast.Import) else []
+            for m in modulos:
+                assert not m.startswith("regressao.") or m.startswith("regressao.dataflow"), f"{arq.name} importa {m}"

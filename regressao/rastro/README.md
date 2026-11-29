@@ -3,6 +3,9 @@
 Acompanha o dado do inicio ao fim de uma requisicao no PHP 7.4 (referencia) e no PHP 8.5 (alvo) e diz **em que linha o dado
 se separou**. A bateria (`regressao/php/bateria.py`) diz *qual tela* diverge; o rastreador diz *onde* e *por que*.
 
+**O algoritmo (alinhar, achar a causa, montar a cadeia) e generico e mora em `regressao/dataflow/`** (veja o README de la): este
+diretorio e so o e-Cidade em volta dele (sondas, Xdebug, vhost, politica em `politica.py`). Para outra migracao, reuse o nucleo.
+
 Especificacao: `docs/superpowers/specs/2026-11-27-rastreador-fluxo-dados-design.md`. Plano: `docs/superpowers/plans/2026-11-27-rastreador-fluxo-dados.md`.
 
 ## Regra de decisao
