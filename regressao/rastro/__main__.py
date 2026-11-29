@@ -158,7 +158,11 @@ def _instrumenta(forcar: bool = False) -> int:
     """Instrumenta a arvore montada (incremental: so reprocessa o que mudou) e religa o vhost nos dois contêineres."""
     from regressao.rastro.instrumenta import instrumenta_arvore
     raiz = raiz_montada()
-    res = instrumenta_arvore(raiz, raiz / "tmp" / "ecidade-rastro", forcar=forcar)
+    from regressao.rastro import projeto
+    from regressao.rastro.instrumenta import ESTADO
+    nome = projeto.atual().nome
+    estado = ESTADO if nome == "e-cidade" else ESTADO.with_name(f"manifesto-{nome}.json")     # um manifesto (cache) por projeto
+    res = instrumenta_arvore(raiz, raiz / "tmp" / "ecidade-rastro", forcar=forcar, estado=estado)
     print(res)
     c = containers_do_ambiente()
     for n in (c.ref, c.php_novo):
@@ -182,6 +186,8 @@ def analisa(telas: list[str], saida: Path, instrumentar: bool = True) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="python -m regressao.rastro", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--projeto", metavar="modulo:NOME",
+                   help="outro projeto PHP em vez do e-Cidade: um `Projeto` (regressao/rastro/projeto.py) exportado por um modulo importavel")
     sub = p.add_subparsers(dest="cmd", required=True)
     i = sub.add_parser("instrumenta"); i.add_argument("--forcar", action="store_true")
     e = sub.add_parser("equivalencia"); e.add_argument("--amostra", type=int, default=200)
@@ -213,6 +219,9 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--backend", choices=("sondas", "xdebug"), default="sondas",
                    help="sondas = arvore instrumentada (padrao); xdebug = trace do Xdebug, sem instrumentar nada")
     a = p.parse_args(argv)
+    if a.projeto:
+        from regressao.rastro import projeto
+        projeto.usar(projeto.carrega(a.projeto))
 
     if a.cmd == "instrumenta":
         return _instrumenta(a.forcar)
