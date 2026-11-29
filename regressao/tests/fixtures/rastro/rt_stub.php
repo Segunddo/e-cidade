@@ -7,3 +7,4 @@ function __rt_r($id, $v) { return $v; }
 function __rt_x($id, $e) {}
 function __rt_v($id, $nome, $valor) { return $valor; }
 function __rt_q($id, $nome, $r) { return $r; }
+function __rt_w($id, $nome) {}

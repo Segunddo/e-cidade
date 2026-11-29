@@ -161,6 +161,9 @@ final class Sondas extends NodeVisitorAbstract
         } elseif ($n instanceof Stmt\Catch_ && $n->var instanceof Expr\Variable && is_string($n->var->name) && $n->stmts) {
             $this->catchSonda($n);
         }
+        if ($n instanceof Stmt\Case_) {
+            $this->casoSonda($n);
+        }
         if ($n instanceof Expr\Assign || $n instanceof Expr\AssignOp) {
             $this->atribuicaoExpr($n);
         } elseif ($n instanceof Expr\BinaryOp\Equal || $n instanceof Expr\BinaryOp\NotEqual) {
@@ -263,6 +266,24 @@ final class Sondas extends NodeVisitorAbstract
         $txt = $this->texto($n, 80);
         $id = $this->registra('compara', $n->getStartLine(), $txt, $this->variaveis($n));
         $this->abre($n, '__rt_q', ",'" . $this->literal($txt) . "'", $id);
+    }
+
+    /**
+     * Entrada num `case`/`default`. O `switch` compara com `==`: `switch (0) { case 'a': }` casa no 7.4 e nao casa no 8.x, e a unica
+     * diferenca visivel e QUAL case roda. A sonda fica logo depois do `:` do rotulo (vale tambem para case vazio que cai no seguinte).
+     */
+    private function casoSonda(Stmt\Case_ $n): void
+    {
+        $de = $n->cond !== null ? (int) $n->cond->getAttribute('endTokenPos') : (int) $n->getAttribute('startTokenPos');
+        for ($i = $de + 1, $max = count($this->tokens); $i < $max; $i++) {
+            $tid = $this->tokenId($i);
+            if ($tid === ':' || $tid === ';') {
+                $nome = $n->cond !== null ? 'case ' . $this->texto($n->cond, 50) : 'default';
+                $id = $this->registra('ramo', $n->getStartLine(), $nome, $n->cond !== null ? $this->variaveis($n->cond) : []);
+                $this->emenda($this->tokPos[$i] + 1, self::M . '__rt_w(' . $id . ",'" . $this->literal($nome) . "');" . self::M);
+                return;
+            }
+        }
     }
 
     private function chamada(Expr\FuncCall $n): void

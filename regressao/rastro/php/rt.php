@@ -270,6 +270,12 @@ function __rt_q($id, $nome, $r)
     return $r;
 }
 
+/** Entrada num case/default de um switch (o `switch` compara frouxo: qual case roda pode mudar entre versoes). */
+function __rt_w($id, $nome)
+{
+    if (RtRastro::$on) { RtRastro::evento('b', $id, $nome, array('t' => 'case', 'r' => $nome)); }
+}
+
 function __rt_c($id, $fn, $args, $ret)
 {
     if (RtRastro::$on) {

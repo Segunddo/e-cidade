@@ -208,6 +208,21 @@ def test_rt_real_grava_o_valor_atribuido_e_o_resultado_da_comparacao_nos_dois_la
     assert len(q74) == 6 and mudou == [23, 24, 25, 28], (q74, q85)
 
 
+def test_cada_case_do_switch_ganha_sonda_de_entrada(amb):
+    mapa = json.loads(amb["mapas"]["atribuicoes.php.json"])
+    casos = {v["nome"] for v in mapa.values() if v["tipo"] == "ramo" and v["nome"].startswith(("case ", "default"))}
+    assert {"case 'a'", "case 'b'", "case 'c'", "default"} <= casos, casos
+
+
+def test_rt_real_mostra_qual_case_rodou_e_ele_muda_entre_as_versoes(amb):
+    # disp(0): `0 == 'a'` e true no 7.4 (entra em `case 'a'`) e false no 8.x (cai no `default`); nenhuma outra sonda ve isto
+    def entrou(ev):
+        return [e["n"] for e in ev if e["k"] == "b" and e["n"].startswith(("case ", "default")) and "$o->p" not in e["n"]]
+    ref, novo = entrou(_eventos(amb, "ref", "t_sw74")), entrou(_eventos(amb, "php_novo", "t_sw85"))
+    assert ref[0] == "case 'a'" and novo[0] == "default", (ref, novo)
+    assert ref[1:] == novo[1:] and "case 'b'" in ref and "case 'c'" in ref        # os outros despachos sao iguais
+
+
 def test_sonda_de_comparacao_tem_teto_por_sonda_para_nao_inundar_o_rastro(amb):
     c = amb["c"].php_novo
     _envia(c, f"{BASE}/laco", {"laco.php": b"<?php for ($i = 0; $i < 500; $i++) { $x = ($i == ''); }\n"})

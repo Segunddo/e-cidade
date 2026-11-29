@@ -28,4 +28,15 @@ $c5 = [1, 2][0] == 1;
 $c6 = strlen('') != '';
 switch (true) { case ($o->p == 'a'): $sw = 'a'; break; default: $sw = 'd'; }
 $g = function ($v) { $loc = []; $loc['q'] = $v . 'x'; return $loc; };
-echo json_encode([$o, O::$est, $a, $br, $s, $mm, $acc, $z, $n, $c1, $c2, $c3, $c4, $c5, $c6, $sw, $g('w')]), "\n";
+// switch com `case` de texto: `switch (0) { case 'a': }` casa no 7.4 e nao casa no 8.x; o que muda e QUAL case roda
+function disp($v) {
+    switch ($v) {
+        case 'a': return 'A';
+        case 'b':
+        case 'c': $r = 'BC'; break;
+        default: $r = 'D';
+    }
+    return $r;
+}
+$sw2 = [disp(0), disp('b'), disp('c'), disp('z')];
+echo json_encode([$o, O::$est, $a, $br, $s, $mm, $acc, $z, $n, $c1, $c2, $c3, $c4, $c5, $c6, $sw, $g('w'), $sw2]), "\n";
