@@ -69,6 +69,14 @@ def test_tipo_suspeito_nao_rouba_a_causa_de_uma_divergencia_firme_mas_aparece_na
     assert classifica(ref, alvo, list(ref), OK, RUIM).causal.linha == 3
 
 
+def test_comparacao_que_mudou_com_resposta_igual_e_reconvergente_mas_fica_listada():
+    # o ramo e a resposta nao mudaram, mas o resultado da comparacao sim: e informacao (a correcao e barata e a divergencia e latente)
+    ref = [ev(1, 1, 3, "q", "x == 't'", {"t": "bool", "r": "true"})]
+    alvo = [ev(1, 1, 3, "q", "x == 't'", {"t": "bool", "r": "false"})]
+    r = classifica(ref, alvo, list(ref), OK, OK, politica=Politica(tipos_suspeitos=frozenset({"q"})))
+    assert r.veredito == "DIVERGE-RECONVERGENTE" and [d.linha for d in r.suspeitas] == [3]
+
+
 def test_comparacao_que_mudou_vence_um_aviso_so_de_um_lado():
     # o caso do ate1_tarefa004: um aviso novo no 8.x e a comparacao `$aut == 't'` que mudou; a comparacao e a causa
     ref = [ev(1, 1, 3, "q", "aut == 't'", {"t": "bool", "r": "true"})]

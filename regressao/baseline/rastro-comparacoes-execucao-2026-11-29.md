@@ -18,4 +18,25 @@ Nas outras 178 telas nenhuma comparacao frouxa executada mudou de resultado. Iss
 estatico (`rastro-comparacoes-conferencia-2026-11-28.tsv`): essas telas so executam o ponto se a requisicao chegar nele, e as 182 telas DIVERGE sao as que a
 bateria ja viu quebrar, nao as que passam pela linha.
 
+## Segunda rodada: as 43 telas que incluem os arquivos dos pontos plausiveis
+
+Para tentar confirmar os 23 pontos plausiveis por execucao, rodei o rastreio nas 43 telas da raiz que sao ou incluem os 20 arquivos do levantamento
+(`telas_plausiveis`): 37 DIVERGE-RECONVERGENTE e 6 DIVERGE-CAUSAL. Comparacoes que mudaram de resultado nessas telas (5 pontos):
+
+| Onde | Expressao | 7.4 | 8.5 | Tela | No levantamento estatico? |
+|---|---|---|---|---|---|
+| `forms/db_frmsolicitemiframe.php:395` | `$pc13_codigo!=""` | false | true | `com1_solicitemiframe001.php` | sim (plausivel): **confirmado por execucao** |
+| `forms/db_frmsolicitemiframe.php:431` | `$pc11_vlrun != ""` | false | true | `com1_solicitemiframe001.php` | nao, e **benigno**: ja vem guardado (`... && $pc11_vlrun !== 0 && !== 0.0`), o resultado do conjunto e igual |
+| `forms/db_frmsolicitem.php:619` | `$quant_rest == 0` | true | false | `com1_solicitem001.php` | nao, e **benigno**: ja vem guardado (`== 0 \|\| (is_string(...) && !is_numeric(...))`), o resultado do conjunto e igual |
+| `forms/db_frmtarefa.php:976` e `:992` | `$aut=='t'` | true | false | `ate1_tarefa004.php`, `ate1_tarefa006.php` | sim (confirmado) |
+
+- Dos 23 plausiveis, **1 foi confirmado por execucao** (`db_frmsolicitemiframe.php:395`); os outros 22 nao foram alcancados por nenhuma das 43 telas (a
+  requisicao sem parametros nao chega a linha) ou nao mudam de resultado com os dados do banco de teste. Isso nao os desmente.
+- **Os dois pontos que o detector estatico nao marcou (`:431` e `db_frmsolicitem.php:619`) estao certos em nao marcar:** o codigo ja foi reescrito
+  pelos migradores com uma segunda condicao que compensa a mudanca (a primeira comparacao muda, o conjunto nao). A sonda `q` registra a comparacao
+  isolada, entao ela tambem mostra os casos ja guardados: **uma comparacao que mudou e uma suspeita, nao um defeito** (por isso o relatorio a
+  chama de suspeita e ela so vira causa quando nao ha mais nada). Para decidir, olhe a condicao inteira.
+- `db_frmsolicitemiframe.php:395` (`isset($pc13_codigo) && $pc13_codigo!=""`) nao tem a segunda condicao: `isset` nao cobre o `0`. E o unico dos 23
+  plausiveis visto mudando por execucao.
+
 Teto de eventos: 3 telas truncadas (`con4_docpadrao010`, `sys4_processa008`, `sys4_verifica002`), as mesmas de antes das sondas novas.

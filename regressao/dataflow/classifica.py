@@ -110,7 +110,8 @@ def classifica(ref: list[Evento], alvo: list[Evento], ref2: list[Evento], resp_r
         return Resultado("INCONCLUSIVO", ruido=ruido,
                          nota="a resposta difere mas o rastro e igual: a diferenca esta em codigo sem sonda")
     if finais_iguais:
-        return Resultado("DIVERGE-RECONVERGENTE", reconvergentes=reais, ruido=ruido)
+        return Resultado("DIVERGE-RECONVERGENTE", reconvergentes=reais, ruido=ruido,
+                         suspeitas=[d for d in reais if d.tipo in politica.tipos_suspeitos and not politica.e_infra(d)])
     candidatas = [d for d in sem_volta if politica.comportamental(d)] or [d for d in reais if politica.comportamental(d)] or reais
     sintoma = next((d for d in reais if d.tipo == "e"), None)
     nota = "" if sem_volta else "toda divergencia voltou a igualar; a primeira foi escolhida"
