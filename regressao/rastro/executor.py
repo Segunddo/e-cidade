@@ -73,6 +73,16 @@ def eventos_do_log_da_aplicacao(texto: str, base_seq: int = 10**9) -> list[str]:
     return saida
 
 
+def id_do_rastro(prefixo: str, tela: str) -> str:
+    """Id do rastro para o cabecalho `X-Rastro-Id`. O rt.php so liga com `[A-Za-z0-9_.-]{1,80}`: uma tela com query string
+    (`tela.php?aut=0`) tem `?`, `=` e `&`, que desligariam o rastro em silencio. O resto vira `_` e um hash curto evita colisao ao cortar."""
+    bruto = f"{prefixo}_{tela}"
+    limpo = re.sub(r"[^A-Za-z0-9_.-]", "_", bruto)
+    if limpo == bruto and len(bruto) <= 80:
+        return bruto
+    return limpo[:68] + "_" + hashlib.md5(bruto.encode("utf-8", "replace")).hexdigest()[:11]
+
+
 def comando_curl(url: str, sid: str, id_rastro: str, post: str | None, instrumentado: bool) -> str:
     """Comando `curl` da requisicao. `post` (campos `a=1&b=2`; varios POSTs seguidos na MESMA sessao separados por `|||`, como em
     `scratchpad/escrita_post.py`): so a ULTIMA parte leva o cabecalho do rastro (o rt.php recomeca o arquivo a cada requisicao)."""

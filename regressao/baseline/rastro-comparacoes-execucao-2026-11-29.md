@@ -39,4 +39,26 @@ Para tentar confirmar os 23 pontos plausiveis por execucao, rodei o rastreio nas
 - `db_frmsolicitemiframe.php:395` (`isset($pc13_codigo) && $pc13_codigo!=""`) nao tem a segunda condicao: `isset` nao cobre o `0`. E o unico dos 23
   plausiveis visto mudando por execucao.
 
+## Terceira rodada: as mesmas telas com os campos da comparacao definidos (`?var=0` e `?var=`)
+
+Para fazer a requisicao chegar nas linhas, cada uma das 43 telas foi pedida duas vezes, com as variaveis das comparacoes marcadas valendo `0` e vazias
+(86 requisicoes; nenhuma tem parametro de acao como excluir/alterar). Resultado: 70 DIVERGE-RECONVERGENTE e 16 DIVERGE-CAUSAL. **8 pontos mudam de resultado**:
+
+| Onde | Expressao | 7.4 | 8.5 | Situacao |
+|---|---|---|---|---|
+| `forms/db_frmtarefa.php:976`, `:992` | `$aut=='t'` | true | false | ja confirmado (ate1_tarefa004/006) |
+| `forms/db_frmtarefa.php:158` | `isset($aut)&&$aut==0` | true | false | **novo**, mesma variavel `$aut` (valor `'t'` contra `0`) |
+| `forms/db_frmtarefa.php:521` | `@$aut==0` | true | false | **novo**, idem |
+| `forms/db_frmunidades.php:146` | `isset($z01_cgccpf) && strlen($z01_cgccpf) == ""` | true | false | plausivel -> **confirmado** (telas `sau1_unidades001/002/003`) |
+| `forms/db_frmsolicitemiframe.php:395` | `isset($pc13_codigo) && $pc13_codigo!=""` | false | true | plausivel -> **confirmado** |
+| `forms/db_frmsolicitemiframe.php:431` e `db_frmsolicitem.php:619` | `!= ""` / `== 0` | muda | muda | benignos (ja guardados; o conjunto da condicao nao muda) |
+
+- **Dos 26 pontos (arquivo:linha) do levantamento estatico, 4 estao confirmados por execucao** (`db_frmtarefa:976`, `:992`, `db_frmunidades:146` e
+  `db_frmsolicitemiframe:395`); os outros **22 continuam sem confirmacao**: nao foram alcancados por nenhuma das 86 requisicoes (tributario `cai3_*`/`cai4_*`, RH `lic4_*`/`pes2_*`, edu e
+  financeiro). Isso **nao** os desmente: a tela exige estado (debitos, matriculas) que o banco de teste nao tem.
+- **Dois pontos novos, fora do levantamento**: `db_frmtarefa.php:158` e `:521` (`$aut==0`). Correcao: comparar com `===` ou inicializar `$aut`.
+- `db_frmunidades.php:146`: o ramo `strlen($z01_cgccpf) == ""` (cpf/cnpj vazio, "FISICA") nunca roda no 8.x porque `0 == ""` deixou de ser true. Correcao: `== 0`.
+- **Defeito do proprio rastreio achado nesta rodada:** o id do rastro (cabecalho `X-Rastro-Id`) so e aceito pelo `rt.php` com `[A-Za-z0-9_.-]`; uma tela com `?aut=0` tinha
+  `?`, `=` e `&` no id e o rastro ficava desligado em silencio (a primeira tentativa desta rodada deu 0 comparacoes por isso). Corrigido em `executor.id_do_rastro`.
+
 Teto de eventos: 3 telas truncadas (`con4_docpadrao010`, `sys4_processa008`, `sys4_verifica002`), as mesmas de antes das sondas novas.

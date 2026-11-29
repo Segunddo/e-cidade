@@ -50,9 +50,9 @@ def rastreia_telas(telas: list[str], saida: Path) -> dict:
     for tela in telas:
         try:
             with limite_de_tempo(LIMITE_POR_TELA):
-                a = executor.roda_requisicao(sid, tela, f"r74a_{tela}", c.ref)
-                b = executor.roda_requisicao(sid, tela, f"r74b_{tela}", c.ref)
-                n = executor.roda_requisicao(sid, tela, f"r85_{tela}", c.php_novo)
+                a = executor.roda_requisicao(sid, tela, executor.id_do_rastro("r74a", tela), c.ref)
+                b = executor.roda_requisicao(sid, tela, executor.id_do_rastro("r74b", tela), c.ref)
+                n = executor.roda_requisicao(sid, tela, executor.id_do_rastro("r85", tela), c.php_novo)
                 resultados[tela] = classifica(le_rastro(a.rastro), le_rastro(n.rastro), le_rastro(b.rastro),
                                               (a.status, a.corpo), (n.status, n.corpo), le=le)
             rastros[tela] = {"ref74": a.rastro, "ref74_2": b.rastro, "alvo85": n.rastro}
