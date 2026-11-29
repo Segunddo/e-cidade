@@ -57,6 +57,26 @@ def test_politica_normaliza_o_corpo_da_resposta():
     assert classifica(ref, alvo, list(ref), corpo_a, corpo_b, politica=pol).veredito == "DIVERGE-RECONVERGENTE"
 
 
+def test_tipo_suspeito_nao_rouba_a_causa_de_uma_divergencia_firme_mas_aparece_nas_suspeitas():
+    # `q` = resultado de uma comparacao que mudou: pode ser consequencia ou causa, nao se sabe sem o fluxo de dados
+    ref = [ev(1, 1, 3, "q", "x == 't'", {"t": "bool", "r": "true"}), ev(2, 2, 9, "a", "y", v(2))]
+    alvo = [ev(1, 1, 3, "q", "x == 't'", {"t": "bool", "r": "false"}), ev(2, 2, 9, "a", "y", v(99))]
+    pol = Politica(tipos_suspeitos=frozenset({"q"}))
+    r = classifica(ref, alvo, list(ref), OK, RUIM, politica=pol)
+    assert r.veredito == "DIVERGE-CAUSAL" and (r.causal.linha, r.causal.nome) == (9, "y")
+    assert [(d.linha, d.tipo) for d in r.suspeitas] == [(3, "q")]
+    # sem a politica o `q` e um tipo qualquer: a primeira divergencia vence
+    assert classifica(ref, alvo, list(ref), OK, RUIM).causal.linha == 3
+
+
+def test_tipo_suspeito_sozinho_e_a_causa_quando_nao_ha_mais_nada():
+    # o caso do `0 == 't'`: a resposta difere, o ramo e igual, nenhuma outra divergencia no rastro
+    ref = [ev(1, 1, 3, "q", "x == 't'", {"t": "bool", "r": "true"})]
+    alvo = [ev(1, 1, 3, "q", "x == 't'", {"t": "bool", "r": "false"})]
+    r = classifica(ref, alvo, list(ref), OK, RUIM, politica=Politica(tipos_suspeitos=frozenset({"q"})))
+    assert r.veredito == "DIVERGE-CAUSAL" and r.causal.linha == 3 and r.suspeitas and r.causal in r.suspeitas
+
+
 def test_aviso_informativo_vem_da_politica():
     d = Divergencia(0, 0, "a.x", 1, "w", "deprecated", None, None, "so_alvo")
     assert Politica().comportamental(d) is True

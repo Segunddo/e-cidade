@@ -22,6 +22,9 @@ class Politica:
     trechos_infra: tuple[str, ...] = ()
     # Nomes de aviso que nao mudam o comportamento (depreciacao, notice): informativos, nunca candidatos a causa.
     avisos_informativos: frozenset[str] = frozenset()
+    # Tipos de evento que sao so SUSPEITA (ex.: resultado de uma comparacao): listados sempre, mas so viram causa se nao ha
+    # nenhuma divergencia firme (uma comparacao que mudou pode ser consequencia, e nao se sabe sem o fluxo de dados).
+    tipos_suspeitos: frozenset[str] = frozenset()
     # Como os dois lados aparecem nos textos (ex.: "7.4" e "8.5").
     rotulo_ref: str = "referencia"
     rotulo_alvo: str = "alvo"

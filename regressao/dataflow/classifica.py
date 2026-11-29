@@ -45,6 +45,7 @@ class Resultado:
     reconvergentes: list = field(default_factory=list)
     outras: list = field(default_factory=list)      # divergencias que nao reconvergem mas nao ligam ao sintoma (informativo)
     diff_resposta: list = field(default_factory=list)   # primeiras linhas em que a RESPOSTA difere (sem excecao a explicar)
+    suspeitas: list = field(default_factory=list)   # divergencias de tipo so-suspeito (ex.: comparacao que mudou): sempre listadas, causa so se nao ha mais nada
     ruido: list = field(default_factory=list)
     truncado: bool = False
     nota: str = ""
@@ -132,15 +133,21 @@ def classifica(ref: list[Evento], alvo: list[Evento], ref2: list[Evento], resp_r
         return Resultado("DIVERGE-CAUSAL", causal=causal, sintoma=sintoma, cadeia=cadeia, reconvergentes=reconv,
                          ruido=ruido, outras=outras, nota=nota)
     # Sem excecao/fatal: a resposta difere "em silencio". So divergencias FORA da infraestrutura podem ser apontadas como causa.
+    # As de tipo so-suspeito (ex.: resultado de uma comparacao) so viram causa se nao houver nenhuma divergencia firme.
+    suspeitas = [d for d in reais if d.tipo in politica.tipos_suspeitos and not politica.e_infra(d)]
     do_codigo = [d for d in candidatas if not politica.e_infra(d)]
-    if not do_codigo:
-        return Resultado("INCONCLUSIVO", reconvergentes=reconv, ruido=ruido, outras=candidatas,
+    firmes = [d for d in do_codigo if d.tipo not in politica.tipos_suspeitos]
+    escolhas = firmes or do_codigo
+    if not escolhas:
+        return Resultado("INCONCLUSIVO", reconvergentes=reconv, ruido=ruido, outras=candidatas, suspeitas=suspeitas,
                          diff_resposta=diferenca_da_resposta(resp_ref, resp_alvo, politica=politica),
                          nota="a resposta difere sem excecao e as divergencias do rastro sao so de infraestrutura, "
                               "que nao explicam a diferenca: compare as linhas da resposta")
-    causal = do_codigo[0]
+    causal = escolhas[0]
+    if not firmes:
+        nota = (nota + " | " if nota else "") + "a unica divergencia fora da infraestrutura e o resultado de uma comparacao que mudou"
     return Resultado("DIVERGE-CAUSAL", causal=causal, cadeia=cadeia_causal(causal, alvo, le), reconvergentes=reconv,
-                     ruido=ruido, outras=[d for d in candidatas if d is not causal],
+                     ruido=ruido, outras=[d for d in candidatas if d is not causal], suspeitas=suspeitas,
                      diff_resposta=diferenca_da_resposta(resp_ref, resp_alvo, politica=politica), nota=nota)
 
 

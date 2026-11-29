@@ -16,6 +16,7 @@ ECIDADE = Politica(
     prefixos_infra=INFRA,
     trechos_infra=("vendor/",),
     avisos_informativos=AVISOS_INFORMATIVOS,
+    tipos_suspeitos=frozenset({"q"}),     # `q` = resultado de `==`/`!=` com literal (0 == 't' mudou no PHP 8)
     rotulo_ref="7.4",
     rotulo_alvo="8.5",
 )

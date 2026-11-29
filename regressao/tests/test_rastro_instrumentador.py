@@ -79,6 +79,7 @@ def amb():
     scripts = {"php/" + p.name: p.read_bytes() for p in PHP_DIR.glob("*.php")}
     scripts["funcoes.txt"] = FUNCOES.read_bytes()
     _envia(c.php_novo, f"{BASE}/ferr", scripts)
+    _envia(c.ref, f"{BASE}/ferr", scripts)      # o rt.php REAL tambem roda no 7.4 (teste do resultado da comparacao)
     lista = "\n".join(sorted(entradas)) + "\n"
     with tempfile.TemporaryFile() as f:
         f.write(lista.encode())
@@ -147,7 +148,7 @@ def test_arquivo_que_nao_parseia_fica_sem_sonda_e_e_registrado(amb):
 
 
 @pytest.mark.parametrize("lado", ["ref", "php_novo"])
-@pytest.mark.parametrize("nome", ["basico.php", "dinamico.php", "efeito.php", "iso.php", "divisao.php"])
+@pytest.mark.parametrize("nome", ["basico.php", "dinamico.php", "efeito.php", "iso.php", "divisao.php", "atribuicoes.php"])
 def test_comportamento_igual_ao_original(amb, lado, nome):
     c = getattr(amb["c"], lado)
     orig = _php(c, PREP, f"in/{nome}")
@@ -169,3 +170,51 @@ def test_codigo_dinamico_nao_quebra(amb):
 def test_if_sem_chaves_e_com_chaves(amb):
     saida = _php(amb["c"].php_novo, PREP, "out/basico.php")
     assert "sem chaves" in saida and "if-chaves" in saida
+
+
+def test_atribuicao_de_propriedade_array_ramo_sem_chaves_e_condicao_ganham_sonda(amb):
+    assert amb["status"]["atribuicoes.php"]["status"] == "ok"
+    mapa = json.loads(amb["mapas"]["atribuicoes.php.json"])
+    nomes = {v["nome"] for v in mapa.values() if v["tipo"] == "atrib"}
+    esperados = {"$o->p", "$o->arr['k']", "$o->arr[]", "O::$est", "$a['x']", "$a[]", "br", "r", "m", "$acc[]", "$z[$k]", "n",
+                 "$loc['q']", "$s[]"}
+    assert esperados <= nomes, esperados - nomes
+
+
+def test_comparacao_frouxa_com_literal_ganha_sonda_de_resultado(amb):
+    mapa = json.loads(amb["mapas"]["atribuicoes.php.json"])
+    comparas = [v for v in mapa.values() if v["tipo"] == "compara"]
+    # $c1 $c2 $c3 $c4 $c6 e o case do switch; `[1,2][0] == 1` (sem literal de texto nem zero) fica de fora
+    assert len(comparas) == 6, comparas
+
+
+def _eventos(amb, lado, nome):
+    c = getattr(amb["c"], lado)
+    saida = _php(c, f"RASTRO_ID={nome} php -d display_errors=0 -d auto_prepend_file={BASE}/ferr/php/rt.php out/atribuicoes.php >/dev/null;",
+                 f"cat /tmp/rastro/{nome}.jsonl")
+    return [json.loads(l) for l in saida.splitlines() if l.startswith("{")]
+
+
+def test_rt_real_grava_o_valor_atribuido_e_o_resultado_da_comparacao_nos_dois_lados(amb):
+    ref, novo = _eventos(amb, "ref", "t_atr74"), _eventos(amb, "php_novo", "t_atr85")
+    for ev in (ref, novo):
+        a = [e for e in ev if e["k"] == "a" and e["n"] == "$o->p"]
+        assert a and a[0]["v"]["r"] == "s1:a", a
+    q74 = {e["l"]: e["v"]["r"] for e in ref if e["k"] == "q"}
+    q85 = {e["l"]: e["v"]["r"] for e in novo if e["k"] == "q"}
+    mudou = sorted(l for l in q74 if q74[l] != q85.get(l))
+    # mudam entre as versoes, sem mudar nenhum ramo do codigo: `'t' == 0`, `0 == 't'`, `'' == 0` (true -> false) e `strlen('') != ''`
+    # (false -> true); `$o->p != ''` e o `case` do switch dao o mesmo resultado nos dois
+    assert len(q74) == 6 and mudou == [23, 24, 25, 28], (q74, q85)
+
+
+def test_sonda_de_comparacao_tem_teto_por_sonda_para_nao_inundar_o_rastro(amb):
+    c = amb["c"].php_novo
+    _envia(c, f"{BASE}/laco", {"laco.php": b"<?php for ($i = 0; $i < 500; $i++) { $x = ($i == ''); }\n"})
+    _docker(["exec", c, "sh", "-c",
+             f"rm -rf {BASE}/laco_out {BASE}/laco_maps && mkdir -p {BASE}/laco_out && echo laco.php | php {BASE}/ferr/php/instrumentador.php "
+             f"--raiz={BASE}/laco --saida={BASE}/laco_out --mapas={BASE}/laco_maps --funcoes={BASE}/ferr/funcoes.txt"], 60)
+    saida = _php(c, f"RASTRO_ID=t_laco php -d display_errors=0 -d auto_prepend_file={BASE}/ferr/php/rt.php laco_out/laco.php >/dev/null;",
+                 "cat /tmp/rastro/t_laco.jsonl")
+    qs = [l for l in saida.splitlines() if l.startswith("{") and '"k":"q"' in l]
+    assert 0 < len(qs) <= 50, len(qs)

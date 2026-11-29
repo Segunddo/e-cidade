@@ -28,6 +28,8 @@ final class Sondas extends NodeVisitorAbstract
     private array $porRef = [];
     /** @var array<int,array<int,array{0:int,1:string}>> */
     private array $fechar = [];
+    /** @var array<int,bool> atribuicoes ja cobertas pela sonda de comando (depois do `;`): nao embrulhar de novo */
+    private array $tratadas = [];
     private NodeFinder $finder;
 
     /**
@@ -159,6 +161,11 @@ final class Sondas extends NodeVisitorAbstract
         } elseif ($n instanceof Stmt\Catch_ && $n->var instanceof Expr\Variable && is_string($n->var->name) && $n->stmts) {
             $this->catchSonda($n);
         }
+        if ($n instanceof Expr\Assign || $n instanceof Expr\AssignOp) {
+            $this->atribuicaoExpr($n);
+        } elseif ($n instanceof Expr\BinaryOp\Equal || $n instanceof Expr\BinaryOp\NotEqual) {
+            $this->comparacao($n);
+        }
         return null;
     }
 
@@ -211,6 +218,51 @@ final class Sondas extends NodeVisitorAbstract
             $txt .= '__rt_a(' . $id . ",'" . $nome . "',\$" . $nome . ');';
         }
         $this->emenda((int) $n->getAttribute('endFilePos') + 1, self::M . $txt . self::M);
+        $this->tratadas[spl_object_id($e)] = true;
+    }
+
+    /** Texto-fonte de um no numa linha so (espacos colapsados), para nomear a sonda: o numero de linhas do arquivo nao pode mudar. */
+    private function texto(Node $n, int $max = 60): string
+    {
+        $ini = (int) $n->getAttribute('startFilePos');
+        $t = substr($this->src, $ini, (int) $n->getAttribute('endFilePos') - $ini + 1);
+        $t = trim((string) preg_replace('/\s+/', ' ', $t));
+        return strlen($t) > $max ? substr($t, 0, $max) : $t;
+    }
+
+    private function literal(string $t): string
+    {
+        return str_replace(['\\', "'"], ['\\\\', "\\'"], $t);
+    }
+
+    /**
+     * Atribuicao que a sonda de comando nao cobre: propriedade, posicao de array, estatica, ramo sem chaves, atribuicao dentro de
+     * uma condicao (`while ($r = f())`). Embrulha o VALOR atribuido (`__rt_v` devolve o que recebeu): serve em qualquer posicao de
+     * expressao e nao precisa de um lugar para inserir um comando.
+     */
+    private function atribuicaoExpr(Expr $n): void
+    {
+        if (isset($this->tratadas[spl_object_id($n)]) || $n->var instanceof Expr\List_ || $n->var instanceof Expr\Array_) {
+            return;
+        }
+        $nome = ($n->var instanceof Expr\Variable && is_string($n->var->name)) ? $n->var->name : $this->texto($n->var);
+        $id = $this->registra('atrib', $n->getStartLine(), $nome, $this->variaveis($n->expr));
+        $this->abre($n->expr, '__rt_v', ",'" . $this->literal($nome) . "'", $id);
+    }
+
+    /**
+     * `==`/`!=` com literal de texto ou zero: o resultado mudou no PHP 8 (`0 == 't'`) e NAO muda o ramo, entao nenhuma outra sonda
+     * ve. Registra o resultado (bool) da comparacao.
+     */
+    private function comparacao(Expr $n): void
+    {
+        $frouxo = fn(Expr $e) => $e instanceof Node\Scalar\String_ || ($e instanceof Node\Scalar\LNumber && $e->value === 0);
+        if (!$frouxo($n->left) && !$frouxo($n->right)) {
+            return;
+        }
+        $txt = $this->texto($n, 80);
+        $id = $this->registra('compara', $n->getStartLine(), $txt, $this->variaveis($n));
+        $this->abre($n, '__rt_q', ",'" . $this->literal($txt) . "'", $id);
     }
 
     private function chamada(Expr\FuncCall $n): void
