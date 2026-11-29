@@ -110,8 +110,13 @@ def classifica(ref: list[Evento], alvo: list[Evento], ref2: list[Evento], resp_r
         return Resultado("INCONCLUSIVO", ruido=ruido, diff_resposta=diferenca_da_resposta(resp_ref, resp_alvo, politica=politica),
                          nota="a resposta difere mas o rastro e igual: a diferenca esta em codigo sem sonda")
     if finais_iguais:
-        return Resultado("DIVERGE-RECONVERGENTE", reconvergentes=reais, ruido=ruido,
-                         suspeitas=[d for d in reais if d.tipo in politica.tipos_suspeitos and not politica.e_infra(d)])
+        # Resposta igual por ser a pagina de erro generica: se uma das execucoes terminou em excecao que a outra nao teve (ou teve outra),
+        # a igualdade nao prova que o resultado e o mesmo. Continua RECONVERGENTE (nao muda o veredito), mas com sintoma e nota.
+        sintoma_igual = next((d for d in reais if d.tipo == "e"), None)
+        return Resultado("DIVERGE-RECONVERGENTE", reconvergentes=reais, ruido=ruido, sintoma=sintoma_igual,
+                         suspeitas=[d for d in reais if d.tipo in politica.tipos_suspeitos and not politica.e_infra(d)],
+                         nota=("a resposta final e igual, mas uma execucao terminou em excecao diferente da outra (pagina de erro generica): "
+                               "a igualdade nao prova o mesmo resultado") if sintoma_igual else "")
     candidatas = [d for d in sem_volta if politica.comportamental(d)] or [d for d in reais if politica.comportamental(d)] or reais
     sintoma = next((d for d in reais if d.tipo == "e"), None)
     nota = "" if sem_volta else "toda divergencia voltou a igualar; a primeira foi escolhida"

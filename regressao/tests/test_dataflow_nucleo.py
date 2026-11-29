@@ -109,3 +109,11 @@ def test_o_nucleo_nao_importa_nada_do_projeto():
             modulos = [no.module] if isinstance(no, ast.ImportFrom) and no.module else                       [a.name for a in no.names] if isinstance(no, ast.Import) else []
             for m in modulos:
                 assert not m.startswith("regressao.") or m.startswith("regressao.dataflow"), f"{arq.name} importa {m}"
+
+
+def test_resposta_igual_com_excecao_diferente_avisa_que_a_igualdade_nao_prova_nada():
+    # as duas terminam na mesma pagina de erro generica, mas so o alvo lancou excecao: continua RECONVERGENTE, com sintoma e nota
+    ref = [ev(1, 1, 3, "a", "x", v(1))]
+    alvo = [ev(1, 1, 3, "a", "x", v(1)), ev(2, 2, 4, "e", "excecao_app", {"t": "excecao", "r": "TypeError: x", "h": "hx"})]
+    r = classifica(ref, alvo, list(ref), OK, OK)
+    assert r.veredito == "DIVERGE-RECONVERGENTE" and r.sintoma is not None and "igualdade nao prova" in r.nota
