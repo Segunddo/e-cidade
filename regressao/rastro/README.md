@@ -88,6 +88,7 @@ No teste com as 179 telas DIVERGE da base85b o B apontou **a mesma linha causal 
   nao dispara; fica registrado como risco latente em `src/V3/Error/Handler/Error.php:20`.
 - A tela `pre1_leis001.php` confere o modo (0754) dos arquivos de `bin/`: a copia instrumentada precisa preservar modo e nao ter
   arquivos a mais nos diretorios. O portao de equivalencia achou isso.
+- **Regras estaticas como plugins:** `python -m regressao.rastro estatica --lista` mostra as regras; `--regra NOME` (repetivel) roda pelo registro e grava um TSV uniforme. Regra nova = uma funcao em `regressao/rastro/regras.py` (veja `docs/regressao-php74/03-metodo-rastreio-diferencial.md`).
 - **Fase C (analise estatica):** `python -m regressao.rastro estatica [--modo candidatos|comparacoes]` le o codigo sem executar nada. `candidatos` = usos de resultado de consulta sem checagem (`false` vira TypeError no 8.x); `comparacoes` = `==`/`!=`/switch com literal (`0 == 't'` mudou no 8.x). Resultados em `baseline/rastro-estatica-*.md` e `baseline/rastro-comparacoes-*.md`.
 - **A raiz do codigo e o que o contêiner monta, nao onde o pacote esta.** `T.DIR_TELAS` e `<pacote>/ecidade`; rodando de um worktree isso e um snapshot
   diferente do `/var/www/html` servido (no caso: 11.692 arquivos com conteudo diferente e 29 a mais). O teste de existencia do cache olhava a outra

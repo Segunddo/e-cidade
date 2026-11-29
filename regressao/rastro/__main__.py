@@ -170,6 +170,9 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--saida", type=Path, default=None)
     s.add_argument("--modo", choices=("candidatos", "comparacoes"), default="candidatos",
                    help="candidatos = resultado de consulta sem checagem; comparacoes = == / != / switch com literal (0 == 't' mudou no PHP 8)")
+    s.add_argument("--regra", action="append", metavar="NOME",
+                   help="roda uma regra do registro (repetivel; saida uniforme em TSV). Sem --regra nem --lista, vale --modo")
+    s.add_argument("--lista", action="store_true", help="lista as regras do registro e sai (nao precisa de Docker)")
     r = sub.add_parser("rastreia")
     r.add_argument("telas", nargs="*"); r.add_argument("--saida", type=Path, default=SAIDA_PADRAO)
     r.add_argument("--de-rodada", type=Path); r.add_argument("--area")
@@ -194,6 +197,21 @@ def main(argv: list[str] | None = None) -> int:
         linhas = cruza.cruza(ler(a.a), ler(a.b))
         md, _ = cruza.escreve(linhas, a.saida)
         print(cruza.resumo(linhas), "->", md)
+        return 0
+    if a.cmd == "estatica" and a.lista:
+        from regressao.rastro import regras
+        print(regras.descricao_das_regras())
+        return 0
+    if a.cmd == "estatica" and a.regra:
+        from regressao.php.arvore import lista_arvore
+        from regressao.rastro import regras
+        try:
+            achados = regras.REGISTRO.roda(lista_arvore(frozenset(), raiz_montada()), a.regra)
+        except KeyError as e:
+            p.error(str(e.args[0]))
+        saida = a.saida or Path("achados-estaticos.tsv")
+        regras.escreve_achados(achados, saida)
+        print(regras.REGISTRO.resumo(achados), "->", saida)
         return 0
     if a.cmd == "estatica":
         from regressao.php.arvore import lista_arvore
