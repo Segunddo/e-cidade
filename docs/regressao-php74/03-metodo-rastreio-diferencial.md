@@ -84,7 +84,10 @@ ruido o que e defeito do proprio instrumento.
 ## Limites que continuam valendo
 
 - O estado do banco fica fora: "resultado final igual" = codigo HTTP mais resposta normalizada.
-- Codigo dinamico (`extract`, `$$x`, `eval`) e atribuicao a propriedade/posicao de array nao tem evento de atribuicao.
+- Codigo dinamico (`extract`, `$$x`, `eval`) e atribuicao por referencia nao tem evento de atribuicao. Atribuicao a propriedade, a
+  posicao de array e dentro de condicao tem (o valor atribuido e embrulhado).
+- O resultado de uma comparacao frouxa (`0 == 't'`) so e visto pelo backend de sondas: ele mostra no relatorio as comparacoes que mudaram,
+  mesmo sem mudar o ramo (provado em `ate1_tarefa004.php`, linhas 976 e 992 de `forms/db_frmtarefa.php`).
 - A cadeia segue o dado por nome de variavel no mesmo arquivo; nao e analise de fluxo de dados completa.
 - Tela que nao passa do ponto de entrada (pagina de erro igual nos dois lados) nao e exercitada: sai reconvergente, nao aprovada.
 - Cada tela tem limite de tempo (300 s); estourar vira `INCONCLUSIVO` e a corrida segue.

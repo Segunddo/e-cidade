@@ -69,6 +69,14 @@ def test_tipo_suspeito_nao_rouba_a_causa_de_uma_divergencia_firme_mas_aparece_na
     assert classifica(ref, alvo, list(ref), OK, RUIM).causal.linha == 3
 
 
+def test_comparacao_que_mudou_vence_um_aviso_so_de_um_lado():
+    # o caso do ate1_tarefa004: um aviso novo no 8.x e a comparacao `$aut == 't'` que mudou; a comparacao e a causa
+    ref = [ev(1, 1, 3, "q", "aut == 't'", {"t": "bool", "r": "true"})]
+    alvo = [ev(1, 1, 3, "q", "aut == 't'", {"t": "bool", "r": "false"}), ev(2, 0, 9, "w", "warning", {"t": "aviso", "r": "Undefined variable"})]
+    r = classifica(ref, alvo, list(ref), OK, RUIM, politica=Politica(tipos_suspeitos=frozenset({"q"})))
+    assert r.causal.tipo == "q" and r.causal.linha == 3
+
+
 def test_tipo_suspeito_sozinho_e_a_causa_quando_nao_ha_mais_nada():
     # o caso do `0 == 't'`: a resposta difere, o ramo e igual, nenhuma outra divergencia no rastro
     ref = [ev(1, 1, 3, "q", "x == 't'", {"t": "bool", "r": "true"})]

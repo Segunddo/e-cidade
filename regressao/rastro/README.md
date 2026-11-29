@@ -69,9 +69,13 @@ No teste com as 179 telas DIVERGE da base85b o B apontou **a mesma linha causal 
 
 - **Estado do banco fora do escopo:** "resultado final igual" = codigo HTTP + resposta normalizada. Uma tela que grave dado diferente
   mas mostre a mesma resposta nao e detectada.
-- **Codigo dinamico** (`extract`, `$$x`, `eval`): variaveis criadas assim nao tem sonda. **Atribuicoes a propriedades e a posicoes de
-  array** (`$o->p = ...`, `$a[] = ...`) tambem nao: so variaveis simples. **Ramos sem chaves** nao tem sonda de atribuicao (o comando
-  nao fica numa lista de comandos); a condicao que os governa e a sonda de ramo.
+- **Codigo dinamico** (`extract`, `$$x`, `eval`): variaveis criadas assim nao tem sonda.
+- **Atribuicoes** a propriedade, posicao de array, estatica, ramo sem chaves e dentro de condicao (`while ($r = f())`) tem sonda
+  (`__rt_v`: embrulha o VALOR atribuido). So as atribuicoes por referencia (`=&`), `list()`/`[...] =` e as de contexto constante nao.
+- **Comparacao frouxa** (`==`/`!=` com literal de texto ou zero) grava o resultado (`__rt_q`, tipo `q`, ate 50 execucoes por sonda). O
+  `0 == 't'` que mudou no PHP 8 nao deixa divergencia de ramo; agora aparece no relatorio ("Comparacoes que mudaram de resultado") e vira causa
+  se nao ha divergencia de dado ou de fluxo, e vence um aviso so de um lado. **So existe no backend de sondas** (o Xdebug nao ve o resultado
+  de uma comparacao).
 - **Cadeia causal** por nome de variavel dentro do mesmo arquivo; nao e analise de fluxo de dados (fase 3).
 - **Resumo de valor** limitado a 300 bytes (+ hash); divergencia so alem disso pode vir de ruido (data) e e filtrada pela segunda
   execucao do 7.4.

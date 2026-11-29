@@ -136,16 +136,19 @@ def classifica(ref: list[Evento], alvo: list[Evento], ref2: list[Evento], resp_r
     # As de tipo so-suspeito (ex.: resultado de uma comparacao) so viram causa se nao houver nenhuma divergencia firme.
     suspeitas = [d for d in reais if d.tipo in politica.tipos_suspeitos and not politica.e_infra(d)]
     do_codigo = [d for d in candidatas if not politica.e_infra(d)]
-    firmes = [d for d in do_codigo if d.tipo not in politica.tipos_suspeitos]
-    escolhas = firmes or do_codigo
+    # Ordem de preferencia para a causa: divergencia de dado/fluxo > comparacao que mudou > aviso so de um lado (um aviso novo costuma ser
+    # consequencia, ou ruido da versao; uma comparacao que mudou e uma mudanca de semantica certa).
+    firmes = [d for d in do_codigo if d.tipo not in politica.tipos_suspeitos and d.tipo != "w"]
+    so_suspeitas = [d for d in do_codigo if d.tipo in politica.tipos_suspeitos]
+    escolhas = firmes or so_suspeitas or do_codigo
     if not escolhas:
         return Resultado("INCONCLUSIVO", reconvergentes=reconv, ruido=ruido, outras=candidatas, suspeitas=suspeitas,
                          diff_resposta=diferenca_da_resposta(resp_ref, resp_alvo, politica=politica),
                          nota="a resposta difere sem excecao e as divergencias do rastro sao so de infraestrutura, "
                               "que nao explicam a diferenca: compare as linhas da resposta")
     causal = escolhas[0]
-    if not firmes:
-        nota = (nota + " | " if nota else "") + "a unica divergencia fora da infraestrutura e o resultado de uma comparacao que mudou"
+    if not firmes and causal in so_suspeitas:
+        nota = (nota + " | " if nota else "") + "nenhuma divergencia de dado ou de fluxo: a causa e o resultado de uma comparacao que mudou"
     return Resultado("DIVERGE-CAUSAL", causal=causal, cadeia=cadeia_causal(causal, alvo, le), reconvergentes=reconv,
                      ruido=ruido, outras=[d for d in candidatas if d is not causal], suspeitas=suspeitas,
                      diff_resposta=diferenca_da_resposta(resp_ref, resp_alvo, politica=politica), nota=nota)
