@@ -200,6 +200,9 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--regra", action="append", metavar="NOME",
                    help="roda uma regra do registro (repetivel; saida uniforme em TSV). Sem --regra nem --lista, vale --modo")
     s.add_argument("--lista", action="store_true", help="lista as regras do registro e sai (nao precisa de Docker)")
+    ex = sub.add_parser("expressao", help="roda a expressao de cada ponto de comparacao do levantamento nos dois runtimes, com valores candidatos")
+    ex.add_argument("levantamento", type=Path, help="TSV do levantamento (ex.: baseline/rastro-comparacoes-conferencia-*.tsv)")
+    ex.add_argument("--saida", type=Path, default=Path("comparacoes-expressao.md"))
     rp = sub.add_parser("rastreia-post", help="rastreia os POSTs do catalogo da bateria (restaura as tabelas do caso entre as execucoes)")
     rp.add_argument("telas", nargs="*", help="so estas telas do catalogo (padrao: todas as 'verificado')")
     rp.add_argument("--saida", type=Path, default=Path("rastro-post"))
@@ -218,6 +221,11 @@ def main(argv: list[str] | None = None) -> int:
         if not telas:
             p.error("informe telas ou --de-rodada")
         return analisa(telas, a.saida, instrumentar=not a.sem_instrumentar)
+    if a.cmd == "expressao":
+        from regressao.rastro import expressao
+        a.saida.write_text(expressao.relatorio_do_levantamento(a.levantamento, containers_do_ambiente()), encoding="utf-8")
+        print("->", a.saida)
+        return 0
     if a.cmd == "rastreia-post":
         rastreia_posts(list(a.telas), a.saida, a.todos)
         return 0

@@ -61,4 +61,16 @@ Para fazer a requisicao chegar nas linhas, cada uma das 43 telas foi pedida duas
 - **Defeito do proprio rastreio achado nesta rodada:** o id do rastro (cabecalho `X-Rastro-Id`) so e aceito pelo `rt.php` com `[A-Za-z0-9_.-]`; uma tela com `?aut=0` tinha
   `?`, `=` e `&` no id e o rastro ficava desligado em silencio (a primeira tentativa desta rodada deu 0 comparacoes por isso). Corrigido em `executor.id_do_rastro`.
 
+## Os 22 pontos que a tela nao alcanca: a expressao executada nos dois runtimes
+
+Para os 22 pontos que nenhuma requisicao alcanca (tributario, RH, educacao, financeiro, protocolo: a tela exige estado que o banco de teste nao tem), a **propria
+expressao** foi executada nos dois runtimes com valores candidatos (`python -m regressao.rastro expressao`; resultado em
+`rastro-comparacoes-expressao-2026-11-29.md`). **Os 22 mudam de resultado**: 20 com o inteiro `0` (`0 == ""` e `0 == 'texto'` deixaram de ser true) e 2 que envolvem `strlen`
+(`cai3_gerfinanc013.php:339` e `:574`), que muda com vazio, `null` e `false` (`strlen($x) != ""` virou sempre true; `strlen($x) == ""` nunca e true). Isto confirma por execucao *o que a expressao faz*; **nao** confirma que a tela
+chega ali, nem que o `0` ocorre nos dados reais: a coluna *efeito* do documento e a leitura de onde o `0` nasce (por exemplo `$tipoidentificacao = 0` na linha 151 de
+`cai3_gerfinanc003.php`), e cabe a quem conhece o dado dizer se o caso acontece.
+
+Situacao final dos 26 pontos (arquivo:linha) do levantamento: **4 confirmados pela tela** (rodando a requisicao), **22 confirmados pela expressao** (a semantica muda com `0`;
+o alcance depende de dado).
+
 Teto de eventos: 3 telas truncadas (`con4_docpadrao010`, `sys4_processa008`, `sys4_verifica002`), as mesmas de antes das sondas novas.
