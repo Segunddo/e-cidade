@@ -107,7 +107,7 @@ def classifica(ref: list[Evento], alvo: list[Evento], ref2: list[Evento], resp_r
     if not reais:
         if finais_iguais:
             return Resultado("IDENTICO", ruido=ruido)
-        return Resultado("INCONCLUSIVO", ruido=ruido,
+        return Resultado("INCONCLUSIVO", ruido=ruido, diff_resposta=diferenca_da_resposta(resp_ref, resp_alvo, politica=politica),
                          nota="a resposta difere mas o rastro e igual: a diferenca esta em codigo sem sonda")
     if finais_iguais:
         return Resultado("DIVERGE-RECONVERGENTE", reconvergentes=reais, ruido=ruido,

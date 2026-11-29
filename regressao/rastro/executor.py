@@ -73,14 +73,25 @@ def eventos_do_log_da_aplicacao(texto: str, base_seq: int = 10**9) -> list[str]:
     return saida
 
 
-def roda_requisicao(sid: str, tela: str, id_rastro: str, container: str, instrumentado: bool = True) -> Execucao:
+def comando_curl(url: str, sid: str, id_rastro: str, post: str | None, instrumentado: bool) -> str:
+    """Comando `curl` da requisicao. `post` (campos `a=1&b=2`; varios POSTs seguidos na MESMA sessao separados por `|||`, como em
+    `scratchpad/escrita_post.py`): so a ULTIMA parte leva o cabecalho do rastro (o rt.php recomeca o arquivo a cada requisicao)."""
+    base = f"curl -s -m 60 -b 'ECIDADEWINDOWMAIN={sid}'"
+    cab = f"-H {shlex.quote('X-Rastro-Id: ' + id_rastro)} " if instrumentado else ""
+    fim = f"-w '\n@@%{{http_code}}' {shlex.quote(url)} | head -c 5000000"
+    if post is None:
+        return f"{base} {cab}{fim}"
+    partes = post.split("|||")
+    previas = "".join(f"{base} -X POST --data {shlex.quote(p)} -o /dev/null {shlex.quote(url)} ; " for p in partes[:-1])
+    return f"{previas}{base} {cab}-X POST --data {shlex.quote(partes[-1])} {fim}"
+
+
+def roda_requisicao(sid: str, tela: str, id_rastro: str, container: str, instrumentado: bool = True,
+                    post: str | None = None) -> Execucao:
     _restaura(sid)
     antes = _linhas_do_log(container)
     url = f"http://localhost:{PORTA}/{tela}" if instrumentado else f"http://localhost/{tela}"
-    cab = f"-H {shlex.quote('X-Rastro-Id: ' + id_rastro)} " if instrumentado else ""
-    saida = _docker(["exec", container, "sh", "-c",
-                     f"curl -s -m 60 {cab}-b 'ECIDADEWINDOWMAIN={sid}' -w '\n@@%{{http_code}}' {shlex.quote(url)} | head -c 5000000"],
-                    TIMEOUT)
+    saida = _docker(["exec", container, "sh", "-c", comando_curl(url, sid, id_rastro, post, instrumentado)], TIMEOUT)
     i = saida.rfind(b"\n@@")
     status, corpo = (int(saida[i + 3:]) if i >= 0 and saida[i + 3:].strip().isdigit() else 0), (saida[:i] if i >= 0 else saida)
     rastro: list[str] = []

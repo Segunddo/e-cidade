@@ -111,6 +111,33 @@ def _rastreia_xdebug(telas, saida, c, xdebug) -> dict:
     return resultados
 
 
+def rastreia_posts(filtro: list[str], saida: Path, incluir_nao_verificados: bool = False) -> dict:
+    """Rastreia os POSTs do catalogo da bateria (so os `verificado`, ou todos): mesmo classificador e relatorio, com as tabelas do caso
+    restauradas entre as execucoes."""
+    from regressao.php.posts import CATALOGO, carrega_catalogo
+    from regressao.rastro import post
+    casos = [c for c in carrega_catalogo(CATALOGO)
+             if (c.verificado or incluir_nao_verificados) and (not filtro or c.tela in filtro)]
+    c = containers_do_ambiente()
+    for n in (c.ref, c.php_novo):
+        servidor.liga_vhost(n)
+    sid = executor.nova_sessao()
+    le = _leitor_de_mapas(c.php_novo)
+    resultados, rastros = {}, {}
+    for caso in casos:
+        try:
+            with limite_de_tempo(LIMITE_POR_TELA):
+                resultados[caso.tela], rastros[caso.tela] = post.rastreia_post(sid, caso, (c.ref, c.php_novo), le)
+        except Exception as e:     # um caso com problema nao derruba os outros (as tabelas ja foram restauradas pelo proprio rastreia_post)
+            resultados[caso.tela] = Resultado("INCONCLUSIVO", nota=f"erro ao rastrear o POST: {type(e).__name__}: {str(e)[:160]}")
+            rastros[caso.tela] = {}
+        print(f"{resultados[caso.tela].veredito:24} {caso.tela}", flush=True)
+        if len(resultados) % 25 == 0:
+            escreve_relatorio(resultados, saida, rastros)
+    print("relatorio:", escreve_relatorio(resultados, saida, rastros))
+    return resultados
+
+
 def telas_divergentes(diretorio: Path, area: str | None) -> list[str]:
     """Telas DIVERGE de uma rodada. Sem `area`: o `resultado.json` da propria pasta ou, se nao houver, a uniao de todas as areas dela."""
     if area:
@@ -173,6 +200,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--regra", action="append", metavar="NOME",
                    help="roda uma regra do registro (repetivel; saida uniforme em TSV). Sem --regra nem --lista, vale --modo")
     s.add_argument("--lista", action="store_true", help="lista as regras do registro e sai (nao precisa de Docker)")
+    rp = sub.add_parser("rastreia-post", help="rastreia os POSTs do catalogo da bateria (restaura as tabelas do caso entre as execucoes)")
+    rp.add_argument("telas", nargs="*", help="so estas telas do catalogo (padrao: todas as 'verificado')")
+    rp.add_argument("--saida", type=Path, default=Path("rastro-post"))
+    rp.add_argument("--todos", action="store_true", help="inclui os 'nao-verificado'")
     r = sub.add_parser("rastreia")
     r.add_argument("telas", nargs="*"); r.add_argument("--saida", type=Path, default=SAIDA_PADRAO)
     r.add_argument("--de-rodada", type=Path); r.add_argument("--area")
@@ -187,6 +218,9 @@ def main(argv: list[str] | None = None) -> int:
         if not telas:
             p.error("informe telas ou --de-rodada")
         return analisa(telas, a.saida, instrumentar=not a.sem_instrumentar)
+    if a.cmd == "rastreia-post":
+        rastreia_posts(list(a.telas), a.saida, a.todos)
+        return 0
     if a.cmd == "equivalencia":
         res = equivalencia.confere_equivalencia(executor.nova_sessao(), equivalencia.amostra_telas(a.amostra))
         print(f"{res.total} telas | diferentes: {res.diferentes} | instaveis: {len(res.instaveis)}")
