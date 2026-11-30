@@ -85,7 +85,7 @@ $clrotulo->label("e81_valor");
     $mostraquant = true;
     if(isset($ch) && trim($ch) != ""){
     	$arr_cheqsel =explode("-",$ch);
-    	$novaquant = $quantidade-count($arr_cheqsel);
+    	$novaquant = (is_string($quantidade) && !is_numeric($quantidade) ? (int)$quantidade : $quantidade)-count($arr_cheqsel);
   		// if($novaquant == 0 || $novaquant > 0){
 		    $mostraquant = false;
     		$arr_cheques = $arr_cheqsel;
