@@ -58,6 +58,14 @@ def escreve_relatorio(resultados: dict[str, Resultado], destino: Path, rastros: 
                 L += [f"{i}. `{e.arquivo}:{e.linha}` `{e.nome}` = {_curto(e.valor)}" for i, e in enumerate(r.cadeia, 1)]
             if r.diff_resposta:
                 L += ["", "**Onde a resposta difere** (`-` so no 7.4, `+` so no 8.5):", "", "```"] + r.diff_resposta + ["```"]
+            mudaram = [d for d in getattr(r, "suspeitas", None) or [] if d.motivo == "valor"]
+            if mudaram:
+                L += ["", f"**Comparacoes que mudaram de resultado entre as versoes** ({len(mudaram)}; as 8 primeiras). "
+                          "Nao mudam o ramo, entao so este registro as mostra:", ""]
+                L += [f"- {descreve(d)}" for d in mudaram[:8]]
+            so_um_lado = len([d for d in getattr(r, "suspeitas", None) or [] if d.motivo != "valor"])
+            if so_um_lado:
+                L += ["", f"Comparacoes executadas so numa das versoes: {so_um_lado} (a execucao seguiu caminhos diferentes; nao e mudanca de resultado da mesma comparacao)."]
             if r.outras:
                 L += ["", f"Outras divergencias que nao reconvergem, sem ligacao com o sintoma ({len(r.outras)}; as 8 primeiras):", ""]
                 L += [f"- {descreve(d)}" for d in r.outras[:8]]
