@@ -1,6 +1,7 @@
 # Decisoes pendentes da migracao
 
-Nenhuma decisao abaixo foi tomada nesta documentacao. Para cada item, registrar responsavel, data, escolha, justificativa e riscos antes de alterar dependencias ou codigo.
+As secoes Pix BB e Phinx foram atualizadas em 30/11/2026. As demais preservam o levantamento original.
+Para cada item ainda aberto, registrar responsavel, data, escolha, justificativa e riscos antes de alterar dependencias ou codigo.
 
 ## Laravel 12 versus Laravel 13
 
@@ -16,19 +17,19 @@ Nenhuma decisao abaixo foi tomada nesta documentacao. Para cada item, registrar 
 
 ## SDK Pix Banco do Brasil e Guzzle
 
-**Problema:** SDK `dbseller/sdk-api-pix-bb 1.0.0` requer Guzzle `^6.2`; Laravel 12 requer Guzzle `^7.8.2`. As faixas nao se sobrepoem. O codigo usa classes do SDK no fluxo Pix.
+**Resolucao de dependencias concluida:** no PHP 8.5, SDK oficial `3.1.0` (`^3.1`) com Guzzle `^7.8.2`, travado em `7.16.3`, sem alias. A versao 3.1.0 aceita Guzzle `^7.5` e nao altera `lib/` em relacao a 2.0.0. O PHP 7.4 permanece intacto.
 
-**Alternativas a investigar:** atualizar/forkar o SDK, substituir pelo cliente/API mantido, adaptar a integracao usando Guzzle 7, ou desacoplar temporariamente a integracao em processo/servico separado.
+**Validacao local:** 8/8 pedidos iguais entre 7.4 e 8.5, incluindo os cenarios de erro. Registro e runner em [SDK Pix BB](sdk-pix-bb-php85.md).
 
-**Evidencias necessarias:** suporte oficial do fornecedor, contrato/API vigente, seguranca, requisitos de autenticacao/certificado, teste ponta a ponta em sandbox e prova de que a alternativa mantem os fluxos de negocio.
+**Pendente:** homologacao real no sandbox (usuario sem credenciais disponiveis), rota `/v4` e persistencia no PostgreSQL. Teste local com duble nao encerra essa pendencia.
 
 ## Phinx PostgreSQL
 
-**Problema:** `dbseller/phinx_postgres 1.3.0` requer Phinx `^0.10`; a versao travada 0.10.8 restringe Symfony a versoes ate 4.x, contra Symfony 7.2 do Laravel 12.
+**Conflito de dependencias nao se aplica:** `robmorgan/phinx` e `dbseller/phinx_postgres` estao ausentes dos dois manifestos e locks desde a base do PR #8. Nao reinstalar esses pacotes para resolver a migracao atual.
 
-**Alternativas a investigar:** versao atualizada do adaptador, substituicao por mecanismo de migrations compatível, ou separacao/retirada caso o inventario prove que nao e utilizado. Nao presumir que migrations existentes podem ser descartadas.
+**Ressalva do inventario:** ainda existe `DBDataBaseMigration::getPhinxWrapper()` com duas referencias `Phinx\`, mas a busca no repositorio nao encontra chamadores do metodo. `ecidade/phinx.php` e as migrations historicas em `ecidade/db/migrations/` tambem permanecem. Afirmar que nao existe nenhuma referencia no codigo seria incorreto; esses arquivos foram preservados.
 
-**Evidencias necessarias:** pontos de entrada e configuracoes em uso, inventario de migrations, suporte de fornecedor/Phinx a Symfony e PHP alvo, e ensaio em copia descartavel de PostgreSQL restauravel.
+**Reabrir somente se houver uso:** se algum fluxo voltar a chamar o wrapper ou exigir Phinx, validar o adaptador contra PHP 8.5/Symfony atual e ensaiar as migrations em PostgreSQL descartavel. A ausencia de pacote nao aprova esse caminho legado para execucao.
 
 ## Bibliotecas antigas para arquivos
 

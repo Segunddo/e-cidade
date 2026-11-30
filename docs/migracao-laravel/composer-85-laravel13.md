@@ -1,5 +1,10 @@
 # Composer do 8.5 com Laravel 13 e Passport 13 (PHP8-62)
 
+**Atualizacao de 30/11/2026 (PHP8-91):** o SDK Pix passou para 3.1.0, que aceita Guzzle `^7.5`.
+O manifesto agora pede SDK `^3.1` e Guzzle `^7.8.2`; o lock mantem Guzzle 7.16.3 **sem alias**.
+Somente o SDK mudou de pacote/versao. Validacoes e pendencia do sandbox em [SDK Pix BB](sdk-pix-bb-php85.md).
+As secoes abaixo preservam o historico da resolucao inicial da PHP8-62, quando o alias ainda era necessario.
+
 **Resumo:** a trava do 8.5 (`ecidade/composer-85.lock`) passa a ter `laravel/framework` 13.43.0 e `laravel/passport`
 13.12.0, com 171 pacotes. Ela foi gerada com o comando único (`docker/composer-85/composer-85.sh`), sem banco e sem subir
 o sistema.
