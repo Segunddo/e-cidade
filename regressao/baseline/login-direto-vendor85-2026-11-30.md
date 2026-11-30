@@ -31,3 +31,16 @@ virou **XPASS(strict)** (falha de propósito): é o sinal para remover o marcado
 - O contêiner foi **restaurado** ao padrão ao terminar (sem montar o `vendor/` do 8.5): o teste voltou a `1 passed, 1 xfailed`.
   O `ecidade/vendor` e o banco da bateria (`caixa.numpref`: 4 linhas) não foram tocados.
 - O login grava o token no banco e o logout o revoga.
+
+## Trava atual da base-php85 (Laravel 13.43, Passport 13, lcobucci/jwt 5.7.0), medida em 2026-11-30
+
+Mesmo procedimento, com o composer-85.lock da base-php85 (6b0bab334) e o ecidade/ montado so-leitura. O contêiner foi restaurado ao fim.
+
+| Passo | 7.4 | 8.5, trava atual |
+|---|---|---|
+| login.php e CAPTCHA | 200, PNG | 200, PNG |
+| POST /v4/login | 200, Bearer | **500**, "The authorization grant type is not supported by the authorization server." |
+| buscar-favoritos, logout | 200 | 500 (sem token) |
+
+Confirma o registro do PR #57: com a trava atual o login para no grant (Passport 13 so aceita grant_type=password com Passport::enablePasswordGrant(), PHP8-39),
+nao mais no jwt. Ou seja, montar o vendor/ do 8.5 sozinho nao fecha o #56 na trava atual: falta o patch do Passport 13 (frente Laravel).

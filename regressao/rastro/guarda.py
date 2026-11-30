@@ -107,6 +107,23 @@ def confere(pontos: list[Ponto], ler: Callable[[str], str | None]) -> list[Estad
     return saida
 
 
+def le_aceitos(tsv: Path) -> set[tuple[str, str]]:
+    """Pontos que ja estavam abertos quando a lista foi gravada: (arquivo, expressao). Cabecalho e linhas em branco sao ignorados."""
+    with open(tsv, encoding="utf-8", newline="") as f:
+        return {(r["arquivo"], r["expressao"]) for r in csv.DictReader(f, delimiter="\t") if r.get("arquivo")}
+
+
+def abertos_fora_dos_aceitos(estados: list[Estado], aceitos: set[tuple[str, str]]) -> list[Estado]:
+    """O que a CI barra: ponto aberto (ou arquivo sumido) que nao estava na lista. Ponto aceito que continua aberto nao barra."""
+    return [e for e in estados if e.estado in ("aberto", "sem-arquivo") and (e.ponto.arquivo, e.ponto.expressao) not in aceitos]
+
+
+def aceitos_que_ja_nao_estao_abertos(estados: list[Estado], aceitos: set[tuple[str, str]]) -> list[tuple[str, str]]:
+    """Itens da lista que ja foram tratados: a lista deve encolher (so aviso, nunca barra)."""
+    abertos = {(e.ponto.arquivo, e.ponto.expressao) for e in estados if e.estado in ("aberto", "sem-arquivo")}
+    return sorted(aceitos - abertos)
+
+
 def resumo(estados: list[Estado]) -> str:
     n = lambda e: sum(1 for x in estados if x.estado == e)
     return f"{len(estados)} pontos | abertos: {n('aberto')} | protegidos: {n('protegido')} | corrigidos: {n('corrigido')} | sem arquivo: {n('sem-arquivo')}"

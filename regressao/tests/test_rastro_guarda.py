@@ -73,6 +73,26 @@ def test_cli_sai_1_com_ponto_aberto_e_0_quando_tudo_foi_tratado(tmp_path, capsys
     assert main(["guarda", str(t), "--raiz", str(raiz)]) == 0
 
 
+def test_ci_so_barra_ponto_aberto_fora_da_lista_de_aceitos(tmp_path, capsys):
+    t = tmp_path / "l.tsv"
+    t.write_text(TSV, encoding="utf-8")
+    aceitos = tmp_path / "aceitos.tsv"
+    aceitos.write_text("arquivo\texpressao\n" + 'a.php\t$x == ""\n', encoding="utf-8")
+    raiz = tmp_path / "src"
+    raiz.mkdir()
+    (raiz / "a.php").write_text('<?php if ($x == "") {}\n', encoding="utf-8")
+    (raiz / "b.php").write_text("<?php if ($aut === 't') {}\n", encoding="utf-8")
+    args = ["guarda", str(t), "--raiz", str(raiz), "--aceitos", str(aceitos)]
+    assert main(args) == 0                                       # a.php segue aberto, mas e aceito
+    (raiz / "b.php").write_text("<?php if ($aut == 't') {}\n", encoding="utf-8")      # reintroduz um ponto que nao era aceito
+    assert main(args) == 1
+    assert "::error::" in capsys.readouterr().out
+    (raiz / "a.php").write_text('<?php if ($x === "") {}\n', encoding="utf-8")        # corrige o aceito: so avisa que a lista pode encolher
+    (raiz / "b.php").write_text("<?php if ($aut === 't') {}\n", encoding="utf-8")
+    assert main(args) == 0
+    assert "pode sair de aceitos.tsv" in capsys.readouterr().out
+
+
 def test_leitor_de_git_le_o_arquivo_de_um_commit(tmp_path):
     def git(*a):
         subprocess.run(["git", "-C", str(tmp_path), *a], check=True, capture_output=True)

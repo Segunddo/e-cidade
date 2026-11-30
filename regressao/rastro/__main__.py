@@ -215,6 +215,8 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--repo", type=Path, default=Path.cwd(), help="repositorio git para o --ref")
     g.add_argument("--raiz", type=Path, help="pasta com o codigo (padrao: a montada nos contêineres)")
     g.add_argument("--arquivo", action="append", metavar="TRECHO", help="so os pontos cujo arquivo contem TRECHO (repetivel)")
+    g.add_argument("--aceitos", type=Path, metavar="TSV",
+                   help="(CI) pontos que JA estavam abertos e podem continuar (arquivo<TAB>expressao): so um ponto aberto fora dessa lista faz sair 1")
     rp = sub.add_parser("rastreia-post", help="rastreia os POSTs do catalogo da bateria (restaura as tabelas do caso entre as execucoes)")
     rp.add_argument("telas", nargs="*", help="so estas telas do catalogo (padrao: todas as 'verificado')")
     rp.add_argument("--saida", type=Path, default=Path("rastro-post"))
@@ -247,6 +249,15 @@ def main(argv: list[str] | None = None) -> int:
         ler = guarda.leitor_de_git(a.repo, a.ref) if a.ref else guarda.leitor_de_diretorio(a.raiz or raiz_montada())
         estados = guarda.confere(pontos, ler)
         print(guarda.tabela(estados), "\n\n" + guarda.resumo(estados))
+        if a.aceitos:
+            aceitos = guarda.le_aceitos(a.aceitos)
+            novos = guarda.abertos_fora_dos_aceitos(estados, aceitos)
+            sairam = guarda.aceitos_que_ja_nao_estao_abertos(estados, aceitos)
+            for e in novos:
+                print(f"::error::ponto aberto que nao estava na lista de aceitos: {e.ponto.arquivo} `{e.ponto.expressao}` ({e.estado})")
+            for k in sairam:
+                print(f"aviso: {k[0]} `{k[1]}` ja nao esta aberto: pode sair de {a.aceitos.name}")
+            return 1 if novos else 0
         return 1 if any(e.estado in ("aberto", "sem-arquivo") for e in estados) else 0
     if a.cmd == "rastreia-post":
         rastreia_posts(list(a.telas), a.saida, a.todos)
