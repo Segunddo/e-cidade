@@ -209,6 +209,12 @@ def main(argv: list[str] | None = None) -> int:
     ex = sub.add_parser("expressao", help="roda a expressao de cada ponto de comparacao do levantamento nos dois runtimes, com valores candidatos")
     ex.add_argument("levantamento", type=Path, help="TSV do levantamento (ex.: baseline/rastro-comparacoes-conferencia-*.tsv)")
     ex.add_argument("--saida", type=Path, default=Path("comparacoes-expressao.md"))
+    g = sub.add_parser("guarda", help="diz, so lendo o codigo, quais pontos do levantamento de comparacoes frouxas ainda estao abertos (sai 1 se algum)")
+    g.add_argument("levantamento", type=Path, help="TSV do levantamento (baseline/rastro-comparacoes-conferencia-*.tsv)")
+    g.add_argument("--ref", help="le o codigo de um commit/branch (ex.: origin/base-php85) em vez da arvore montada nos contêineres")
+    g.add_argument("--repo", type=Path, default=Path.cwd(), help="repositorio git para o --ref")
+    g.add_argument("--raiz", type=Path, help="pasta com o codigo (padrao: a montada nos contêineres)")
+    g.add_argument("--arquivo", action="append", metavar="TRECHO", help="so os pontos cujo arquivo contem TRECHO (repetivel)")
     rp = sub.add_parser("rastreia-post", help="rastreia os POSTs do catalogo da bateria (restaura as tabelas do caso entre as execucoes)")
     rp.add_argument("telas", nargs="*", help="so estas telas do catalogo (padrao: todas as 'verificado')")
     rp.add_argument("--saida", type=Path, default=Path("rastro-post"))
@@ -235,6 +241,13 @@ def main(argv: list[str] | None = None) -> int:
         a.saida.write_text(expressao.relatorio_do_levantamento(a.levantamento, containers_do_ambiente()), encoding="utf-8")
         print("->", a.saida)
         return 0
+    if a.cmd == "guarda":
+        from regressao.rastro import guarda
+        pontos = [p for p in guarda.le_pontos(a.levantamento) if not a.arquivo or any(t in p.arquivo for t in a.arquivo)]
+        ler = guarda.leitor_de_git(a.repo, a.ref) if a.ref else guarda.leitor_de_diretorio(a.raiz or raiz_montada())
+        estados = guarda.confere(pontos, ler)
+        print(guarda.tabela(estados), "\n\n" + guarda.resumo(estados))
+        return 1 if any(e.estado in ("aberto", "sem-arquivo") for e in estados) else 0
     if a.cmd == "rastreia-post":
         rastreia_posts(list(a.telas), a.saida, a.todos)
         return 0
