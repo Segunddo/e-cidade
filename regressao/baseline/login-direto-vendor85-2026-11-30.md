@@ -26,7 +26,7 @@ virou **XPASS(strict)** (falha de propósito): é o sinal para remover o marcado
 ## Limites
 
 - Isto prova o que o PR #57 diz sobre o jwt. Vale para a trava do PHP8-60 (Laravel 8). A trava atual da `base-php85` (Laravel 13, Passport 13,
-  `lcobucci/jwt` 5.7) **não foi testada aqui**; o registro do PR #57 mostra que ela para antes, no grant (`unsupportedGrantType`, PHP8-39).
+  `lcobucci/jwt` 5.7) foi medida na seção seguinte: o login para no grant (`unsupportedGrantType`, PHP8-39), não no jwt.
 - Só o fluxo de login foi comparado. As telas (a bateria) continuam rodando com o `vendor/` do 7.4.
 - O contêiner foi **restaurado** ao padrão ao terminar (sem montar o `vendor/` do 8.5): o teste voltou a `1 passed, 1 xfailed`.
   O `ecidade/vendor` e o banco da bateria (`caixa.numpref`: 4 linhas) não foram tocados.
