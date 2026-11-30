@@ -29,6 +29,8 @@ def test_so_os_pontos_confirmado_ou_plausivel_entram(tmp_path):
     ("if ($x == '') {", "aberto"),                                     # aspas simples
     ('if ($x === 0 || $x == "") {', "protegido"),                      # a correcao do #64
     ('if (is_string($x) && $x == "") {', "protegido"),
+    ('if (($x == "" && $x !== 0 && $x !== 0.0)) {', "protegido"),      # a forma do PR #69: a protecao vem DEPOIS
+    ('if ($x == "" && $y !== 0) {', "aberto"),                         # o teste estrito e de OUTRA variavel
     ('if (isset($x) && $x == "") {', "aberto"),                        # isset nao cobre o 0 (issue #66)
     ('if ($x === "") {', "corrigido"),
     ('if (strlen($x) == 0) {', "corrigido"),

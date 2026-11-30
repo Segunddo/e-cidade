@@ -20,8 +20,10 @@ from pathlib import Path
 from typing import Callable
 
 VEREDITOS_DAS_ISSUES = ("CONFIRMADO", "PLAUSIVEL")
-# teste estrito que protege a comparacao frouxa quando aparece antes dela na mesma linha
-_PROTECAO = re.compile(r"(===|!==)\s*(0|''|\"\"|null|false)\s*(\|\||&&)|(\bis_int|\bis_string|\bis_numeric)\s*\(")   # `isset` nao protege: o 0 passa (issue #66)
+# Protecao na MESMA linha da comparacao frouxa, antes ou depois dela: um teste estrito do mesmo valor (`$x === 0 ||`, `&& $x !== 0`) ou is_*().
+# `isset` nao protege: o 0 passa (issue #66). Antes so se olhava o que vinha antes e o PR #69 poe a protecao depois (`$x != "" && $x !== 0`).
+_ESTRITO = r"(?:===|!==)\s*(?:0(?:\.0)?|''|\"\"|null|false)"
+_PROTECAO_GERAL = re.compile(r"(\bis_int|\bis_string|\bis_numeric)\s*\(")
 
 
 @dataclass(frozen=True)
@@ -57,6 +59,14 @@ def _regex(expressao: str) -> re.Pattern:
     return re.compile(r"\s*".join(partes))
 
 
+def _protegida(linha: str, expressao: str) -> bool:
+    """A linha tem, para a variavel da expressao, um teste estrito (`$v === 0`, `$v !== 0.0`, `$v === ''`...) ou um is_*()."""
+    if _PROTECAO_GERAL.search(linha):
+        return True
+    v = re.search(r"\$\w+", expressao)
+    return bool(v and re.search(re.escape(v.group(0)) + r"\s*" + _ESTRITO, linha))
+
+
 def avalia_ponto(ponto: Ponto, fonte: str | None) -> Estado:
     if fonte is None:
         return Estado(ponto, "sem-arquivo")
@@ -65,7 +75,7 @@ def avalia_ponto(ponto: Ponto, fonte: str | None) -> Estado:
     for n, linha in enumerate(fonte.splitlines(), 1):
         m = rx.search(linha)
         if m:
-            achados.append((n, bool(_PROTECAO.search(linha[:m.start()]))))
+            achados.append((n, _protegida(linha, ponto.expressao)))
     if not achados:
         return Estado(ponto, "corrigido")
     onde = tuple(n for n, _ in achados)
