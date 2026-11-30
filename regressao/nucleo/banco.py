@@ -134,12 +134,17 @@ def confere_baseline(dump: Path) -> None:
     partes = ARQ_SHA256.read_text().split()
     if not partes:
         raise BancoDiferente(f"arquivo de hash vazio ou invalido: {ARQ_SHA256}")
-    if not dump.is_file():
-        raise BancoDiferente(f"dump inexistente: {dump}")
     esperado = partes[0]
+    if not dump.is_file():
+        raise BancoDiferente(
+            f"dump inexistente: {dump}. O arquivo nao vai para o git (so o sha256). Peca a copia oficial ao time e confira com "
+            f"`sha256sum` (tem de dar {esperado}); NAO gere um dump novo: o pg_dump muda o sha256 com os mesmos dados "
+            f"(regressao/README.md, secao 2, issue #36)")
     atual = _sha256(dump)
     if atual != esperado:
-        raise BancoDiferente(f"sha256 do dump {atual} != registrado {esperado}")
+        raise BancoDiferente(
+            f"sha256 do dump {atual} != registrado {esperado}. Este nao e o dump oficial: peca a copia ao time em vez de gerar outro "
+            f"(um dump novo obriga a regravar Laravel e fluxos; regressao/README.md, secao 2)")
 
 
 def hash_tabelas(tabelas: list[str]) -> dict[str, str]:
