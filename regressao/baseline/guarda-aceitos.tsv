@@ -7,7 +7,4 @@ cai3_gerfinanc003.php	$tipoidentificacao == "Matricula :"
 cai3_gerfinanc013.php	strlen($exercicios) != ""
 cai4_geraextrato.php	$contaatual != ''
 cai4_processadebconta001.php	$debcta != ""
-edu2_ataresultadofinal003.php	$nValorFaltas == ''
-edu2_certconclusao002.php	$sResultado == ""
-edu4_atualizacadastrocenso_2009_001.php	$numero_escola != ""
 model/arrecadacao/boletos/RefactorImpressaoBoleto.model.php	$tipoidentificacao == "Matricula :"
