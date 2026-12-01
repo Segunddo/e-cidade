@@ -327,7 +327,7 @@ $at05_solicitado=stripslashes(@$at05_solicitado);
 		    	Motivo:
 		    	<?php
 				$resultmot = $cl_tarefacadmotivo->sql_record("select  at54_sequencial,at54_descr from tarefacadmotivo where at54_tipo = 1 order by at54_descr");
-				if( pg_numrows($resultmot) > 0){
+				if ($resultmot && pg_num_rows($resultmot) > 0){
 				  db_selectrecord('motivo',$resultmot,true,2,"","","","0-Nenhum");
 				}
 				?>

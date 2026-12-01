@@ -75,7 +75,7 @@ $usuario = db_getsession("DB_id_usuario");
 $sqlerro ='false';
 $sqltarefa = "select * from tarefa where at40_sequencial = $tarefa ";
 $resulttarefa = db_query($sqltarefa);
-$linhatarefa = pg_num_rows($resulttarefa);
+$linhatarefa = $resulttarefa ? pg_num_rows($resulttarefa) : null;
 if($linhatarefa>0){
 	db_fieldsmemory($resulttarefa, 0);
 	$data = date("Y-m-d");

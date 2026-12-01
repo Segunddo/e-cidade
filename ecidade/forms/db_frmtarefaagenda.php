@@ -150,7 +150,7 @@ db_input('at13_horafim',5, @$at13_horafim, true, 'text', $db_opcao,"onchange='js
           where at77_tarefa = $at13_tarefa
           order by at77_dataagenda";
   $result = db_query($sql);
-  if ( pg_numrows($result) > 0 ){
+  if ($result && pg_num_rows($result) > 0){
     ?>
     <table border="1">
     <tr>

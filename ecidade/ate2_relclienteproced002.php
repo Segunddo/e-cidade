@@ -239,7 +239,7 @@ if($ordem2=="d"){
 }
 //die($sql);
 $result = db_query($sql);
-$linhas= pg_num_rows($result);
+$linhas= $result ? pg_num_rows($result) : null;
 if($linhas>0){
   if($totalizar=="cp"){
     //totalizador por cliente

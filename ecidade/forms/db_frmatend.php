@@ -81,7 +81,7 @@ if($clatendimento->numrows>0) {
 $sql4   = "select distinct at10_codcli, at10_nome, at10_usuario from db_usuclientes
            where at10_codcli = $clientes order by at10_nome";
 $result_usucliente = db_query($sql4);
-$numlinha = pg_numrows($result_usucliente);
+$numlinha = $result_usucliente ? pg_num_rows($result_usucliente) : null;
 for ($z = 0; $z < $numlinha; $z ++) {
 	if(isset($at10_usuario)||$at10_usuario!="") {
 		if($at10_usuario == Pg_result($result_usucliente, $z, "at10_usuario")) {

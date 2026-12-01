@@ -63,7 +63,7 @@ $at75_seqclimod = $sequencial;
 <?php
 db_input('at75_seqclimod',6,$Iat75_seqclimod,true,'hidden',3,"");
 
-for($i=0;$i<pg_numrows($result);$i++){
+for($i=0;$result && $i<pg_num_rows($result);$i++){
   db_fieldsmemory($result,$i);
   $var1= "at75_codproced_".$codproced;
   global ${$var1};

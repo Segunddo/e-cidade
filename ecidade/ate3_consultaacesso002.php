@@ -176,13 +176,13 @@ echo "</table>";
           where at01_codcli = $codcli";
   $result_cli = db_query($sql);
 
-  echo "<strong>Cliente:</strong> ".pg_result($result_cli,0,'at01_nomecli');
+  echo "<strong>Cliente:</strong> ".($result_cli ? pg_fetch_result($result_cli, 0, 'at01_nomecli') : null);
   
   $sql = "select at25_descr as nome_modulo 
           from atendcadarea 
           where at26_sequencial = $codmod";
   $result_cli = db_query($sql);
-  echo "<strong> Área:</strong> ".pg_result($result_cli,0,'nome_modulo');
+  echo "<strong> Área:</strong> ".($result_cli ? pg_fetch_result($result_cli, 0, 'nome_modulo') : null);
 
   $sql = "select at99_itemcodmod,nome_modulo,count(*) as dl_acessos
           from acesso_clientes 

@@ -103,7 +103,7 @@ if(isset($alterar)) {
 			and at05_seq = $at05_seq;
 		";
 		$res = db_query($sql); 
-		$linhas =pg_num_rows($res);
+		$linhas =$res ? pg_num_rows($res) : null;
 	
 	  	if ($linhas > 0) {
 		    db_fieldsmemory($res, 0);
