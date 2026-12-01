@@ -103,11 +103,18 @@ quebraria os runtimes 5.4).
 | APIs removidas (estático) | 50 `DB::raw` em `app/` (10.0), 10 helpers `str_*`/`array_*` (6.0), 5 `$dates` (10.0), 1 `Passport::routes()` (11.0), 105 usos de PhpOffice (1.8 → 5) |
 | Uso do Silex | só a API REST `api/V1` (20 arquivos); o `use Silex\Application` do `app.php` é import sem uso |
 
+**Decisão de alvo (01/12/2026): Laravel 13, responsável Leonardo.** A escolha foi registrada em
+`docs/migracao-laravel/decisoes-pendentes.md` e substitui a recomendação anterior de Laravel
+12.4. O motivo é que Passport 13 não convive com Laravel 5.6 no banco compartilhado; a
+implementação exige cutover ou isolamento das tabelas OAuth, não coexistência no mesmo schema.
+Esta decisão não aprova mudança de banco nem conclui o plano de transição.
+
 **⚠ O Passport 13 NÃO convive com o 5.6 no banco compartilhado:** a migração dele apaga
 `user_id`, `redirect`, `personal_access_client`, `password_client` de `oauth_clients` (usados
-pelo Passport 4) e passa a exigir segredo com hash. **Usar Passport 12.4** — aceita Laravel 12 e
-só acrescenta colunas opcionais (`secret` nullable, `provider`), o que o Passport 4 tolera. O
-password grant (o login usa) vem desligado no 12: `Passport::enablePasswordGrant()`.
+pelo Passport 4) e passa a exigir segredo com hash. A recomendação histórica de **Passport
+12.4** deixa de ser o alvo final após a decisão acima; segue sendo apenas uma alternativa de
+coexistência se a equipe optar por manter o banco compartilhado durante a transição. O password
+grant (o login usa) vem desligado no 12: `Passport::enablePasswordGrant()`.
 
 **Conclusão:** o legado não depende do Laravel novo nem é afetado por ele — 3.294 telas iguais.
 O custo está todo na camada HTTP (`app/` + `api/V1`), que hoje nem inicializa. A ordem certa é
