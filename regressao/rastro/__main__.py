@@ -184,6 +184,32 @@ def analisa(telas: list[str], saida: Path, instrumentar: bool = True) -> int:
     return 0
 
 
+def rodada_cobertura(telas: list[str], saida: Path) -> int:
+    """Roda cada tela nos dois runtimes com o Xdebug em modo coverage e escreve cobertura.md. Reinicia o Apache dos dois contêineres
+    (ligar e desligar o modo): nao rode junto com uma rodada da bateria."""
+    from regressao.rastro import cobertura, lint, xdebug
+    c = containers_do_ambiente()
+    saida.mkdir(parents=True, exist_ok=True)
+    sid = executor.nova_sessao()
+    ref, novo = {}, {}
+    for n in (c.ref, c.php_novo):
+        xdebug.prepara(n)
+        cobertura.prepara(n)
+        xdebug.modo(n, "cobertura")
+    try:
+        for t in telas:
+            ref = cobertura.junta(ref, cobertura.coleta_requisicao(sid, t, c.ref))
+            novo = cobertura.junta(novo, cobertura.coleta_requisicao(sid, t, c.php_novo))
+    finally:
+        for n in (c.ref, c.php_novo):
+            xdebug.modo(n, "off")
+    arvore = lint.arquivos_php(raiz_montada(c.php_novo))
+    (saida / "cobertura.md").write_text(cobertura.relatorio(ref, novo, arvore, telas), encoding="utf-8")
+    cobertura.grava_json(ref, saida / "ref.json"); cobertura.grava_json(novo, saida / "novo.json")
+    print("->", saida / "cobertura.md")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="python -m regressao.rastro", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--projeto", metavar="modulo:NOME",
@@ -217,6 +243,18 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--arquivo", action="append", metavar="TRECHO", help="so os pontos cujo arquivo contem TRECHO (repetivel)")
     g.add_argument("--aceitos", type=Path, metavar="TSV",
                    help="(CI) pontos que JA estavam abertos e podem continuar (arquivo<TAB>expressao): so um ponto aberto fora dessa lista faz sair 1")
+    co = sub.add_parser("cobertura", help="cobertura de linha das requisicoes nos dois runtimes (Xdebug coverage) e as linhas que rodam so num lado")
+    co.add_argument("telas", nargs="*"); co.add_argument("--arquivo-telas", type=Path, help="uma tela por linha")
+    co.add_argument("--saida", type=Path, default=Path("cobertura"))
+    li = sub.add_parser("lint", help="php -l na arvore (ou so nos arquivos que o PR muda); sai 1 se um arquivo que nao compila nao estiver em --aceitos")
+    li.add_argument("--raiz", type=Path, required=True, help="pasta do codigo (ex.: ecidade)")
+    li.add_argument("--php", default="php", help="comando do PHP (ex.: 'docker exec ecidade74_php85 php')")
+    li.add_argument("--remoto", help="pasta equivalente a --raiz dentro do contêiner (ex.: /var/www/html)")
+    li.add_argument("--mudados", metavar="BASE", help="so os arquivos alterados desde BASE (ex.: origin/base-php85); usa --repo")
+    li.add_argument("--repo", type=Path, default=Path.cwd())
+    li.add_argument("--prefixo", default="ecidade/", help="pasta do codigo dentro do repositorio, para --mudados")
+    li.add_argument("--aceitos", type=Path, metavar="TSV", help="arquivos que ja nao compilam e podem continuar (coluna arquivo)")
+    li.add_argument("--paralelo", type=int, default=8)
     rp = sub.add_parser("rastreia-post", help="rastreia os POSTs do catalogo da bateria (restaura as tabelas do caso entre as execucoes)")
     rp.add_argument("telas", nargs="*", help="so estas telas do catalogo (padrao: todas as 'verificado')")
     rp.add_argument("--saida", type=Path, default=Path("rastro-post"))
@@ -259,6 +297,26 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"aviso: {k[0]} `{k[1]}` ja nao esta aberto: pode sair de {a.aceitos.name}")
             return 1 if novos else 0
         return 1 if any(e.estado in ("aberto", "sem-arquivo") for e in estados) else 0
+    if a.cmd == "cobertura":
+        telas = list(a.telas) + (a.arquivo_telas.read_text().split() if a.arquivo_telas else [])
+        if not telas:
+            p.error("informe telas ou --arquivo-telas")
+        return rodada_cobertura(telas, a.saida)
+    if a.cmd == "lint":
+        from regressao.rastro import lint
+        so = lint.arquivos_mudados(a.repo, a.mudados, a.prefixo) if a.mudados else None
+        falhas = lint.lint(a.raiz, a.php, so, a.remoto, a.paralelo)
+        olhados = so if so is not None else lint.arquivos_php(a.raiz)
+        print(lint.tabela(falhas), f"\n\n{len(olhados)} arquivos olhados | nao compilam: {len(falhas)}")
+        if a.aceitos:
+            aceitos = lint.le_aceitos(a.aceitos)
+            novos = lint.fora_dos_aceitos(falhas, aceitos)
+            for f in novos:
+                print(f"::error::arquivo que nao compila e nao esta na lista de aceitos: {f.arquivo}: {f.mensagem}")
+            for k in lint.aceitos_que_ja_compilam(falhas, aceitos, olhados):
+                print(f"aviso: {k} ja compila: pode sair de {a.aceitos.name}")
+            return 1 if novos else 0
+        return 1 if falhas else 0
     if a.cmd == "rastreia-post":
         rastreia_posts(list(a.telas), a.saida, a.todos)
         return 0

@@ -48,6 +48,15 @@ def test_normaliza_dom_tira_scripts_estilos_datas_horas_sessao_e_saudacao():
     assert out == out2
 
 
+def test_campos_hidden_de_data_nao_dependem_do_dia_da_gravacao():
+    a = '<input name="z01_cadast_dia" type="hidden" id="z01_cadast_dia" value="18" size="2"><input name="z01_nome" value="18">'
+    b = a.replace('value="18" size', 'value="30" size')
+    assert fluxos.normaliza_dom(a) == fluxos.normaliza_dom(b)
+    assert 'name="z01_nome" value="18"' in fluxos.normaliza_dom(a)      # so os campos _dia/_mes/_ano
+    base = {"passos": [{"dom": a, "nome": "x"}]}
+    assert fluxos._mascara_datas_hidden(base)["passos"][0]["dom"] == fluxos._mascara_datas_hidden({"passos": [{"dom": b, "nome": "x"}]})["passos"][0]["dom"]
+
+
 def test_normaliza_dom_omite_a_lista_de_ultimos_acessos_do_modulo():
     """`modulos.php` lista os ultimos acessos do usuario (db_logsacessa, janela por data): e historico
     de uso, nao comportamento da tela; muda a cada rodada de fluxos."""
