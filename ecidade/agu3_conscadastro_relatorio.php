@@ -34,7 +34,7 @@ $pdf->Open();
 $pdf->AliasNbPages();
 $pdf->AddPage();
 require(modification("libs/db_conectapdf.php"));
-for ($totalRegistos=0;$totalRegistos<sizeof($parametro);$totalRegistos++){
+for ($totalRegistos=0;$totalRegistos<(is_array($parametro) || $parametro instanceof \Countable ? sizeof($parametro) : ($parametro === null ? 0 : 1));$totalRegistos++){
   // $parametro recebe cod_matricula
 $sql = "
   select proprietario.* , c.z01_nome as promitente,

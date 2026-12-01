@@ -168,7 +168,7 @@ $sSqlConsulta .= "        left   join  macrozonas         on macrozonas.j224_seq
 $sSqlConsulta .= "  where proprietario.j01_matric = {$oGet->matricula} limit 1                                                                                    ";
 
 $rsSqlConsulta = db_query($sSqlConsulta);
-$iNumRows = pg_num_rows($rsSqlConsulta);
+$iNumRows = ($rsSqlConsulta ? pg_num_rows($rsSqlConsulta) : null);
 if ($iNumRows == 0) {
     db_redireciona('db_erros.php?fechar=true&db_erro=Não existem registros cadastrados.');
 }
@@ -253,7 +253,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
         $sSqlAreaTotal .= "             and j34_lote   = '{$oDados->j34_lote}'                                  ";
         $sSqlAreaTotal .= "             and j01_baixa is null ) as x                                            ";
         $rsSqlAreaTotal = db_query($sSqlAreaTotal);
-        $iNumRowsAreaTotal = pg_num_rows($rsSqlAreaTotal);
+        $iNumRowsAreaTotal = ($rsSqlAreaTotal ? pg_num_rows($rsSqlAreaTotal) : null);
 
         $nAreaRealLote = '0';
         if ($iNumRowsAreaTotal > 0) {
@@ -316,7 +316,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
         $sSqlCaractLote .= "         left  outer join cargrup on caracter.j31_grupo  = cargrup.j32_grupo     ";
         $sSqlCaractLote .= "   where carlote.j35_idbql  = {$oDados->j01_idbql}                               ";
         $rsSqlCaractLote = db_query($sSqlCaractLote);
-        $iNumRowsCaractLote = pg_num_rows($rsSqlCaractLote);
+        $iNumRowsCaractLote = ($rsSqlCaractLote ? pg_num_rows($rsSqlCaractLote) : null);
 
         if ($iNumRowsCaractLote > 0) {
 
@@ -355,7 +355,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
         $sSqlCaractFace .= "        inner join cargrup  on cargrup.j32_grupo    = caracter.j31_grupo   ";
         $sSqlCaractFace .= "  where testada.j36_idbql  = {$oDados->j01_idbql}                          ";
         $rsSqlCaractFace = db_query($sSqlCaractFace);
-        $iNumRowsCaractFace = pg_num_rows($rsSqlCaractFace);
+        $iNumRowsCaractFace = ($rsSqlCaractFace ? pg_num_rows($rsSqlCaractFace) : null);
 
         if ($iNumRowsCaractFace > 0) {
 
@@ -390,7 +390,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
         $sSqlDadosTestadaLote .= "         inner join orientacao    on testada.j36_orientacao  = orientacao.j64_sequencial";
         $sSqlDadosTestadaLote .= "   where j36_idbql = {$oDados->j01_idbql}                                        ";
         $rsSqlDadosTestadaLote = db_query($sSqlDadosTestadaLote);
-        $iNumRowsDadosTestadaLote = pg_num_rows($rsSqlDadosTestadaLote);
+        $iNumRowsDadosTestadaLote = ($rsSqlDadosTestadaLote ? pg_num_rows($rsSqlDadosTestadaLote) : null);
 
         if ($iNumRowsDadosTestadaLote > 0) {
 
@@ -441,7 +441,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
         $sSqlDadosTestadaInterna .= "  where j39_idbql = {$oDados->j01_idbql}                                   ";
         $rsSqlDadosTestadaInterna = db_query($sSqlDadosTestadaInterna);
 
-        $iNumRowsDadosTestadaInterna = pg_num_rows($rsSqlDadosTestadaInterna);
+        $iNumRowsDadosTestadaInterna = ($rsSqlDadosTestadaInterna ? pg_num_rows($rsSqlDadosTestadaInterna) : null);
 
         if ($iNumRowsDadosTestadaInterna > 0) {
 
@@ -469,7 +469,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
     $sSqlOutrosProprietarios .= "          inner join tipoproprietario ON tipoproprietario.j163_tipoproprietario = propri.j42_tipoproprietario ";
     $sSqlOutrosProprietarios .= "    where propri.j42_matric = {$oDados->j01_matric}                                                           ";
     $rsSqlOutrosProprietarios = db_query($sSqlOutrosProprietarios);
-    $iNumRowsOutrosProprietarios = pg_num_rows($rsSqlOutrosProprietarios);
+    $iNumRowsOutrosProprietarios = ($rsSqlOutrosProprietarios ? pg_num_rows($rsSqlOutrosProprietarios) : null);
 
     $existeOutroProprietario = $iNumRowsOutrosProprietarios == 1;
     $existemOutrosProprietarios = $iNumRowsOutrosProprietarios > 1;
@@ -505,7 +505,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
         $sSqlDadosProprietario .= "         inner join tipoproprietario ON tipoproprietario.j163_tipoproprietario = iptubase.j01_tipoproprietario ";
         $sSqlDadosProprietario .= "   where proprietario.j01_matric = {$oDados->j01_matric}                                                       ";
         $rsSqlDadosProprietario = db_query($sSqlDadosProprietario);
-        $iNumRowsDadosProprietario = pg_num_rows($rsSqlDadosProprietario);
+        $iNumRowsDadosProprietario = ($rsSqlDadosProprietario ? pg_num_rows($rsSqlDadosProprietario) : null);
 
         if ($iNumRowsDadosProprietario > 0) {
 
@@ -588,7 +588,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
         $sSqlPromitentes .= "     where j41_matric = {$oDados->j01_matric}                                                              ";
         $sSqlPromitentes .= "       and promitente.j41_tipopro is true                                                                  ";
         $rsSqlPromitentes = db_query($sSqlPromitentes);
-        $iNumRowsPromitentes = pg_num_rows($rsSqlPromitentes);
+        $iNumRowsPromitentes = ($rsSqlPromitentes ? pg_num_rows($rsSqlPromitentes) : null);
 
         if ($iNumRowsPromitentes > 0) {
 
@@ -634,7 +634,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
         $sSqlOutrosPromitentes .= "     where j41_matric = {$oDados->j01_matric}                                                               ";
         $sSqlOutrosPromitentes .= "       and promitente.j41_tipopro is false                                                                  ";
         $rsSqlOutrosPromitentes = db_query($sSqlOutrosPromitentes);
-        $iNumRowsOutrosPromitentes = pg_num_rows($rsSqlOutrosPromitentes);
+        $iNumRowsOutrosPromitentes = ($rsSqlOutrosPromitentes ? pg_num_rows($rsSqlOutrosPromitentes) : null);
 
         if ($iNumRowsOutrosPromitentes > 0) {
 
@@ -710,7 +710,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
         $sSqlEnderecoEntrega .= "  where j43_matric = {$oDados->j01_matric}                                  ";
 
         $rsSqlEnderecoEntrega = db_query($sSqlEnderecoEntrega);
-        $iNumRowsEnderecoEntrega = pg_num_rows($rsSqlEnderecoEntrega);
+        $iNumRowsEnderecoEntrega = ($rsSqlEnderecoEntrega ? pg_num_rows($rsSqlEnderecoEntrega) : null);
 
         if ($iNumRowsEnderecoEntrega > 0) {
 
@@ -757,7 +757,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
         $sSqlEdificacoes .= "  order by iptuconstr.j39_idcons                                                      ";
         $rsSqlEdificacoes = db_query($sSqlEdificacoes);
 
-        $iNumRowsEdificacoes = pg_num_rows($rsSqlEdificacoes);
+        $iNumRowsEdificacoes = ($rsSqlEdificacoes ? pg_num_rows($rsSqlEdificacoes) : null);
 
         if ($iNumRowsEdificacoes > 0) {
 
@@ -818,7 +818,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
         $sSqlRegistroImoveis .= "        inner join setorregimovel on setorregimovel.j69_sequencial = iptubaseregimovel.j04_setorregimovel  ";
         $sSqlRegistroImoveis .= "  where iptubaseregimovel.j04_matric = {$oDados->j01_matric}                                               ";
         $rsSqlRegistroImoveis = db_query($sSqlRegistroImoveis);
-        $iNumRowsRegistroImoveis = pg_num_rows($rsSqlRegistroImoveis);
+        $iNumRowsRegistroImoveis = ($rsSqlRegistroImoveis ? pg_num_rows($rsSqlRegistroImoveis) : null);
 
         if ($iNumRowsRegistroImoveis > 0) {
 
@@ -853,7 +853,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
         $sSqlIsencoes .= "      and tipoisen.j45_tipo = iptuisen.j46_tipo                                    ";
         $sSqlIsencoes .= " order by j46_dtini desc                                                           ";
         $rsSqlIsencoes = db_query($sSqlIsencoes);
-        $iNumRowsIsencoes = pg_num_rows($rsSqlIsencoes);
+        $iNumRowsIsencoes = ($rsSqlIsencoes ? pg_num_rows($rsSqlIsencoes) : null);
 
         if ($iNumRowsIsencoes > 0) {
 
@@ -882,7 +882,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
                 $sSqlTaxas .= "                                 and isentaxa.j56_receit         = tabrec.k02_codigo                ";
                 $sSqlTaxas .= "  order by k02_codigo                                                                               ";
                 $rsSqlTaxas = db_query($sSqlTaxas);
-                $iNumRowsTaxas = pg_num_rows($rsSqlTaxas);
+                $iNumRowsTaxas = ($rsSqlTaxas ? pg_num_rows($rsSqlTaxas) : null);
 
                 if ($iNumRowsTaxas > 0) {
 
@@ -917,7 +917,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
         $sSqlAverbacoes .= "         inner join cgm        on z01_numcgm = j01_numcgm                        ";
         $sSqlAverbacoes .= "   where j75_matric = {$oDados->j01_matric}                                      ";
         $rsSqlAverbacoes = db_query($sSqlAverbacoes);
-        $iNumRowsAverbacoes = pg_num_rows($rsSqlAverbacoes);
+        $iNumRowsAverbacoes = ($rsSqlAverbacoes ? pg_num_rows($rsSqlAverbacoes) : null);
 
         if ($iNumRowsAverbacoes > 0) {
 
@@ -984,7 +984,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
         $sSqlIptuCalc .= " order by iptucalc.j23_anousu desc                                                    ";
 
         $rsSqlIptuCalc = db_query($sSqlIptuCalc);
-        $iNumRowsIptuCalc = pg_num_rows($rsSqlIptuCalc);
+        $iNumRowsIptuCalc = ($rsSqlIptuCalc ? pg_num_rows($rsSqlIptuCalc) : null);
 
         if ($iNumRowsIptuCalc > 0) {
 
@@ -1147,7 +1147,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
 
                 $rsSqlValoresLancados = db_query($sSqlValoresLancados);
 
-                $iNumRowsValoresLancados = pg_num_rows($rsSqlValoresLancados);
+                $iNumRowsValoresLancados = ($rsSqlValoresLancados ? pg_num_rows($rsSqlValoresLancados) : null);
                 if ($iNumRowsValoresLancados > 0) {
 
                     for ($zInd = 0; $zInd < $iNumRowsValoresLancados; $zInd++) {
@@ -1183,7 +1183,7 @@ for ($iInd = 0; $iInd < $iNumRows; $iInd++) {
         $sSqlOutrosDados .= "   from matricobs                                                               ";
         $sSqlOutrosDados .= " where j26_matric = {$oDados->j01_matric}                                       ";
         $rsSqlOutrosDados = db_query($sSqlOutrosDados);
-        $iNumRowsOutrosDados = pg_num_rows($rsSqlOutrosDados);
+        $iNumRowsOutrosDados = ($rsSqlOutrosDados ? pg_num_rows($rsSqlOutrosDados) : null);
 
         if ($iNumRowsOutrosDados > 0) {
 

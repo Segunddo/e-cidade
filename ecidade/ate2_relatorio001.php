@@ -123,8 +123,8 @@ $pdf->Cell(3, 1, "TÉCNICO(S) DO ATENDIMENTO: ", 0, 0, "L", 0);
 $pdf->Ln(3);
 $pdf->SetFont($Letra, '', 7);
 $pdf->SetFillColor(225);
-if (pg_numrows($result1) > 1) {
-	for ($i = 0; $i < pg_numrows($result1); $i ++) {
+if (($result1 ? pg_numrows($result1) : null) > 1) {
+	for ($i = 0; $i < ($result1 ? pg_numrows($result1) : null); $i ++) {
 		db_fieldsmemory($result1, $i);
 		$pdf->MultiCell(190, 4, ''.$nome, 0, "J", 0);
 	}

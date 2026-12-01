@@ -90,7 +90,7 @@ class PDF extends FPDF {
                                    url,
                                    logo
                             from db_config where codigo = ".db_getsession("DB_instit"));
-    $url = ($dados ? @pg_result($dados,0,"url") : null);
+    $url = ($dados ? @($dados ? pg_result($dados,0,"url") : null) : null);
     $this->SetXY(1,1);
     $this->Image('imagens/files/'.($dados ? pg_result($dados,0,"logo") : null),7,3,20);
 
@@ -183,7 +183,7 @@ class PDF extends FPDF {
                       	    and modulo = ".db_getsession("DB_modulo");
 
     	$rsMenuAcess   = db_query($conn,$sSqlMenuAcess);
-    	$sMenuAcess    = substr(pg_result($rsMenuAcess, 0, "menu"), 0, 50);
+    	$sMenuAcess    = substr(($rsMenuAcess ? pg_result($rsMenuAcess, 0, "menu") : null), 0, 50);
 
 	    //Position at 1.5 cm from bottom
 	    $this->SetFont('Arial','',5);
@@ -194,8 +194,8 @@ class PDF extends FPDF {
 	    $nome = @$GLOBALS["HTTP_SERVER_VARS"]["PHP_SELF"];
 	    $nome = substr($nome,strrpos($nome,"/")+1);
 	    $result_nomeusu = db_query($conn, "select nome as nomeusu from db_usuarios where id_usuario =".db_getsession("DB_id_usuario"));
-	    if (pg_numrows($result_nomeusu)>0){
-	    	$nomeusu = pg_result($result_nomeusu,0,0);
+	    if (($result_nomeusu ? pg_numrows($result_nomeusu) : null)>0){
+	    	$nomeusu = ($result_nomeusu ? pg_result($result_nomeusu,0,0) : null);
 	    }
 	    if (isset($nomeusu)&&$nomeusu!=""){
 	    	$emissor = $nomeusu;

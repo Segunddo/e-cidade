@@ -126,7 +126,7 @@ $sSqlK050 .= "       ( select rhregime.rh30_vinculomanad
                                     and r20_regist = rh02_regist
                                     and r20_instit = rh02_instit))";
 
-     $tabelaPrevidencia = implode(', ', $tabelas);
+     $tabelaPrevidencia = (is_array($tabelas) ? implode(', ', $tabelas) : null);
      if ( !empty($tabelaPrevidencia ) ){
         $sSqlK050 .= "   and rhpessoalmov.rh02_tbprev in ({$tabelaPrevidencia}) ";
      }
@@ -167,7 +167,7 @@ $sSqlK050 .= "       ( select rhregime.rh30_vinculomanad
   
   function getSqlK250($iInstit, $sDataini, $sDatafim, $tabelas = array() ) {
 
-      $tabelaPrevidencia = implode(', ', $tabelas);
+      $tabelaPrevidencia = (is_array($tabelas) ? implode(', ', $tabelas) : null);
       $filtraTabelaPrevidenciaria = '';
       if ( !empty($tabelaPrevidencia ) ){
           $filtraTabelaPrevidenciaria = " and rhpessoalmov.rh02_tbprev in ({$tabelaPrevidencia}) ";
@@ -405,7 +405,7 @@ $sSqlK050 .= "       ( select rhregime.rh30_vinculomanad
   
   function getSqlK300($iInstit,$sDataini,$sDatafim, $tabelas = array() ) {
 
-      $tabelaPrevidencia = implode(', ', $tabelas);
+      $tabelaPrevidencia = (is_array($tabelas) ? implode(', ', $tabelas) : null);
       $filtraTabelaPrevidenciaria = '';
       if ( !empty($tabelaPrevidencia ) ){
           $filtraTabelaPrevidenciaria = " and rhpessoalmov.rh02_tbprev in ({$tabelaPrevidencia}) ";

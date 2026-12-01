@@ -234,7 +234,7 @@ $y = 140;
 $imposto_avalia = str_replace(".", "", $imposto_avalia);
 $imposto_avalia = str_replace(",", ".", $imposto_avalia);
 
-$valorDesconto = $oTipoTransacao->it04_desconto * ($imposto_avalia / 100);
+$valorDesconto = $oTipoTransacao->it04_desconto * ((is_string($imposto_avalia) && !preg_match('/^\s*[+-]?\.?\d/', $imposto_avalia) ? 0 : $imposto_avalia) / 100);
 
 $subtotal = $imposto_avalia;
 foreach($dadosDasTaxas as $taxas) {
@@ -264,11 +264,11 @@ foreach($dadosDasTaxas as $taxas) {
     $valor = str_replace(".", "", $taxas->valor);
     $valor = str_replace(",", ".", $valor);
 
-    $subtotal += (float)$valor;
+    $subtotal = (is_string($subtotal) && !preg_match('/^\s*[+-]?\.?\d/', $subtotal) ? 0 : $subtotal) + (float)$valor;
 
 }
 
-$totalRecolher = $subtotal - $valorDesconto;
+$totalRecolher = (is_string($subtotal) && !preg_match('/^\s*[+-]?\.?\d/', $subtotal) ? 0 : $subtotal) - $valorDesconto;
 
 
 

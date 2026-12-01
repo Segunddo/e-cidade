@@ -38,7 +38,7 @@ $sql="select j01_matric,
 	  order by $ordem
 ";
 $result=db_query($sql);
-if(pg_numrows($result)==0){
+if(($result ? pg_numrows($result) : null)==0){
    db_redireciona('db_erros.php?fechar=true&db_erro=Não existem matrículas Calculadas: Exercício:'.$db_anousu);
 }else{
 
@@ -74,7 +74,7 @@ $totvlrbombeiro=0;
 $totvlrlimpeza=0;
 $totvlrgeral=0;
 
-for($i = 0;$i < pg_numrows($result);$i++){
+for($i = 0;$i < ($result ? pg_numrows($result) : null);$i++){
   db_fieldsmemory($result,$i);
   //echo $j01_matric;
   if($linha > 55 ){
@@ -105,7 +105,7 @@ for($i = 0;$i < pg_numrows($result);$i++){
   $vlrlimpeza = 0;
   $vlrbombeiro = 0;
   $vlrgeral = 0;  
-  for($x=0;$x<pg_numrows($resultv);$x++){
+  for($x=0;$x<($resultv ? pg_numrows($resultv) : null);$x++){
     db_fieldsmemory($resultv,$x);
 	if($j21_receit==7){
 	  $vlriptu += $j21_valor;

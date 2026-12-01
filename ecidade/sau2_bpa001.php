@@ -39,7 +39,7 @@ $head2 = "ARQUIVO: $bpa";
 $head3 = "DATA: ".date ( 'd/m/Y', db_getsession ( "DB_datausu" ) );
 
 
-$aBPA = file( $bpa );
+$aBPA = ((string) $bpa === '' ? false : file( $bpa ));
 $sTipo = "";
 $sTipoant = "";
 $iReg = 0;

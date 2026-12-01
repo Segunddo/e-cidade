@@ -201,7 +201,7 @@ $at05_solicitado=stripslashes(@$at05_solicitado);
 						//echo"<br>$sqlusu<br>";
 					}
 					$rs_atend = $clatendimento->sql_record($sqlusu);
-					$linhas =pg_num_rows($rs_atend);
+					$linhas =($rs_atend ? pg_num_rows($rs_atend) : null);
 					?>
 					<select name="usuorigem[]" multiple size="5">
 					<?php
@@ -327,7 +327,7 @@ $at05_solicitado=stripslashes(@$at05_solicitado);
 		    	Motivo:
 		    	<?php
 				$resultmot = $cl_tarefacadmotivo->sql_record("select  at54_sequencial,at54_descr from tarefacadmotivo where at54_tipo = 1 order by at54_descr");
-				if( pg_numrows($resultmot) > 0){
+				if( ($resultmot ? pg_numrows($resultmot) : null) > 0){
 				  db_selectrecord('motivo',$resultmot,true,2,"","","","0-Nenhum");
 				}
 				?>
@@ -416,7 +416,7 @@ $at05_solicitado=stripslashes(@$at05_solicitado);
 				<b>
 		    	Procedimento:
 		    	<?php
-		    	if( $result_syscadproced==null || pg_numrows($result_syscadproced) == 0 ){
+		    	if( $result_syscadproced==null || ($result_syscadproced ? pg_numrows($result_syscadproced) : null) == 0 ){
 				  $result_syscadproced = db_query("select 0 as codproced,'Nenhuma' as descrproced");
 		    	}
 		    	db_selectrecord('codproced',$result_syscadproced,true,$db_opcao,"","","","","js_verifica();");
@@ -466,7 +466,7 @@ $at05_solicitado=stripslashes(@$at05_solicitado);
   				";
 //  				die($sqltarefa);
 					$resulttarefa = db_query($sqltarefa);
-					$linhastarefa = pg_num_rows($resulttarefa);
+					$linhastarefa = ($resulttarefa ? pg_num_rows($resulttarefa) : null);
 					if ($linhastarefa>0){
 					  db_selectrecord('at40_sequencial',$resulttarefa,true,$db_opcao,"","","","0-Nenhum","js_disablebotao(this.value);");
 				?>

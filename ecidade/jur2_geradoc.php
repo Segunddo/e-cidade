@@ -71,7 +71,7 @@ $grupodocumento = 0;
 if (isset ($dadosini) && $dadosini != "") {
 	$matriz =explode("xx", $dadosini);
 }
-for ($q = 0; $q < sizeof($matriz); $q ++) {
+for ($q = 0; $q < (is_array($matriz) || $matriz instanceof \Countable ? sizeof($matriz) : ($matriz === null ? 0 : 1)); $q ++) {
 	if ($matriz[$q] != "") {
 		$dadosi =explode("ww", $matriz[$q]);
 		$inicial = $dadosi[0];

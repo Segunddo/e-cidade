@@ -317,7 +317,7 @@ class cl_receita_saldo_mes_complemento
         }
         $this->result = db_query($this->sql);
         if ($this->result != false) {
-            $this->numrows = pg_num_rows($this->result);
+            $this->numrows = ($this->result ? pg_num_rows($this->result) : null);
         } else {
             $this->numrows = 0;
         }
@@ -342,7 +342,7 @@ class cl_receita_saldo_mes_complemento
         db_query("CREATE TEMPORARY TABLE work_plano AS " . $this->sql);
         db_query("CREATE INDEX work_plano_estrut ON work_plano(o57_fonte)");
         $result = db_query("SELECT * FROM work_plano");
-        for ($i = 0; $i < pg_num_rows($result); $i++) {
+        for ($i = 0; $i < ($result ? pg_num_rows($result) : null); $i++) {
             db_fieldsmemory($result, $i);
             $sSqlSaldoPrevisao = "SELECT mes,coalesce(o34_valor, 0) as valor, {$o70_codrec} as receita
                                  from  generate_series(1,12) as mes";
@@ -419,11 +419,11 @@ class cl_receita_saldo_mes_complemento
 
                 $sSql = "select o57_descr from work_plano where o57_fonte = '$estrutural'";
                 $result_estrut = db_query($sSql);
-                if (pg_num_rows($result_estrut) == 0) {
+                if (($result_estrut ? pg_num_rows($result_estrut) : null) == 0) {
                     $result_estrut = db_query(
                         "select o57_descr from orcfontes where o57_anousu = " . $this->anousu . " and o57_fonte = '$estrutural'");
 
-                    if (pg_num_rows($result_estrut) <= 0) {
+                    if (($result_estrut ? pg_num_rows($result_estrut) : null) <= 0) {
                         echo "Conta não encontrada nas fontes de Receita Comando:<br>"
                             . "select o57_descr from orcfontes where o57_anousu = " . $this->anousu
                             . " and o57_fonte = '$estrutural'";
@@ -560,7 +560,7 @@ class cl_receita_saldo_mes_complemento
         $this->result = db_query($sql);
 
         if ($this->result != false) {
-            $this->numrows = pg_num_rows($this->result);
+            $this->numrows = ($this->result ? pg_num_rows($this->result) : null);
         } else {
             $this->numrows = 0;
         }
@@ -762,7 +762,7 @@ class cl_receita_saldo_mes
         }
         $this->result = db_query($this->sql);
         if ($this->result != false) {
-            $this->numrows = pg_num_rows($this->result);
+            $this->numrows = ($this->result ? pg_num_rows($this->result) : null);
         } else {
             $this->numrows = 0;
         }
@@ -787,7 +787,7 @@ class cl_receita_saldo_mes
         db_query("CREATE TEMPORARY TABLE work_plano AS " . $this->sql);
         db_query("CREATE INDEX work_plano_estrut ON work_plano(o57_fonte)");
         $result = db_query("SELECT * FROM work_plano");
-        for ($i = 0; $i < pg_num_rows($result); $i++) {
+        for ($i = 0; $i < ($result ? pg_num_rows($result) : null); $i++) {
             db_fieldsmemory($result, $i);
             $sSqlSaldoPrevisao = "SELECT mes,coalesce(o34_valor, 0) as valor, {$o70_codrec} as receita
                                  from  generate_series(1,12) as mes";
@@ -863,11 +863,11 @@ class cl_receita_saldo_mes
                 }
 
                 $result_estrut = db_query("select o57_descr from work_plano where o57_fonte = '$estrutural'");
-                if (pg_num_rows($result_estrut) == 0) {
+                if (($result_estrut ? pg_num_rows($result_estrut) : null) == 0) {
                     $result_estrut = db_query(
                         "select o57_descr from orcfontes where o57_anousu = " . $this->anousu . " and o57_fonte = '$estrutural'");
 
-                    if (pg_num_rows($result_estrut) == 0) {
+                    if (($result_estrut ? pg_num_rows($result_estrut) : null) == 0) {
                         echo "Conta não encontrada nas fontes de Receita Comando:"
                             . "select o57_descr from orcfontes where o57_anousu = " . $this->anousu
                             . " and o57_fonte = '$estrutural'";
@@ -995,7 +995,7 @@ class cl_receita_saldo_mes
             //db_criatabela($this->result);
         }
         if ($this->result != false) {
-            $this->numrows = pg_num_rows($this->result);
+            $this->numrows = ($this->result ? pg_num_rows($this->result) : null);
         } else {
             $this->numrows = 0;
         }
@@ -1120,7 +1120,7 @@ class cl_translan extends cl_contranslan
         $sSqlCodigoConta .= "   and c61_anousu = {$iAno}";
         $sSqlCodigoConta .= "   and c61_instit = {$iInstituicao}";
         $rsBuscaCodigoReduzido = db_query($sSqlCodigoConta);
-        if (pg_num_rows($rsBuscaCodigoReduzido) > 0) {
+        if (($rsBuscaCodigoReduzido ? pg_num_rows($rsBuscaCodigoReduzido) : null) > 0) {
             $iCodigoReduzido = db_utils::fieldsMemory($rsBuscaCodigoReduzido, 0)->c61_reduz;
         }
         return $iCodigoReduzido;
@@ -1275,7 +1275,7 @@ class cl_translan extends cl_contranslan
                 throw new Exception("Impossível buscar as contas executadas no documentos 412.");
             }
 
-            if (pg_num_rows($rsBuscaLancamentoInclusao) > 0) {
+            if (($rsBuscaLancamentoInclusao ? pg_num_rows($rsBuscaLancamentoInclusao) : null) > 0) {
                 $oStdContas = db_utils::fieldsMemory($rsBuscaLancamentoInclusao, 0);
                 $this->arr_credito[$cont] = !empty($oStdContas->c69_debito) ? $oStdContas->c69_debito : 0;
                 $this->arr_debito[$cont] = !empty($oStdContas->c69_credito) ? $oStdContas->c69_credito : 0;
@@ -1889,7 +1889,7 @@ class cl_translan extends cl_contranslan
                 $sSqlPrestacaoContas .= " where e45_numemp = {$iNumEmp}";
                 $sSqlPrestacaoContas .= "   and extract(year from e45_data)::integer > 2012 ";
                 $rsPrestacaoContas = db_query($sSqlPrestacaoContas);
-                if (pg_num_rows($rsPrestacaoContas) > 0) {
+                if (($rsPrestacaoContas ? pg_num_rows($rsPrestacaoContas) : null) > 0) {
                     $coddoc_liq = 412;
                     $coddoc_liq_capital = 412;
                     $sWhereConta = " and contranslan.c46_ordem = 1 limit 1";
@@ -1942,7 +1942,7 @@ class cl_translan extends cl_contranslan
             $sSqlContaCreditoLiquidacao .= "   and c47_instit  = {$iInstituicaoSessao}";
             $sSqlContaCreditoLiquidacao .= "  {$sWhereConta}";
             $result = @db_query($sSqlContaCreditoLiquidacao);
-            $numrows = @pg_num_rows($result);
+            $numrows = @($result ? pg_num_rows($result) : null);
             if ($numrows == 0) {
                 throw new Exception('Lançamento de ordem 1 sem conta a credito para lançamento. Verifique conta PCASP ' . $codele);
             }
@@ -2005,7 +2005,7 @@ class cl_translan extends cl_contranslan
 
               // percorre as regras do doc para encontra o compara com o tipocalc da retencao
 
-              for ($i = 0; $i < pg_num_rows($this->result); $i++) {
+              for ($i = 0; $i < ($this->result ? pg_num_rows($this->result) : null); $i++) {
 
                 $oDadosRegra = db_utils::fieldsMemory($this->result, $i);
 
@@ -2110,7 +2110,7 @@ class cl_translan extends cl_contranslan
 
               // percorre as regras do doc para encontra o compara com o tipocalc da retencao
 
-              for ($i = 0; $i < pg_num_rows($this->result); $i++) {
+              for ($i = 0; $i < ($this->result ? pg_num_rows($this->result) : null); $i++) {
 
                 $oDadosRegra = db_utils::fieldsMemory($this->result, $i);
 
@@ -2312,7 +2312,7 @@ class cl_translan extends cl_contranslan
             $sSqlContaCreditoLiquidacao .= "    and conlancam.c70_anousu >= {$anoEmpenho}";
         }
         $rsBuscaContaLiquidacao = db_query($sSqlContaCreditoLiquidacao);
-        if (!$rsBuscaContaLiquidacao || pg_num_rows($rsBuscaContaLiquidacao) == 0) {
+        if (!$rsBuscaContaLiquidacao || ($rsBuscaContaLiquidacao ? pg_num_rows($rsBuscaContaLiquidacao) : null) == 0) {
             throw new Exception("Ocorreu um erro ao buscar a conta da liquidação do empenho {$iNumeroEmpenho}.  \n". $sSqlContaCreditoLiquidacao . pg_last_error());
         }
         return db_utils::fieldsMemory($rsBuscaContaLiquidacao, 0)->conta;
@@ -2442,7 +2442,7 @@ class cl_translan extends cl_contranslan
             $sSqlPrestacaoContas .= " where e45_numemp = {$iNumEmp}";
             $sSqlPrestacaoContas .= "   and extract(year from e45_data)::integer > 2012 ";
             $rsPrestacaoContas = db_query($sSqlPrestacaoContas);
-            if (pg_num_rows($rsPrestacaoContas) > 0) {
+            if (($rsPrestacaoContas ? pg_num_rows($rsPrestacaoContas) : null) > 0) {
                 $coddoc_liq = 412;
                 $coddoc_liq_capital = 412;
                 $sWhereConta = " and contranslan.c46_ordem = 1 limit 1";
@@ -2475,7 +2475,7 @@ class cl_translan extends cl_contranslan
             $sSqlBuscaContaPagamento .= " limit 1;";
 
             $rsBuscaContasPagamento = db_query($sSqlBuscaContaPagamento);
-            if (pg_num_rows($rsBuscaContasPagamento) == 0 || !$rsBuscaContasPagamento) {
+            if (($rsBuscaContasPagamento ? pg_num_rows($rsBuscaContasPagamento) : null) == 0 || !$rsBuscaContasPagamento) {
                 throw new Exception("Não foi possível buscar a conta do pagamento.");
             }
 
@@ -2493,7 +2493,7 @@ class cl_translan extends cl_contranslan
             $sSqlContaCreditoLiquidacao .= "   and c47_instit  = {$iInstituicaoSessao}";
             $sSqlContaCreditoLiquidacao .= "  {$sWhereConta}";
             $result = @db_query($sSqlContaCreditoLiquidacao);
-            $numrows = @pg_num_rows($result);
+            $numrows = @($result ? pg_num_rows($result) : null);
             if ($numrows == 0) {
                 throw new Exception('Lançamento de ordem 1 sem conta a credito para lançamento. Verifique conta PCASP ' . $codele);
             }
@@ -2703,9 +2703,9 @@ class cl_translan extends cl_contranslan
         //----------------------------------------------------------------------
         $sql = "select e91_codtipo from empresto where e91_numemp=$numemp and e91_anousu = " . db_getsession("DB_anousu");
         $result = @db_query($sql);
-        $numrows = @pg_num_rows($result);
+        $numrows = @($result ? pg_num_rows($result) : null);
         if ($numrows > 0) {
-            $e91_codtipo = @pg_result($result, 0, 0);
+            $e91_codtipo = @($result ? pg_result($result, 0, 0) : null);
         } else {
             $this->sqlerro = true;
             $this->erro_msg = "Resto a pagar não encontrado na tabela empresto... Contate suporte.";
@@ -2772,7 +2772,7 @@ class cl_translan extends cl_contranslan
                                  limit 1";
                             $rsBuscaContaCredito = db_query($sSqlContaCredito);
 
-                            if (pg_num_rows($rsBuscaContaCredito) == 0) {
+                            if (($rsBuscaContaCredito ? pg_num_rows($rsBuscaContaCredito) : null) == 0) {
                                 $this->sqlerro = true;
                                 $this->erro_msg = "Conta creditada na liquidação de RP não encontrada. Contate o suporte.";
                             }
@@ -2833,9 +2833,9 @@ class cl_translan extends cl_contranslan
 
         $sql = "select e91_codtipo from empresto where e91_numemp=$numemp and e91_anousu = " . db_getsession("DB_anousu");
         $result = @db_query($sql);
-        $numrows = @pg_num_rows($result);
+        $numrows = @($result ? pg_num_rows($result) : null);
         if ($numrows > 0) {
-            $e91_codtipo = @pg_result($result, 0, 0);
+            $e91_codtipo = @($result ? pg_result($result, 0, 0) : null);
         } else {
             $this->sqlerro = true;
             $this->erro_msg = "Resto a pagar não encotrado na tabela empresto... Contate suporte.";
@@ -2887,7 +2887,7 @@ class cl_translan extends cl_contranslan
                                  order by c69_sequen
                                  limit 1";
                         $rsBuscaContaDebito = db_query($sSqlContaDebito);
-                        if (pg_num_rows($rsBuscaContaDebito) == 0) {
+                        if (($rsBuscaContaDebito ? pg_num_rows($rsBuscaContaDebito) : null) == 0) {
                             $this->sqlerro = true;
                             $this->erro_msg = "Conta debitada no estorno da liquidação de RP não encontrada. Contate o suporte.";
                         }
@@ -2930,9 +2930,9 @@ class cl_translan extends cl_contranslan
 
         $sql = "select e91_codtipo from empresto where e91_numemp=$numemp and e91_anousu = " . db_getsession("DB_anousu");
         $result = @db_query($sql);
-        $numrows = @pg_num_rows($result);
+        $numrows = @($result ? pg_num_rows($result) : null);
         if ($numrows > 0) {
-            $e91_codtipo = @pg_result($result, 0, 0);
+            $e91_codtipo = @($result ? pg_result($result, 0, 0) : null);
         } else {
             $this->sqlerro = true;
             $this->erro_msg = "Resto a pagar não encotrado na tabela empresto... Contate suporte.";
@@ -2975,9 +2975,9 @@ class cl_translan extends cl_contranslan
 
         $sql = "select e91_codtipo from empresto where e91_numemp=$numemp and e91_anousu = " . db_getsession("DB_anousu");
         $result = @db_query($sql);
-        $numrows = @pg_num_rows($result);
+        $numrows = @($result ? pg_num_rows($result) : null);
         if ($numrows > 0) {
-            $e91_codtipo = @pg_result($result, 0, 0);
+            $e91_codtipo = @($result ? pg_result($result, 0, 0) : null);
         } else {
             $this->sqlerro = true;
             $this->erro_msg = "Resto a pagar não encotrado na tabela empresto... Contate suporte.";
@@ -3024,9 +3024,9 @@ class cl_translan extends cl_contranslan
 
         $sql = "select e60_anousu from empempenho where e60_numemp=$numemp";
         $result = @db_query($sql);
-        $numrows = @pg_num_rows($result);
+        $numrows = @($result ? pg_num_rows($result) : null);
         if ($numrows > 0) {
-            $anousu = @pg_result($result, 0, 0);
+            $anousu = @($result ? pg_result($result, 0, 0) : null);
         } else {
             $this->sqlerro = true;
             $this->erro_msg = "Falha ao pesquisar na tabela de empenhos... Contate suporte ! ";
@@ -3034,9 +3034,9 @@ class cl_translan extends cl_contranslan
 
         $sql = "select e91_codtipo from empresto where e91_numemp=$numemp and e91_anousu=" . db_getsession("DB_anousu");
         $result = @db_query($sql);
-        $numrows = @pg_num_rows($result);
+        $numrows = @($result ? pg_num_rows($result) : null);
         if ($numrows > 0) {
-            $e91_codtipo = @pg_result($result, 0, 0);
+            $e91_codtipo = @($result ? pg_result($result, 0, 0) : null);
         } else {
             $this->sqlerro = true;
             $this->erro_msg = "Resto a pagar não encotrado na tabela empresto... Contate suporte !";
@@ -3054,7 +3054,7 @@ class cl_translan extends cl_contranslan
 
         // db_criatabela($result);
 
-        $numrows = @pg_num_rows($result);
+        $numrows = @($result ? pg_num_rows($result) : null);
         if ($numrows > 0) {
             $cont = 0;
             for ($i = 0; $i < $numrows; $i++) {
@@ -3108,9 +3108,9 @@ class cl_translan extends cl_contranslan
       c46_obrigatorio ='t'
       ";
             $result = @db_query($sql);
-            $numrows = pg_num_rows($result);
+            $numrows = ($result ? pg_num_rows($result) : null);
             if ($numrows > 0) {
-                $qtd_obrigatoria = pg_result($result, 0, 0);
+                $qtd_obrigatoria = ($result ? pg_result($result, 0, 0) : null);
                 if ($qtd_obrigatoria != sizeof($arr_obrigatorio)) {
                     $this->sqlerro = true;
                     $this->erro_msg = "Lançamento obrigatorio sem registro. Verifique (Contabilidade,documentos,transações) ! ";
@@ -3186,7 +3186,7 @@ class cl_translan extends cl_contranslan
 
                     $rsDeducao = db_query($sSqlDeducao);
 
-                    if (pg_num_rows($rsDeducao) > 0 ) {
+                    if (($rsDeducao ? pg_num_rows($rsDeducao) : null) > 0 ) {
                         continue;
                     }
                 }
@@ -3297,7 +3297,7 @@ class cl_translan extends cl_contranslan
                        and substring(o57_fonte, 1, 1) = '9' ";
 
                     $rsDeducao = db_query($sSqlDeducao);
-                    if (pg_num_rows($rsDeducao) > 0 ) {
+                    if (($rsDeducao ? pg_num_rows($rsDeducao) : null) > 0 ) {
                         continue;
                     }
                 }
@@ -3660,7 +3660,7 @@ class cl_translan extends cl_contranslan
          * Verifica se existe transação cadastrada para a instituição da sessão, se não existir pega da prefeitura.
          */
         $verificaCadastroTransacao = db_query($this->sql);
-        if (pg_num_rows($verificaCadastroTransacao) === 0) {
+        if (($verificaCadastroTransacao ? pg_num_rows($verificaCadastroTransacao) : null) === 0) {
 
             $instituicaoPrefeitura = InstituicaoRepository::getInstituicaoPrefeitura();
             unset($sWhere[1], $sWhere[2]);
@@ -3813,7 +3813,7 @@ class cl_translan extends cl_contranslan
                 $sSqlPrestacaoContas .= " where e45_numemp = {$iNumEmp}";
                 $sSqlPrestacaoContas .= "   and extract(year from e45_data)::integer > 2012 ";
                 $rsPrestacaoContas = db_query($sSqlPrestacaoContas);
-                if (pg_num_rows($rsPrestacaoContas) > 0) {
+                if (($rsPrestacaoContas ? pg_num_rows($rsPrestacaoContas) : null) > 0) {
                     $coddoc_liq = 412;
                     $coddoc_liq_capital = 412;
                     $sWhereConta = " and contranslan.c46_ordem = 1 limit 1";
@@ -4406,7 +4406,7 @@ function db_planosissaldo($anousu, $dataini, $datafim, $retsql = false, $where =
     $tot_saldo_final = 0;
     GLOBAL $estrut_mae, $estrut, $c61_reduz, $c60_descr, $c60_finali, $saldo_anterior, $saldo_anterior_debito, $saldo_anterior_credito, $saldo_final, $result_estrut, $sinal_anterior, $sinal_final, $c64_descr;
     $nivel = 0;
-    for ($i = 0; $i < pg_num_rows($result); $i++) {
+    for ($i = 0; $i < ($result ? pg_num_rows($result) : null); $i++) {
         //  for($i = 0;$i < 4;$i++){
         db_fieldsmemory($result, $i);
         if ($sinal_anterior == "C") {
@@ -4440,7 +4440,7 @@ function db_planosissaldo($anousu, $dataini, $datafim, $retsql = false, $where =
             }
             $result_estrut = db_query("select saldo_anterior from work_planosis where estrut = '$estrutural'");
             //db_criatabela($result_estrut);
-            if (@pg_num_rows($result_estrut) != true) {
+            if (@($result_estrut ? pg_num_rows($result_estrut) : null) != true) {
                 $res = db_query("select c64_descr from conplanosis where c64_estrut = '$estrutural'");
                 db_fieldsmemory($res, 0);
 
@@ -4691,7 +4691,7 @@ select estrut_mae,
                     "select c60_descr,c60_finali,c60_codcon, c60_identificadorfinanceiro
             from conplano
             where c60_anousu=" . $anousu . " and c60_estrut = '$estrutural'");
-                if ($res == false || pg_num_rows($res) == 0) {
+                if ($res == false || ($res ? pg_num_rows($res) : null) == 0) {
                     $sMensagemErro = "Está faltando cadastrar esse estrutural na contabilidade. Nível : {$nivel}  Estrutural : {$estrutural} - ano: {$anousu}";
 
                     if ((isset($_SERVER['HTTP_X_REQUESTED_WITH']) && $_SERVER['HTTP_X_REQUESTED_WITH'] == 'XMLHttpRequest')) {
@@ -4986,7 +4986,7 @@ function db_planocontassaldo_desp_rec(
     $work_planoestrut = array();
     $work_plano = array();
     $seq = 0;
-    for ($i = 0; $i < pg_num_rows($result); $i++) {
+    for ($i = 0; $i < ($result ? pg_num_rows($result) : null); $i++) {
         db_fieldsmemory($result, $i);
         if ($sinal_anterior == "C") {
             $saldo_anterior *= -1;
@@ -5034,7 +5034,7 @@ function db_planocontassaldo_desp_rec(
                 $res = db_query(
                     "select c60_descr,c60_finali,c60_codcon from conplano where c60_anousu=" . db_getsession("DB_anousu")
                     . " and c60_estrut = '$estrutural'");
-                if ($res == false || pg_num_rows($res) == 0) {
+                if ($res == false || ($res ? pg_num_rows($res) : null) == 0) {
                     db_redireciona(
                         "db_erros.php?fechar=true&db_erro=Está faltando cadastrar esse estrutural na contabilidade. Nível : $nivel  Estrutural : $estrutural - ano: " + db_getsession("DB_anousu"));
                     exit;
@@ -5352,7 +5352,7 @@ function db_elementosaldo(
 
     GLOBAL $o58_orgao, $o40_descr, $o58_unidade, $o41_descr, $o56_descr, $codele, $elemento, $descr, $dot_ini, $saldo_anterior, $empenhado, $anulado, $liquidado, $pago, $suplementado, $reduzido, $atual, $reservado, $atual_menos_reservado, $atual_a_pagar, $atual_a_pagar_liquidado, $empenhado_acumulado, $anulado_acumulado, $liquidado_acumulado, $pago_acumulado, $suplementado_acumulado, $reduzido_acumulado, $especial, $especial_acumulado, $suplemen;
     // for($i = 0;$i < 10;$i++){
-    for ($i = 0; $i < pg_num_rows($result); $i++) {
+    for ($i = 0; $i < ($result ? pg_num_rows($result) : null); $i++) {
         db_fieldsmemory($result, $i);
         $tot_dot_ini = $dot_ini;
         $tot_saldo_anterior = $saldo_anterior;
@@ -5422,10 +5422,10 @@ function db_elementosaldo(
             $result_estrut = db_query("select dot_ini from work_plano where elemento = '$estrutural' $agrupa3");
 
             //       db_criatabela($result_estrut);
-            if (@pg_num_rows($result_estrut) != true) {
+            if (@($result_estrut ? pg_num_rows($result_estrut) : null) != true) {
                 $res = db_query(
                     "select o56_descr from orcelemento where o56_anousu = $anousu and o56_elemento = '$estrutural'");
-                if (@pg_num_rows($res) != true) {
+                if (@($res ? pg_num_rows($res) : null) != true) {
                     break;
                 }
                 db_fieldsmemory($res, 0);
@@ -5618,7 +5618,7 @@ function grupoconta(
         // Começo da estruturação da tabela temporaria
         $result_rec = db_query($creat_sql);
         $result_rec = db_query($sql22);
-        for ($i = 0; $i < pg_num_rows($result_rec); $i++) {
+        for ($i = 0; $i < ($result_rec ? pg_num_rows($result_rec) : null); $i++) {
             db_fieldsmemory($result_rec, $i);
             //aqui é colocado os valores da DB_DOTAÇÂOSALDO recomento e alerto ao mesmo tempo pode, pode se buscar mais valores desde tome o cuidado citado acima no começo da função
             $valor1 = $saldo_anterior;
@@ -5669,7 +5669,7 @@ function grupoconta(
             . 'valor_debito    		float8,' . 'valor_credito  	 	float8,' . 'valor_final 				float8' . ')';
         global $estrutural, $c60_descr, $saldo_anterior, $saldo_anterior_debito, $saldo_anterior_credito, $saldo_final;
         db_query($criatabela);
-        for ($i = 0; $i < pg_num_rows($result); $i++) {
+        for ($i = 0; $i < ($result ? pg_num_rows($result) : null); $i++) {
             db_fieldsmemory($result, $i);
             for ($x = 0; $x < count($paramconta); $x++) {
                 if (in_array($estrutural, $paramconta[$x])) {
@@ -5725,7 +5725,7 @@ function grupoconta(
         $result_rec = db_query($sql11);
         // novamente eu copio, da vontade de mandar ler o DICAS.PHP, torama q o comum q esteja dando manutenção aqui nesse codigo seja um dos velhos IF velho THEN deve estar lembrando de mim ELSE pergunta para os velhos
         // Começo da estruturação da tabela temporaria
-        for ($i = 0; $i < pg_num_rows($result_rec); $i++) {
+        for ($i = 0; $i < ($result_rec ? pg_num_rows($result_rec) : null); $i++) {
             db_fieldsmemory($result_rec, $i);
             // eu ja disse o que pode fazer aqui, se não sei acima vai ler
             $valor1 = $anterior;
@@ -5762,7 +5762,7 @@ function grupoconta(
             . 'valor_ini    		float8,' . 'valor_exec  	 	float8' . ')';
         global $estrutural, $c60_descr, $anterior, $inicial, $executado;
         db_query($criatabela);
-        for ($i = 0; $i < pg_num_rows($result); $i++) {
+        for ($i = 0; $i < ($result ? pg_num_rows($result) : null); $i++) {
             db_fieldsmemory($result, $i);
             for ($x = 0; $x < count($paramconta); $x++) {
                 if (in_array($estrutural, $paramconta[$x])) {
@@ -5847,7 +5847,7 @@ function calcula_rcl($anousu, $dtini, $dtfin, $db_selinstit, $matriz = false)
     for ($p = 1; $p <= 18; $p++) {
         // 18 é a quantidade de parametros ou linhas existentes nos parametros
 
-        for ($i = 0; $i < pg_num_rows($result_rec); $i++) {
+        for ($i = 0; $i < ($result_rec ? pg_num_rows($result_rec) : null); $i++) {
             db_fieldsmemory($result_rec, $i);
 
             $estrutural = $o57_fonte;
@@ -5932,7 +5932,7 @@ function calcula_rcl2($anousu, $dtini, $dtfin, $db_selinstit, $matriz = false, $
     global $o57_fonte, $janeiro, $fevereiro, $marco, $abril, $maio, $junho, $julho, $agosto, $setembro, $outubro, $novembro, $dezembro, $bimestre, $dt;
 
     if ($data == 0) {
-        $dt = explode("-", $dtfin);
+        $dt = (is_array($dtfin) || is_object($dtfin) ? null : explode("-", $dtfin));
     } else {
         $dt = explode("-", $data);
     }
@@ -6105,7 +6105,7 @@ function calcula_rcl2($anousu, $dtini, $dtfin, $db_selinstit, $matriz = false, $
         }
 
 
-        for ($i = 0; $i < pg_num_rows($result_rec); $i++) {
+        for ($i = 0; $i < ($result_rec ? pg_num_rows($result_rec) : null); $i++) {
             $oReceita = db_utils::fieldsmemory($result_rec, $i);
             $estrutural = $oReceita->o57_fonte;
             $oParametro = $param[$p]->parametro;
@@ -6270,9 +6270,9 @@ function db_conplano_grupo($anousu = null, $estrut = "", $grupo = 0)
 
     $sql_result = analiseQueryPlanoOrcamento("select fc_conplano_grupo($anousu, '$estrut', $grupo) as retorno");
     $result = db_query($sql_result);
-    $numrows = pg_num_rows($result);
+    $numrows = ($result ? pg_num_rows($result) : null);
     if ($numrows != 0) {
-        $retorno = pg_result($result, 0, 0);
+        $retorno = ($result ? pg_result($result, 0, 0) : null);
         if ($retorno == 't') {
             return true;
         } else {
@@ -6383,7 +6383,7 @@ function db_varPatrimoniaisRpps($anousu, $dataini, $datafin, $iInstit)
     //
     $sSqlFiltro = ' o70_instit = ' . $iInstit;
     $rsReceitaSaldo = db_receitasaldo(3, 1, 3, true, $sSqlFiltro, $anousu, $dataini, $datafin);
-    $iNumrowsReceita = pg_num_rows($rsReceitaSaldo);
+    $iNumrowsReceita = ($rsReceitaSaldo ? pg_num_rows($rsReceitaSaldo) : null);
     //   db_criatabela($rsReceitaSaldo);exit;
 
     for ($i = 0; $i < $iNumrowsReceita; $i++) {
@@ -6413,7 +6413,7 @@ function db_varPatrimoniaisRpps($anousu, $dataini, $datafin, $iInstit)
     //
     $sCondicaoDotacao = 'w.o58_instit = ' . $iInstit;
     $rsDotacaoSaldo = db_dotacaosaldo(7, 3, 4, true, $sCondicaoDotacao, $anousu, $dataini, $datafin);
-    $iNumRowsDotacaoSaldo = pg_num_rows($rsDotacaoSaldo);
+    $iNumRowsDotacaoSaldo = ($rsDotacaoSaldo ? pg_num_rows($rsDotacaoSaldo) : null);
     //db_criatabela($rsDotacaoSaldo); exit;
 
     for ($i = 0; $i < $iNumRowsDotacaoSaldo; $i++) {
@@ -6436,7 +6436,7 @@ function db_varPatrimoniaisRpps($anousu, $dataini, $datafin, $iInstit)
     //
     $sCondicaoConta = ' c61_instit = ' . $iInstit;
     $rsContaSaldo = db_planocontassaldo_matriz($anousu, $dataini, $datafin, false, $sCondicaoConta);
-    $iNumRowsContaSaldo = pg_num_rows($rsContaSaldo);
+    $iNumRowsContaSaldo = ($rsContaSaldo ? pg_num_rows($rsContaSaldo) : null);
     //db_criatabela($rsContaSaldo); exit;
 
     for ($i = 0; $i < $iNumRowsContaSaldo; $i++) {

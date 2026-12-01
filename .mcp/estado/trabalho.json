@@ -546,6 +546,12 @@
       "quando": "2026-11-20T06:04:37Z",
       "quem": "Thiago432544"
     },
+    "ecidade/agu1_aguahidromatricfichatroca002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:42Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/agu1_aguahidrotroca001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 3 (agu/agua; ver commits)",
       "padroes": [],
@@ -786,10 +792,22 @@
       "quando": "2026-11-20T06:04:38Z",
       "quem": "Thiago432544"
     },
+    "ecidade/agu2_compleituras002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:42Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/agu2_hidrometro001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 3 (agu/agua; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:38Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/agu2_hidrometro002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:42Z",
       "quem": "Thiago432544"
     },
     "ecidade/agu2_imovlograd001.php": {
@@ -822,10 +840,22 @@
       "quando": "2026-11-20T06:04:38Z",
       "quem": "Thiago432544"
     },
+    "ecidade/agu2_relconsumo002.php": {
+      "observacao": "PHP8-102: quatro PDFs da Issue 47 equivalentes apos guardas pontuais; MCP lint ambas aprovado.",
+      "padroes": [],
+      "quando": "2026-12-01T14:24:49Z",
+      "quem": "PedroMaxDEV"
+    },
     "ecidade/agu2_relimobiliarias001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 3 (agu/agua; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:38Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/agu2_relimobiliarias002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:42Z",
       "quem": "Thiago432544"
     },
     "ecidade/agu2_relimoveis001.php": {
@@ -838,6 +868,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 3 (agu/agua; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:38Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/agu2_relimoveiscar002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:42Z",
       "quem": "Thiago432544"
     },
     "ecidade/agu2_relimovlograd001.php": {
@@ -856,6 +892,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 3 (agu/agua; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:38Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/agu2_situacaohidro002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:42Z",
       "quem": "Thiago432544"
     },
     "ecidade/agu3_agualeitura002.php": {
@@ -892,6 +934,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 3 (agu/agua; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:39Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/agu3_conscadastro_relatorio.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:43Z",
       "quem": "Thiago432544"
     },
     "ecidade/agu4_aguabase_alteracao_serie.php": {
@@ -1090,6 +1138,18 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 3 (agu/agua; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:40Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/agu4_relcorte.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:43Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/agu4_relleituras002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:43Z",
       "quem": "Thiago432544"
     },
     "ecidade/app-85/Domain/Assinador/CertificadoUsuario.php": {
@@ -2457,6 +2517,12 @@
       "quando": "2026-11-20T06:04:42Z",
       "quem": "Thiago432544"
     },
+    "ecidade/arr2_rellistadqd002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:43Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/arr2_relocorrencias001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 2 (jur, div, arr; ver commits)",
       "padroes": [],
@@ -2833,6 +2899,84 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 2 (jur, div, arr; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:44Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/ate1_tarefa010.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:43Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/ate1_tarefaobs001.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:43Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/ate2_relatendnaolanc002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:43Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/ate2_relatorio001.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:43Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/ate2_relclienteproced002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:43Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/ate2_reltarefaagenda002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:43Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/ate3_atendimento002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:43Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/ate3_constarefaanexos.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:43Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/ate3_consultaacesso002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:43Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/ate3_consultaacesso003.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:43Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/ate3_consultaacesso004.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:43Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/ate4_pesquisatarefacod.RPC.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:43Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/ate4_pesquisatarefadescr.RPC.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:43Z",
       "quem": "Thiago432544"
     },
     "ecidade/cad1_aba1ruas001.php": {
@@ -4437,6 +4581,12 @@
       "quando": "2026-11-20T06:04:53Z",
       "quem": "Thiago432544"
     },
+    "ecidade/cad2_carnesiptu002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/cad2_certisen002.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
       "padroes": [],
@@ -4449,10 +4599,22 @@
       "quando": "2026-11-20T06:04:53Z",
       "quem": "Thiago432544"
     },
+    "ecidade/cad2_comparaiptu002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/cad2_compcaract001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:53Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/cad2_compcaract002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
       "quem": "Thiago432544"
     },
     "ecidade/cad2_conscad_001.php": {
@@ -4507,6 +4669,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:53Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/cad2_descconced002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
       "quem": "Thiago432544"
     },
     "ecidade/cad2_emissaobic_001.php": {
@@ -4587,6 +4755,12 @@
       "quando": "2026-11-20T06:04:54Z",
       "quem": "Thiago432544"
     },
+    "ecidade/cad2_iptulancpago002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/cad2_listacorreio_001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
       "padroes": [],
@@ -4597,6 +4771,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:54Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/cad2_listaiptucalc_003.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
       "quem": "Thiago432544"
     },
     "ecidade/cad2_listaiptucalc_004.php": {
@@ -4610,6 +4790,12 @@
       "padroes": [],
       "quando": "2026-11-20T06:04:54Z",
       "quem": "Thiago432544"
+    },
+    "ecidade/cad2_loteam002.php": {
+      "observacao": "PHP8-102: quatro PDFs da Issue 47 equivalentes apos guardas pontuais; MCP lint ambas aprovado.",
+      "padroes": [],
+      "quando": "2026-12-01T14:24:49Z",
+      "quem": "PedroMaxDEV"
     },
     "ecidade/cad2_loteam003.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
@@ -4653,10 +4839,22 @@
       "quando": "2026-11-20T06:04:54Z",
       "quem": "Thiago432544"
     },
+    "ecidade/cad2_loteamentomatric002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/cad2_loteamentos001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:54Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/cad2_loteamentos002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
       "quem": "Thiago432544"
     },
     "ecidade/cad2_lotpropri001.php": {
@@ -4731,10 +4929,22 @@
       "quando": "2026-11-20T06:04:54Z",
       "quem": "Thiago432544"
     },
+    "ecidade/cad2_matricnaoproc002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/cad2_posicaoiptu001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:54Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/cad2_posicaoiptu002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
       "quem": "Thiago432544"
     },
     "ecidade/cad2_posiptu001.php": {
@@ -4797,6 +5007,12 @@
       "quando": "2026-11-20T06:04:55Z",
       "quem": "Thiago432544"
     },
+    "ecidade/cad2_relaverbacao002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/cad2_relcaixa_001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
       "padroes": [],
@@ -4813,6 +5029,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:55Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/cad2_reldemo002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
       "quem": "Thiago432544"
     },
     "ecidade/cad2_relender001.php": {
@@ -4839,10 +5061,22 @@
       "quando": "2026-11-20T06:04:55Z",
       "quem": "Thiago432544"
     },
+    "ecidade/cad2_relisentos002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/cad2_relmassafalida001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:55Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/cad2_relmassafalida002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
       "quem": "Thiago432544"
     },
     "ecidade/cad2_relpromitentes001.php": {
@@ -4861,6 +5095,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:55Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/cad2_setor002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
       "quem": "Thiago432544"
     },
     "ecidade/cad2_setor003.php": {
@@ -4965,10 +5205,22 @@
       "quando": "2026-11-20T06:04:56Z",
       "quem": "Thiago432544"
     },
+    "ecidade/cad3_conscadastro_relatorio.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/cad3_conscadastrodetalhesmodelonovo001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:56Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/cad3_conscadastrodetalhesmodelonovo002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
       "quem": "Thiago432544"
     },
     "ecidade/cad3_conscadastronovo_001.php": {
@@ -5091,16 +5343,34 @@
       "quando": "2026-11-20T06:04:56Z",
       "quem": "Thiago432544"
     },
+    "ecidade/cad3_iptupago002_original.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:44Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/cad3_relzonafiscal001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:56Z",
       "quem": "Thiago432544"
     },
+    "ecidade/cad3_relzonafiscal002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:45Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/cad3_relzonafiscaltaxa001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:57Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/cad3_relzonafiscaltaxa002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:45Z",
       "quem": "Thiago432544"
     },
     "ecidade/cad4_averba001.php": {
@@ -5293,6 +5563,24 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:58Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/cad4_geracarneiptutxt_arapiraca.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:45Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/cad4_geracarneiptutxt_guaiba.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:45Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/cad4_geracarnesiptu_geral.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:45Z",
       "quem": "Thiago432544"
     },
     "ecidade/cad4_geraconsultapda001.php": {
@@ -5527,6 +5815,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:04:59Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/cad4_recadastramentorelatorio.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:45Z",
       "quem": "Thiago432544"
     },
     "ecidade/cad4_selfaces001.php": {
@@ -6667,6 +6961,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 1 (cem, itb/itbi, mar, not, tri, inf, dvr; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:05:02Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/cem2_edital002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:45Z",
       "quem": "Thiago432544"
     },
     "ecidade/cem2_emitecertisen001.php": {
@@ -12312,10 +12612,10 @@
       "quem": "Thiago432544"
     },
     "ecidade/classes/db_divida_classe.php": {
-      "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 2 (jur, div, arr; ver commits)",
+      "observacao": "PHP8-102: resumo da divida: paridade PHP 7.4 e 8.5 validada em Docker.",
       "padroes": [],
-      "quando": "2026-11-20T06:05:11Z",
-      "quem": "Thiago432544"
+      "quando": "2026-12-01T14:53:21Z",
+      "quem": "PedroMaxDEV"
     },
     "ecidade/classes/db_dividaprotprocesso_classe.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 2 (jur, div, arr; ver commits)",
@@ -22842,6 +23142,12 @@
       "quando": "2026-11-20T06:05:30Z",
       "quem": "Thiago432544"
     },
+    "ecidade/div2_diviano002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:45Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/div2_divipnome001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 2 (jur, div, arr; ver commits)",
       "padroes": [],
@@ -22882,6 +23188,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 2 (jur, div, arr; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:05:30Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/div2_exercdivida002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:45Z",
       "quem": "Thiago432544"
     },
     "ecidade/div2_exercdivida011.php": {
@@ -22944,10 +23256,22 @@
       "quando": "2026-11-20T06:05:30Z",
       "quem": "Thiago432544"
     },
+    "ecidade/div2_parcel002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:45Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/div2_posicaoparc001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 2 (jur, div, arr; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:05:30Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/div2_posicaoparc002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:45Z",
       "quem": "Thiago432544"
     },
     "ecidade/div2_posicaoparc003.php": {
@@ -22968,6 +23292,12 @@
       "quando": "2026-11-20T06:05:31Z",
       "quem": "Thiago432544"
     },
+    "ecidade/div2_procedexerc_002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:45Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/div2_reldivimporta001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 2 (jur, div, arr; ver commits)",
       "padroes": [],
@@ -22985,6 +23315,12 @@
       "padroes": [],
       "quando": "2026-11-20T06:05:31Z",
       "quem": "Thiago432544"
+    },
+    "ecidade/div2_resumogeraldivida002.php": {
+      "observacao": "PHP8-102: resumo da divida: paridade PHP 7.4 e 8.5 validada em Docker.",
+      "padroes": [],
+      "quando": "2026-12-01T14:53:21Z",
+      "quem": "PedroMaxDEV"
     },
     "ecidade/div2_termoparc_001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 2 (jur, div, arr; ver commits)",
@@ -23214,10 +23550,22 @@
       "quando": "2026-11-20T06:05:32Z",
       "quem": "Thiago432544"
     },
+    "ecidade/dv02_loteamentos002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:45Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/dvr2_capaloteamento001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 1 (cem, itb/itbi, mar, not, tri, inf, dvr; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:05:32Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/dvr2_capaloteamento002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:45Z",
       "quem": "Thiago432544"
     },
     "ecidade/dvr2_relatoriodebitosimportados001.php": {
@@ -23322,6 +23670,12 @@
       "quando": "2026-11-20T06:05:33Z",
       "quem": "Thiago432544"
     },
+    "ecidade/dvr3_procedper002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:45Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/dvr4_altrecdiver001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 1 (cem, itb/itbi, mar, not, tri, inf, dvr; ver commits)",
       "padroes": [],
@@ -23356,6 +23710,18 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 1 (cem, itb/itbi, mar, not, tri, inf, dvr; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:05:33Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/dvr4_parclote004.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:45Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/dvr4_parclote005.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:45Z",
       "quem": "Thiago432544"
     },
     "ecidade/edf04_r1070_processos001.php": {
@@ -23554,6 +23920,42 @@
       "observacao": "Integracoes (EFD-Reinf): 14 entradas de menu e 15 acoes de leitura dos RPCs identicas no 7.4 e no 8.5; php -l ok nos dois",
       "padroes": [],
       "quando": "2026-11-21T23:34:56Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/far2_distribuicao002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/far2_historicopaciente002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/far2_historicoprogmedicamento002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/far2_historicoprogpaciente002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/far2_mapaconsolidado003.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/far2_pacienteprogramatica002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
       "quem": "Thiago432544"
     },
     "ecidade/fis1_aidof001.php": {
@@ -24946,6 +25348,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 5 (fis; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:05:41Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/fis1_fis_procfiscalfinalizacao002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
       "quem": "Thiago432544"
     },
     "ecidade/fis1_fis_procfiscalfiscais001.php": {
@@ -26760,6 +27168,12 @@
       "quando": "2026-11-20T06:05:52Z",
       "quem": "Thiago432544"
     },
+    "ecidade/fis2_emiteaidof002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/fis2_emitelevantauto001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 5 (fis; ver commits)",
       "padroes": [],
@@ -26844,6 +27258,18 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 5 (fis; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:05:52Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/fis2_fis_levantamentolote002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/fis2_fis_levantamentomassa002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
       "quem": "Thiago432544"
     },
     "ecidade/fis2_fis_lograd001.php": {
@@ -26972,6 +27398,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 5 (fis; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:05:53Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/fis2_fis_termofiscal003.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
       "quem": "Thiago432544"
     },
     "ecidade/fis2_fis_tipoandamento001.php": {
@@ -27428,6 +27860,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 5 (fis; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:05:56Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/fis3_fis_consultaautoinf_imp.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
       "quem": "Thiago432544"
     },
     "ecidade/fis3_fis_consultasani001.php": {
@@ -28036,6 +28474,18 @@
       "quando": "2026-11-19T22:49:54Z",
       "quem": "Segundo"
     },
+    "ecidade/forms/db_frmatend.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/forms/db_frmatendsup.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/forms/db_frmbens.php": {
       "observacao": "PHP8-05: migracao 7.4 -> 8.5 do Patrimonial (issue #20); 7.4 x 8.5 IDENTICO na bateria",
       "padroes": [],
@@ -28054,6 +28504,18 @@
       "quando": "2026-11-19T22:49:54Z",
       "quem": "Segundo"
     },
+    "ecidade/forms/db_frmcgs_undoutros.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/forms/db_frmclientesmodulosproc.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/forms/db_frmconcbanc.php": {
       "observacao": "PHP8-40: migracao 7.4 -> 8.5 do Financeiro (ver commits PHP8-40)",
       "padroes": [],
@@ -28065,6 +28527,12 @@
       "padroes": [],
       "quando": "2026-11-19T22:49:54Z",
       "quem": "Segundo"
+    },
+    "ecidade/forms/db_frmcontarefalogand.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
+      "quem": "Thiago432544"
     },
     "ecidade/forms/db_frmdb_depart.php": {
       "observacao": "PHP8-40: migracao 7.4 -> 8.5 do Financeiro (ver commits PHP8-40)",
@@ -28122,10 +28590,22 @@
       "quando": "2026-11-20T06:05:59Z",
       "quem": "Thiago432544"
     },
+    "ecidade/forms/db_frmlab_laboratorio.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/forms/db_frmlevvalor.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 5 (fis; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:05:59Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/forms/db_frmlibimpmax001.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
       "quem": "Thiago432544"
     },
     "ecidade/forms/db_frmmatordemaltera.php": {
@@ -28164,6 +28644,12 @@
       "quando": "2026-11-24T23:10:30Z",
       "quem": "Segundo"
     },
+    "ecidade/forms/db_frmtarefaagenda.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:46Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/forms/db_frmvincatendprocpesquisa.php": {
       "observacao": "PHP8-05: migracao 7.4 -> 8.5 do Patrimonial (issue #20); 7.4 x 8.5 IDENTICO na bateria",
       "padroes": [],
@@ -28177,11 +28663,11 @@
       "quem": "Thiago432544"
     },
     "ecidade/fpdf151/fpdf.php": {
-      "observacao": "PHP8-01: nucleo lote 1, $s{i} -> $s[i] (Rector); validado 7.4 e 8.5",
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
       "padroes": [
         "chaves_offset_string"
       ],
-      "quando": "2026-11-20T21:26:18Z",
+      "quando": "2026-12-01T20:07:47Z",
       "quem": "Thiago432544"
     },
     "ecidade/fpdf151/impmodelos/mod_imprime10.php": {
@@ -28214,6 +28700,12 @@
         "chaves_offset_string"
       ],
       "quando": "2026-11-20T21:26:25Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/fpdf151/pdf.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:47Z",
       "quem": "Thiago432544"
     },
     "ecidade/func_efd_processos.php": {
@@ -28382,6 +28874,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 1 (cem, itb/itbi, mar, not, tri, inf, dvr; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:06:00Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/inf2_inflan002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:47Z",
       "quem": "Thiago432544"
     },
     "ecidade/inf2_pagamentoduplicidade001.php": {
@@ -29794,6 +30292,12 @@
       "quando": "2026-11-20T06:06:09Z",
       "quem": "Thiago432544"
     },
+    "ecidade/iss2_calculadoepago002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:47Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/iss2_classes001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 4 (iss; ver commits)",
       "padroes": [],
@@ -29836,6 +30340,12 @@
       "quando": "2026-11-20T06:06:09Z",
       "quem": "Thiago432544"
     },
+    "ecidade/iss2_inscrescrito002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:47Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/iss2_inscrlograd001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 4 (iss; ver commits)",
       "padroes": [],
@@ -29866,6 +30376,12 @@
       "quando": "2026-11-20T06:06:09Z",
       "quem": "Thiago432544"
     },
+    "ecidade/iss2_issqnpago002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:47Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/iss2_issvaraber001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 4 (iss; ver commits)",
       "padroes": [],
@@ -29888,6 +30404,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 4 (iss; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:06:09Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/iss2_listinscrweb002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:47Z",
       "quem": "Thiago432544"
     },
     "ecidade/iss2_lograd001.php": {
@@ -29914,6 +30436,12 @@
       "quando": "2026-11-20T06:06:09Z",
       "quem": "Thiago432544"
     },
+    "ecidade/iss2_relarrec1002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:47Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/iss2_relatorioinscricoes001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 4 (iss; ver commits)",
       "padroes": [],
@@ -29936,6 +30464,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 4 (iss; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:06:09Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/iss2_relatorioruas002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:47Z",
       "quem": "Thiago432544"
     },
     "ecidade/iss2_relinconsistenciassimples001.php": {
@@ -30070,6 +30604,12 @@
       "quando": "2026-11-20T06:06:10Z",
       "quem": "Thiago432544"
     },
+    "ecidade/iss3_inconsistenciaSimples.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:47Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/iss3_issnotaavulsa001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 4 (iss; ver commits)",
       "padroes": [],
@@ -30172,6 +30712,12 @@
       "quando": "2026-11-20T06:06:11Z",
       "quem": "Thiago432544"
     },
+    "ecidade/iss4_contativ003.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:47Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/iss4_contativ004.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 4 (iss; ver commits)",
       "padroes": [],
@@ -30182,6 +30728,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 4 (iss; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:06:11Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/iss4_contativ006.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:47Z",
       "quem": "Thiago432544"
     },
     "ecidade/iss4_contativ_aba001.php": {
@@ -30970,6 +31522,12 @@
       "quando": "2026-11-20T06:06:15Z",
       "quem": "Thiago432544"
     },
+    "ecidade/itb2_relsetorquadralote002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:47Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/itb4_consultaadquirenteitbi001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 1 (cem, itb/itbi, mar, not, tri, inf, dvr; ver commits)",
       "padroes": [],
@@ -31070,6 +31628,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 1 (cem, itb/itbi, mar, not, tri, inf, dvr; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:06:16Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/itbi_simulacaoitbi002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:47Z",
       "quem": "Thiago432544"
     },
     "ecidade/itbi_simulacaorural001.php": {
@@ -31474,6 +32038,12 @@
       "quando": "2026-11-20T06:06:18Z",
       "quem": "Thiago432544"
     },
+    "ecidade/jur2_geradoc.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:47Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/jur2_inclupropri.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 2 (jur, div, arr; ver commits)",
       "padroes": [],
@@ -31526,6 +32096,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 2 (jur, div, arr; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:06:19Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/jur2_inicialquit002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
       "quem": "Thiago432544"
     },
     "ecidade/jur2_inicialquitframe001.php": {
@@ -31586,6 +32162,12 @@
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 2 (jur, div, arr; ver commits)",
       "padroes": [],
       "quando": "2026-11-20T06:06:19Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/jur2_relinicial002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
       "quem": "Thiago432544"
     },
     "ecidade/jur2_trocapropri.php": {
@@ -31810,12 +32392,36 @@
       "quando": "2026-11-20T06:06:20Z",
       "quem": "Thiago432544"
     },
+    "ecidade/lab2_mapacoletaconsulta.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/lab2_producao002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/libs/JSON.php": {
       "observacao": "PHP8-01: nucleo lote 1, $s{i} -> $s[i] (Rector); validado 7.4 e 8.5",
       "padroes": [
         "chaves_offset_string"
       ],
       "quando": "2026-11-20T21:26:27Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/libs/db_libcontabilidade.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/libs/db_stdlib.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
       "quem": "Thiago432544"
     },
     "ecidade/libs/jpgraph/jpgraph.php": {
@@ -32364,6 +32970,12 @@
       "quando": "2026-11-24T23:10:30Z",
       "quem": "Segundo"
     },
+    "ecidade/model/manad.model.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/model/modeloAutentTermicaArrecadacao.model.php": {
       "observacao": "PHP8-40: migracao 7.4 -> 8.5 do Financeiro (ver commits PHP8-40)",
       "padroes": [],
@@ -32824,6 +33436,24 @@
       "quando": "2026-11-20T19:24:59Z",
       "quem": "Gustavo"
     },
+    "ecidade/pes2_feriasaviso002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/pes2_rubmesponto002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/pes4_geraarquivosmanadnovo.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/pre1_configdbprefagua001.php": {
       "observacao": "PHP8-41: migracao 7.4 -> 8.5 do Cidadao (ver commits PHP8-41)",
       "padroes": [],
@@ -33124,6 +33754,132 @@
       "quando": "2026-11-24T23:10:31Z",
       "quem": "Segundo"
     },
+    "ecidade/sau2_agendaexterna003.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau2_atendimentos002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau2_boletim002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau2_bpa001.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau2_cgscorretos002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau2_especialidades002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau2_faausuarios002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau2_grafsaude002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:48Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau2_indicemorb002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau2_procedimentos002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau2_procedimentos003.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau2_procmedicos002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau2_progmun002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau2_prontuarios002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau2_relatorioprocedimentos002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau2_sitagendamentos002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau2_unidades002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau3_consultasaude003.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau4_consultamedica004.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau4_prontuariomedico002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sau4_triagemproc001.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/sped02_preenchimento.RPC.php": {
       "observacao": "Integracoes (EFD-Reinf): 14 entradas de menu e 15 acoes de leitura dos RPCs identicas no 7.4 e no 8.5; php -l ok nos dois",
       "padroes": [],
@@ -33349,6 +34105,24 @@
       "quando": "2026-11-24T23:10:31Z",
       "quem": "Segundo"
     },
+    "ecidade/src/Saude/Laboratorio/Repository/ImportacaoRequisicaoInconsistenciaRepository.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/std/DBDate.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/std/label/RotuloCampoDB.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/sys1_campos001.php": {
       "observacao": "Lint 7.4/8.5 e GET direto IDENTICO na rodada 20261123-133242-php-2ef9. Divergencia preexistente de classe legada inalterada desconsiderada.",
       "padroes": [
@@ -33485,6 +34259,12 @@
       "quando": "2026-11-23T16:36:10Z",
       "quem": "maria-julia"
     },
+    "ecidade/sys4_consultaXML.RPC.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/sys4_consultaviewRPC.php": {
       "observacao": "Lint 7.4/8.5 e rodada 20261123-134413-php-1110; GET sem dados. POSTs de inclusao e consulta de variavel temporaria com acentos devolveram conteudo identico nos dois PHPs.",
       "padroes": [
@@ -33566,12 +34346,18 @@
       "quem": "maria-julia"
     },
     "ecidade/sys4_indices001.php": {
-      "observacao": "Lint 7.4/8.5 e GET direto IDENTICO na rodada 20261123-133242-php-2ef9. Divergencia preexistente de classe legada inalterada desconsiderada.",
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
       "padroes": [
         "pg_aliases"
       ],
-      "quando": "2026-11-23T16:36:10Z",
-      "quem": "maria-julia"
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sys4_listaretornosql001.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
     },
     "ecidade/sys4_mostraMenus001.php": {
       "observacao": "Lint 7.4/8.5 e 6 GETs SYS identicos na rodada 20261123-125435-php-719d; 3 falhas preexistentes em classes legadas fora do escopo.",
@@ -33581,6 +34367,12 @@
       "quando": "2026-11-23T15:57:33Z",
       "quem": "maria-julia"
     },
+    "ecidade/sys4_processa002.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:49Z",
+      "quem": "Thiago432544"
+    },
     "ecidade/sys4_processa003.php": {
       "observacao": "Lint PHP 7.4/8.5 aprovado. GET parametrizado com resposta 200 idêntica nos dois PHPs: codarq=-1, sem geração de arquivos.",
       "padroes": [
@@ -33588,6 +34380,12 @@
       ],
       "quando": "2026-11-23T21:41:27Z",
       "quem": "maria-julia"
+    },
+    "ecidade/sys4_processa004.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:50Z",
+      "quem": "Thiago432544"
     },
     "ecidade/sys4_processa005.php": {
       "observacao": "Lint PHP 7.4/8.5 aprovado. GET parametrizado com resposta 200 idêntica nos dois PHPs: codarq=-1, sem geração de arquivos. GET sem codarq falha em consulta SQL no PHP 8.5.",
@@ -33606,12 +34404,18 @@
       "quem": "maria-julia"
     },
     "ecidade/sys4_processa007.php": {
-      "observacao": "Lint PHP 7.4/8.5 aprovado. GET parametrizado com resposta 200 idêntica nos dois PHPs: codarq=11, item cadastrado. GET sem codarq falha em consulta SQL.",
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
       "padroes": [
         "parse_str_1_arg"
       ],
-      "quando": "2026-11-23T21:41:27Z",
-      "quem": "maria-julia"
+      "quando": "2026-12-01T20:07:50Z",
+      "quem": "Thiago432544"
+    },
+    "ecidade/sys4_processa008.php": {
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
+      "padroes": [],
+      "quando": "2026-12-01T20:07:50Z",
+      "quem": "Thiago432544"
     },
     "ecidade/sys4_salvaXML.RPC.php": {
       "observacao": "Lint 7.4/8.5 e GET direto IDENTICO na rodada 20261123-133242-php-2ef9. Divergencia preexistente de classe legada inalterada desconsiderada.",
@@ -33630,12 +34434,12 @@
       "quem": "maria-julia"
     },
     "ecidade/sys4_verifica002.php": {
-      "observacao": "Lint PHP 7.4/8.5 aprovado. GET parametrizado com resposta 200 idêntica nos dois PHPs: qual_arquivo=140, tipo=1 e tipodif=false. GET sem qual_arquivo falha em consulta SQL.",
+      "observacao": "issues #65/#80-#84: 153/157 identicas, 154 roteadas; registro em docs/registro/issues-65-80-84-telas-divergentes.md",
       "padroes": [
         "parse_str_1_arg"
       ],
-      "quando": "2026-11-23T21:41:27Z",
-      "quem": "maria-julia"
+      "quando": "2026-12-01T20:07:50Z",
+      "quem": "Thiago432544"
     },
     "ecidade/tests/sistema/defeitos-laravel/01_cache_ttl.php": {
       "observacao": "time Laravel",

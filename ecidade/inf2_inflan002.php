@@ -123,7 +123,7 @@ group by exerc,tipo
 
 }
 $result = db_query($sql);
-$num = pg_numrows($result);
+$num = ($result ? pg_numrows($result) : null);
 if ($num == 0 ){
    db_redireciona('db_erros.php?fechar=true&db_erro=Não existe valores do inflator '.$codigo.' para o período '.$exercicioi.'/'.$exerciciof);
 }
@@ -134,7 +134,7 @@ $linha = 60;
 $xexerc = '';
 $exerc = '';
 if ($i01_dm == 1 ){
-   $xexerc = pg_result($result,0,"exerc");
+   $xexerc = ($result ? pg_result($result,0,"exerc") : null);
 }
 
 for ( $i = 0; $i < $num; $i++) {

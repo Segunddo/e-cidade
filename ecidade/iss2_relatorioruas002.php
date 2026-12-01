@@ -176,7 +176,7 @@ $sSql .= "           debitos.k22_multa                                          
 $sSql .= " {$sOrderBy}                                                                                        ";
 
 $rsSqlDebitos = db_query($sSql);
-$iNumRows     = pg_num_rows($rsSqlDebitos);
+$iNumRows     = ($rsSqlDebitos ? pg_num_rows($rsSqlDebitos) : null);
 if ($iNumRows == 0) {
     db_redireciona('db_erros.php?fechar=true&db_erro=Nenhum registro encontrado.');
 }

@@ -73,7 +73,7 @@ $result = db_query($sql);
 //db_criatabela($result);
 //exit;
 
-if(pg_num_rows($result) == 0){
+if(($result ? pg_num_rows($result) : null) == 0){
  echo "<table width='100%'>
         <tr>
          <td align='center'><font color='#FF0000' face='arial'><b>Nenhum Registro para o Relatório<br><input type='button' value='Fechar' onclick='window.close()'></b></font></td>
@@ -87,7 +87,7 @@ $pdf->AliasNbPages();
 $head1 = "Relatório do Atendimentos";
 $head2 = "Período:".substr($data1,8,2)."/".substr($data1,5,2)."/".substr($data1,0,4)." A ".substr($data2,8,2)."/".substr($data2,5,2)."/".substr($data2,0,4);
 if($medico!=""){
- $h_med = $medico." - ".pg_result($result,0,'nomemed');
+ $h_med = $medico." - ".($result ? pg_result($result,0,'nomemed') : null);
 }else{
  $h_med = "TODOS";
 }
@@ -98,7 +98,7 @@ $cor2 = 1;
 $cor = "";
 $pdf->addpage();
 
-for ($i = 0;$i < pg_num_rows($result);$i++){
+for ($i = 0;$i < ($result ? pg_num_rows($result) : null);$i++){
  db_fieldsmemory($result,$i);
  if($primed!=$cgmmed){
   $pdf->setfillcolor(180);

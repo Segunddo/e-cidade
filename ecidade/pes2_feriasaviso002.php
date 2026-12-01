@@ -109,7 +109,13 @@ $aWhere [] = "((extract(year from r30_per1i) = {$iAnoFolha} and extract(month fr
                    or (extract(year from r30_per2i) = {$iAnoFolha} and extract(month from r30_per2i) = {$iMesFolha}))";
 
 $dataInicial = "{$iAnoFolha}-{$iMesFolha}-01";
-$dataFinal = "{$iAnoFolha}-{$iMesFolha}-" . cal_days_in_month(CAL_GREGORIAN, $iMesFolha,$iAnoFolha);
+try {
+    $iUltimoDiaMes = cal_days_in_month(CAL_GREGORIAN, (is_string($iMesFolha) && !is_numeric($iMesFolha) ? (int) $iMesFolha : $iMesFolha), (is_string($iAnoFolha) && !is_numeric($iAnoFolha) ? (int) $iAnoFolha : $iAnoFolha));
+} catch (\ValueError | \TypeError $e) {
+    // 8.x: mes/ano invalido lanca erro; o 7.4 avisava e devolvia false
+    $iUltimoDiaMes = false;
+}
+$dataFinal = "{$iAnoFolha}-{$iMesFolha}-" . $iUltimoDiaMes;
 
 $sWhere = implode(' and ', $aWhere);
 $sCampos = "distinct rh01_regist as matricula, ";

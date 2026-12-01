@@ -97,66 +97,66 @@ for($u = 0; $u < count ( $arr_arqaba ); $u ++) {
 	//rotina  que gera as abas de manutenção
 	$arq = $root . "/" . $siglamod . "1_" . $nometab . $arr_arqaba [$u];
 	$fd1 = fopen ( strtolower ( $arq ), "w" );
-	fputs ( $fd1, "<?\n" );
-	fputs ( $fd1, 'require(modification("libs/db_stdlib.php"));' . "\n" );
-	fputs ( $fd1, 'require(modification("libs/db_conecta.php"));' . "\n" );
-	fputs ( $fd1, 'include(modification("libs/db_sessoes.php"));' . "\n" );
-	fputs ( $fd1, 'include(modification("libs/db_usuariosonline.php"));' . "\n" );
-	fputs ( $fd1, 'include(modification("dbforms/db_funcoes.php"));' . "\n" );
-	fputs ( $fd1, 'include(modification("dbforms/db_classesgenericas.php"));' . "\n" );
-	fputs ( $fd1, '$clcriaabas     = new cl_criaabas;' . "\n" );
-	fputs ( $fd1, '$db_opcao = 1;' . "\n" );
-	fputs ( $fd1, '?>' . "\n" );
-	fputs ( $fd1, '<html>' . "\n" );
-	fputs ( $fd1, '<head>' . "\n" );
-	fputs ( $fd1, '  <title>DBSeller Inform&aacute;tica Ltda - P&aacute;gina Inicial</title>' . "\n" );
-	fputs ( $fd1, '  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">' . "\n" );
-	fputs ( $fd1, '  <meta http-equiv="Expires" CONTENT="0">' . "\n" );
-	fputs ( $fd1, '  <script language="JavaScript" type="text/javascript" src="scripts/scripts.js"></script>' . "\n" );
-	fputs ( $fd1, '  <link href="estilos.css" rel="stylesheet" type="text/css">' . "\n" );
-	fputs ( $fd1, '</head>' . "\n" );
-	fputs ( $fd1, '<body bgcolor=#CCCCCC leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" >' . "\n" );
-	fputs ( $fd1, '<table width="790" height="18"  border="0" cellpadding="0" cellspacing="0" bgcolor="#5786B2">' . "\n" );
-	fputs ( $fd1, '  <tr> ' . "\n" );
-	fputs ( $fd1, '    <td width="360">&nbsp;</td>' . "\n" );
-	fputs ( $fd1, '    <td width="263">&nbsp;</td>' . "\n" );
-	fputs ( $fd1, '    <td width="25">&nbsp;</td>' . "\n" );
-	fputs ( $fd1, '    <td width="140">&nbsp;</td>' . "\n" );
-	fputs ( $fd1, '  </tr>' . "\n" );
-	fputs ( $fd1, '</table>' . "\n" );
-	fputs ( $fd1, '<table valign="top" marginwidth="0" width="790" border="0" cellspacing="0" cellpadding="0">' . "\n" );
-	fputs ( $fd1, '  <tr> ' . "\n" );
-	fputs ( $fd1, '    <td height="430" align="left" valign="top" bgcolor="#CCCCCC"> ' . "\n" );
-	fputs ( $fd1, '     <?' . "\n" );
-	fputs ( $fd1, '	     $clcriaabas->identifica = array("' . $nometab . '"=>"' . $nometab . '"' );
+	($fd1 ? fputs ( $fd1, "<?\n" ) : false);
+	($fd1 ? fputs ( $fd1, 'require(modification("libs/db_stdlib.php"));' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, 'require(modification("libs/db_conecta.php"));' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, 'include(modification("libs/db_sessoes.php"));' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, 'include(modification("libs/db_usuariosonline.php"));' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, 'include(modification("dbforms/db_funcoes.php"));' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, 'include(modification("dbforms/db_classesgenericas.php"));' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '$clcriaabas     = new cl_criaabas;' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '$db_opcao = 1;' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '?>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '<html>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '<head>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '  <title>DBSeller Inform&aacute;tica Ltda - P&aacute;gina Inicial</title>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '  <meta http-equiv="Expires" CONTENT="0">' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '  <script language="JavaScript" type="text/javascript" src="scripts/scripts.js"></script>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '  <link href="estilos.css" rel="stylesheet" type="text/css">' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '</head>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '<body bgcolor=#CCCCCC leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" >' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '<table width="790" height="18"  border="0" cellpadding="0" cellspacing="0" bgcolor="#5786B2">' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '  <tr> ' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '    <td width="360">&nbsp;</td>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '    <td width="263">&nbsp;</td>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '    <td width="25">&nbsp;</td>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '    <td width="140">&nbsp;</td>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '  </tr>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '</table>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '<table valign="top" marginwidth="0" width="790" border="0" cellspacing="0" cellpadding="0">' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '  <tr> ' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '    <td height="430" align="left" valign="top" bgcolor="#CCCCCC"> ' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '     <?' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '	     $clcriaabas->identifica = array("' . $nometab . '"=>"' . $nometab . '"' ) : false);
 	//for para colocar todas as tabelhas filhas
 	for($l = 0; $l < count ( $arr_nometabfilho ); $l ++) {
-		fputs ( $fd1, ',"' . $arr_nometabfilho [$l] . '"=>"' . $arr_nometabfilho [$l] . '"' );
+		($fd1 ? fputs ( $fd1, ',"' . $arr_nometabfilho [$l] . '"=>"' . $arr_nometabfilho [$l] . '"' ) : false);
 	}
-	fputs ( $fd1, '); ' . "\n" );
-	fputs ( $fd1, '	     $clcriaabas->src = array("' . $nometab . '"=>"' . strtolower ( $siglamod . '1_' . $nometab . $arr_arqpro [$u] ) . '");' . "\n" );
-	fputs ( $fd1, '	     $clcriaabas->disabled   =  array(' );
+	($fd1 ? fputs ( $fd1, '); ' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '	     $clcriaabas->src = array("' . $nometab . '"=>"' . strtolower ( $siglamod . '1_' . $nometab . $arr_arqpro [$u] ) . '");' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '	     $clcriaabas->disabled   =  array(' ) : false);
 
 	//for para colocar todas as tabelhas filhas
 	$pri = '';
 	for($l = 0; $l < count ( $arr_nometabfilho ); $l ++) {
-		fputs ( $fd1, $pri . '"' . $arr_nometabfilho [$l] . '"=>"true"' );
+		($fd1 ? fputs ( $fd1, $pri . '"' . $arr_nometabfilho [$l] . '"=>"true"' ) : false);
 		$pri = ',';
 	}
-	fputs ( $fd1, '); ' . "\n" );
-	fputs ( $fd1, '	     $clcriaabas->cria_abas(); ' . "\n" );
-	fputs ( $fd1, '     ?> ' . "\n" );
-	fputs ( $fd1, '    </td>' . "\n" );
-	fputs ( $fd1, '  </tr>' . "\n" );
-	fputs ( $fd1, '</table>' . "\n" );
-	fputs ( $fd1, '<form name="form1">' . "\n" );
-	fputs ( $fd1, '</form>' . "\n" );
-	fputs ( $fd1, '<?php ' . "\n" );
-	fputs ( $fd1, '	db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));' . "\n" );
-	fputs ( $fd1, '?>' . "\n" );
-	fputs ( $fd1, '</body>' . "\n" );
-	fputs ( $fd1, '</html>' . "\n" );
-	fclose ( $fd1 );
+	($fd1 ? fputs ( $fd1, '); ' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '	     $clcriaabas->cria_abas(); ' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '     ?> ' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '    </td>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '  </tr>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '</table>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '<form name="form1">' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '</form>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '<?php ' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '	db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '?>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '</body>' . "\n" ) : false);
+	($fd1 ? fputs ( $fd1, '</html>' . "\n" ) : false);
+	($fd1 ? fclose ( $fd1 ) : false);
 }
 /*************************************************************************************************************************/
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -165,7 +165,7 @@ for($u = 0; $u < count ( $arr_arqaba ); $u ++) {
 	umask ( 74 );
 	$arq002 = $root . "/" . $siglamod . "1_" . $nometab . $arr_arqpro [$u];
 	$fd1 = fopen ( strtolower ( $arq002 ), "w" );
-	fputs ( $fd1, "<?\n" );
+	($fd1 ? fputs ( $fd1, "<?\n" ) : false);
 	//$resultpkfilho   = $cldb_sysprikey->sql_record($cldb_sysprikey->sql_query(null,$codarqfilho,null,"db_syscampo.nomecam as nomecamfilho","db_sysprikey.sequen"));
 	//$numrowspkfilho =  $cldb_sysprikey->numrows;
 
@@ -181,41 +181,41 @@ for($u = 0; $u < count ( $arr_arqaba ); $u ++) {
 	$resultcamp = $cldb_sysarqcamp->sql_record ( $cldb_sysarqcamp->sql_query ( $codarq, null, null, "db_syscampo.*", "db_sysarqcamp.seqarq" ) );
 	$numrowscamp = $cldb_sysarqcamp->numrows;
 	if ($numrowscamp > 0) {
-		fputs ( $fd1, 'require(modification("libs/db_stdlib.php"));' . "\n" );
-		fputs ( $fd1, 'require(modification("libs/db_conecta.php"));' . "\n" );
-		fputs ( $fd1, 'include(modification("libs/db_sessoes.php"));' . "\n" );
-		fputs ( $fd1, 'include(modification("libs/db_usuariosonline.php"));' . "\n" );
-		fputs ( $fd1, 'include(modification("dbforms/db_funcoes.php"));' . "\n" );
-		fputs ( $fd1, 'include(modification("classes/db_' . $nometab . '_classe.php"));' . "\n" );
+		($fd1 ? fputs ( $fd1, 'require(modification("libs/db_stdlib.php"));' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, 'require(modification("libs/db_conecta.php"));' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, 'include(modification("libs/db_sessoes.php"));' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, 'include(modification("libs/db_usuariosonline.php"));' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, 'include(modification("dbforms/db_funcoes.php"));' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, 'include(modification("classes/db_' . $nometab . '_classe.php"));' . "\n" ) : false);
 
 		//rotina que inclui todas as classes filhas
 		for($l = 0; $l < count ( $arr_nometabfilho ); $l ++) {
-			fputs ( $fd1, 'include(modification("classes/db_' . $arr_nometabfilho [$l] . '_classe.php"));' . "\n" );
+			($fd1 ? fputs ( $fd1, 'include(modification("classes/db_' . $arr_nometabfilho [$l] . '_classe.php"));' . "\n" ) : false);
 		}
 
-		fputs ( $fd1, '$cl' . $nometab . ' = new cl_' . $nometab . ';' . "\n" );
+		($fd1 ? fputs ( $fd1, '$cl' . $nometab . ' = new cl_' . $nometab . ';' . "\n" ) : false);
 
-		fputs ( $fd1, '  /*' . "\n" );
+		($fd1 ? fputs ( $fd1, '  /*' . "\n" ) : false);
 		for($l = 0; $l < count ( $arr_nometabfilho ); $l ++) {
-			fputs ( $fd1, '$cl' . $arr_nometabfilho [$l] . ' = new cl_' . $arr_nometabfilho [$l] . ';' . "\n" );
+			($fd1 ? fputs ( $fd1, '$cl' . $arr_nometabfilho [$l] . ' = new cl_' . $arr_nometabfilho [$l] . ';' . "\n" ) : false);
 		}
-		fputs ( $fd1, '  */' . "\n" );
+		($fd1 ? fputs ( $fd1, '  */' . "\n" ) : false);
 
-		fputs ( $fd1, 'db_postmemory($HTTP_POST_VARS);' . "\n" );
+		($fd1 ? fputs ( $fd1, 'db_postmemory($HTTP_POST_VARS);' . "\n" ) : false);
 		if ($arr_arqnom [$u] == "incluir") {
-			fputs ( $fd1, '   $db_opcao = 1;' . "\n" );
-			fputs ( $fd1, '$db_botao = true;' . "\n" );
+			($fd1 ? fputs ( $fd1, '   $db_opcao = 1;' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, '$db_botao = true;' . "\n" ) : false);
 		} else if ($arr_arqnom [$u] == "alterar") {
-			fputs ( $fd1, '   $db_opcao = 22;' . "\n" );
-			fputs ( $fd1, '$db_botao = false;' . "\n" );
+			($fd1 ? fputs ( $fd1, '   $db_opcao = 22;' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, '$db_botao = false;' . "\n" ) : false);
 		} else if ($arr_arqnom [$u] == "excluir") {
-			fputs ( $fd1, '   $db_opcao = 33;' . "\n" );
-			fputs ( $fd1, '$db_botao = false;' . "\n" );
+			($fd1 ? fputs ( $fd1, '   $db_opcao = 33;' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, '$db_botao = false;' . "\n" ) : false);
 		}
 
-		fputs ( $fd1, 'if(isset($' . $arr_arqnom [$u] . ')){' . "\n" );
-		fputs ( $fd1, '  $sqlerro=false;' . "\n" );
-		fputs ( $fd1, '  db_inicio_transacao();' . "\n" );
+		($fd1 ? fputs ( $fd1, 'if(isset($' . $arr_arqnom [$u] . ')){' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '  $sqlerro=false;' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '  db_inicio_transacao();' . "\n" ) : false);
 
 		//////////////////////////////////////////////////////////////////////////////////
 		//quando for o programa de exclusão, ele irá montar para excluir das tabelas filhas
@@ -231,118 +231,118 @@ for($u = 0; $u < count ( $arr_arqaba ); $u ++) {
 					for($p = 0; $p < $numrowspk; $p ++) {
 						db_fieldsmemory ( $resultpkfilho, $p );
 						db_fieldsmemory ( $resultpk, $p );
-						fputs ( $fd1, '  $cl' . $nometabfilho . '->' . trim ( $nomecamfilho ) . '=$' . $nomecam . ';' . "\n" );
+						($fd1 ? fputs ( $fd1, '  $cl' . $nometabfilho . '->' . trim ( $nomecamfilho ) . '=$' . $nomecam . ';' . "\n" ) : false);
 					}
 				}
-				fputs ( $fd1, '  $cl' . $nometabfilho . '->' . $arr_arqnom [$u] . '(' );
+				($fd1 ? fputs ( $fd1, '  $cl' . $nometabfilho . '->' . $arr_arqnom [$u] . '(' ) : false);
 				if ($numrowspkfilho > 0) {
 					$virgula = "";
 					for($p = 0; $p < $numrowspk; $p ++) {
 						db_fieldsmemory ( $resultpk, $p );
-						fputs ( $fd1, $virgula . '$' . trim ( $nomecam ) );
+						($fd1 ? fputs ( $fd1, $virgula . '$' . trim ( $nomecam ) ) : false);
 						$virgula = ",";
 					}
 				}
-				fputs ( $fd1, ');' . "\n\n" );
-				fputs ( $fd1, '  if($cl' . $nometabfilho . '->erro_status==0){' . "\n" );
-				fputs ( $fd1, '    $sqlerro=true;' . "\n" );
-				fputs ( $fd1, '  } ' . "\n" );
-				fputs ( $fd1, '  $erro_msg = $cl' . $nometabfilho . '->erro_msg; ' . "\n" );
+				($fd1 ? fputs ( $fd1, ');' . "\n\n" ) : false);
+				($fd1 ? fputs ( $fd1, '  if($cl' . $nometabfilho . '->erro_status==0){' . "\n" ) : false);
+				($fd1 ? fputs ( $fd1, '    $sqlerro=true;' . "\n" ) : false);
+				($fd1 ? fputs ( $fd1, '  } ' . "\n" ) : false);
+				($fd1 ? fputs ( $fd1, '  $erro_msg = $cl' . $nometabfilho . '->erro_msg; ' . "\n" ) : false);
 			}
 		}
 		//fim
 		//////////////////////////////////////////////////
-		fputs ( $fd1, '  $cl' . $nometab . '->' . $arr_arqnom [$u] . '(' );
+		($fd1 ? fputs ( $fd1, '  $cl' . $nometab . '->' . $arr_arqnom [$u] . '(' ) : false);
 		if ($numrowspk > 0) {
 			$virgula = "";
 			for($p = 0; $p < $numrowspk; $p ++) {
 				db_fieldsmemory ( $resultpk, $p );
-				fputs ( $fd1, $virgula . '$' . trim ( $nomecam ) );
+				($fd1 ? fputs ( $fd1, $virgula . '$' . trim ( $nomecam ) ) : false);
 				$virgula = ",";
 			}
 		}
-		fputs ( $fd1, ');' . "\n" );
-		fputs ( $fd1, '  if($cl' . $nometab . '->erro_status==0){' . "\n" );
-		fputs ( $fd1, '    $sqlerro=true;' . "\n" );
-		fputs ( $fd1, '  } ' . "\n" );
-		fputs ( $fd1, '  $erro_msg = $cl' . $nometab . '->erro_msg; ' . "\n" );
-		fputs ( $fd1, '  db_fim_transacao($sqlerro);' . "\n" );
+		($fd1 ? fputs ( $fd1, ');' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '  if($cl' . $nometab . '->erro_status==0){' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '    $sqlerro=true;' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '  } ' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '  $erro_msg = $cl' . $nometab . '->erro_msg; ' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '  db_fim_transacao($sqlerro);' . "\n" ) : false);
 		if ($arr_arqnom [$u] == "alterar") {
-			fputs ( $fd1, '   $db_opcao = 2;' . "\n" );
+			($fd1 ? fputs ( $fd1, '   $db_opcao = 2;' . "\n" ) : false);
 		} else if ($arr_arqnom [$u] == "excluir") {
-			fputs ( $fd1, '   $db_opcao = 3;' . "\n" );
+			($fd1 ? fputs ( $fd1, '   $db_opcao = 3;' . "\n" ) : false);
 		} else {
 			if ($numrowspk > 0) {
 				$virgula = "";
 				for($p = 0; $p < $numrowspk; $p ++) {
 					db_fieldsmemory ( $resultpk, $p );
-					fputs ( $fd1, '   $' . trim ( $nomecam ) . '= $cl' . $nometab . '->' . $nomecam . ';' . "\n" );
+					($fd1 ? fputs ( $fd1, '   $' . trim ( $nomecam ) . '= $cl' . $nometab . '->' . $nomecam . ';' . "\n" ) : false);
 					$virgula = ",";
 				}
 			}
-			fputs ( $fd1, '   $db_opcao = 1;' . "\n" );
+			($fd1 ? fputs ( $fd1, '   $db_opcao = 1;' . "\n" ) : false);
 		}
-		fputs ( $fd1, '   $db_botao = true;' . "\n" );
+		($fd1 ? fputs ( $fd1, '   $db_botao = true;' . "\n" ) : false);
 
 		if ($arr_arqnom [$u] == "alterar" || $arr_arqnom [$u] == "excluir") {
-			fputs ( $fd1, '}else if(isset($chavepesquisa)){' . "\n" );
+			($fd1 ? fputs ( $fd1, '}else if(isset($chavepesquisa)){' . "\n" ) : false);
 
 			if ($arr_arqnom [$u] == "alterar") {
-				fputs ( $fd1, '   $db_opcao = 2;' . "\n" );
+				($fd1 ? fputs ( $fd1, '   $db_opcao = 2;' . "\n" ) : false);
 			} else {
-				fputs ( $fd1, '   $db_opcao = 3;' . "\n" );
+				($fd1 ? fputs ( $fd1, '   $db_opcao = 3;' . "\n" ) : false);
 			}
-			fputs ( $fd1, '   $db_botao = true;' . "\n" );
+			($fd1 ? fputs ( $fd1, '   $db_botao = true;' . "\n" ) : false);
 
-			fputs ( $fd1, '   $result = $cl' . $nometab . '->sql_record($cl' . $nometab . '->sql_query($chavepesquisa' );
+			($fd1 ? fputs ( $fd1, '   $result = $cl' . $nometab . '->sql_record($cl' . $nometab . '->sql_query($chavepesquisa' ) : false);
 
 			if ($numrowspk > 1) {
 				$virgula = "";
 				for($p = 1; $p < $numrowspk; $p ++) {
-					fputs ( $fd1, ',$chavepesquisa' . $p );
+					($fd1 ? fputs ( $fd1, ',$chavepesquisa' . $p ) : false);
 					$virgula = ",";
 				}
 			}
 
-			fputs ( $fd1, ')); ' . "\n" );
-			fputs ( $fd1, '   db_fieldsmemory($result,0);' . "\n" );
+			($fd1 ? fputs ( $fd1, ')); ' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, '   db_fieldsmemory($result,0);' . "\n" ) : false);
 		}
 
-		fputs ( $fd1, '}' . "\n" );
-		fputs ( $fd1, '?>' . "\n" );
-		fputs ( $fd1, '<html>' . "\n" );
-		fputs ( $fd1, '<head>' . "\n" );
-		fputs ( $fd1, '<title>DBSeller Inform&aacute;tica Ltda - P&aacute;gina Inicial</title>' . "\n" );
-		fputs ( $fd1, '<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">' . "\n" );
-		fputs ( $fd1, '<meta http-equiv="Expires" CONTENT="0">' . "\n" );
-		fputs ( $fd1, '<script language="JavaScript" type="text/javascript" src="scripts/scripts.js"></script>' . "\n" );
-		fputs ( $fd1, '<link href="estilos.css" rel="stylesheet" type="text/css">' . "\n" );
-		fputs ( $fd1, '</head>' . "\n" );
-		fputs ( $fd1, '<body bgcolor=#CCCCCC leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" onLoad="a=1" >' . "\n" );
-		fputs ( $fd1, '<table width="790" border="0" cellspacing="0" cellpadding="0">' . "\n" );
-		fputs ( $fd1, '  <tr> ' . "\n" );
-		fputs ( $fd1, '    <td height="430" align="left" valign="top" bgcolor="#CCCCCC"> ' . "\n" );
-		fputs ( $fd1, '    <center>' . "\n" );
-		fputs ( $fd1, '	<?' . "\n" );
-		fputs ( $fd1, '	include(modification("forms/db_frm' . $nometab . '.php"));' . "\n" );
-		fputs ( $fd1, '	?>' . "\n" );
-		fputs ( $fd1, '    </center>' . "\n" );
-		fputs ( $fd1, '	</td>' . "\n" );
-		fputs ( $fd1, '  </tr>' . "\n" );
-		fputs ( $fd1, '</table>' . "\n" );
-		fputs ( $fd1, '</body>' . "\n" );
-		fputs ( $fd1, '</html>' . "\n" );
-		fputs ( $fd1, '<?' . "\n" );
+		($fd1 ? fputs ( $fd1, '}' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '?>' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '<html>' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '<head>' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '<title>DBSeller Inform&aacute;tica Ltda - P&aacute;gina Inicial</title>' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '<meta http-equiv="Expires" CONTENT="0">' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '<script language="JavaScript" type="text/javascript" src="scripts/scripts.js"></script>' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '<link href="estilos.css" rel="stylesheet" type="text/css">' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '</head>' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '<body bgcolor=#CCCCCC leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" onLoad="a=1" >' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '<table width="790" border="0" cellspacing="0" cellpadding="0">' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '  <tr> ' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '    <td height="430" align="left" valign="top" bgcolor="#CCCCCC"> ' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '    <center>' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '	<?' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '	include(modification("forms/db_frm' . $nometab . '.php"));' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '	?>' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '    </center>' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '	</td>' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '  </tr>' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '</table>' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '</body>' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '</html>' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '<?' . "\n" ) : false);
 
-		fputs ( $fd1, 'if(isset($' . $arr_arqnom [$u] . ')){' . "\n" );
-		fputs ( $fd1, '  if($sqlerro==true){' . "\n" );
-		fputs ( $fd1, '    db_msgbox($erro_msg);' . "\n" );
-		fputs ( $fd1, '    if($cl' . $nometab . '->erro_campo!=""){' . "\n" );
-		fputs ( $fd1, '      echo "<script> document.form1.".$cl' . $nometab . '->erro_campo.".style.backgroundColor=\'#99A9AE\';</script>";' . "\n" );
-		fputs ( $fd1, '      echo "<script> document.form1.".$cl' . $nometab . '->erro_campo.".focus();</script>";' . "\n" );
-		fputs ( $fd1, '    };' . "\n" );
-		fputs ( $fd1, '  }else{' . "\n" );
-		fputs ( $fd1, '   db_msgbox($erro_msg);' . "\n" );
+		($fd1 ? fputs ( $fd1, 'if(isset($' . $arr_arqnom [$u] . ')){' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '  if($sqlerro==true){' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '    db_msgbox($erro_msg);' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '    if($cl' . $nometab . '->erro_campo!=""){' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '      echo "<script> document.form1.".$cl' . $nometab . '->erro_campo.".style.backgroundColor=\'#99A9AE\';</script>";' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '      echo "<script> document.form1.".$cl' . $nometab . '->erro_campo.".focus();</script>";' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '    };' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '  }else{' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '   db_msgbox($erro_msg);' . "\n" ) : false);
 		if ($arr_arqnom [$u] == "incluir") {
 			if ($numrowspk > 0) {
 				$query = '';
@@ -356,32 +356,32 @@ for($u = 0; $u < count ( $arr_arqaba ); $u ++) {
 
 			}
 		 // aqui tem que mexer para arrumar bug
-			fputs ( $fd1, '   db_redireciona("' . $siglamod . "1_" . $nometab . '005.php?liberaaba=true&' . $query . '");' . "\n" );
+			($fd1 ? fputs ( $fd1, '   db_redireciona("' . $siglamod . "1_" . $nometab . '005.php?liberaaba=true&' . $query . '");' . "\n" ) : false);
 		}
 		if ($arr_arqnom [$u] == "excluir") {
-			fputs ( $fd1, ' echo "' . "\n" );
-			fputs ( $fd1, '  <script>' . "\n" );
-			fputs ( $fd1, '    function js_db_tranca(){' . "\n" );
-			fputs ( $fd1, '      parent.location.href=\'' . strtolower ( $siglamod . '1_' . $nometab ) . '003.php\';' . "\n" );
+			($fd1 ? fputs ( $fd1, ' echo "' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, '  <script>' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, '    function js_db_tranca(){' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, '      parent.location.href=\'' . strtolower ( $siglamod . '1_' . $nometab ) . '003.php\';' . "\n" ) : false);
 
-			fputs ( $fd1, '    }\n' . "\n" );
-			fputs ( $fd1, '    js_db_tranca();' . "\n" );
-			fputs ( $fd1, '  </script>\n' . "\n" );
-			fputs ( $fd1, ' ";' . "\n" );
+			($fd1 ? fputs ( $fd1, '    }\n' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, '    js_db_tranca();' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, '  </script>\n' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, ' ";' . "\n" ) : false);
 
 		}
-		fputs ( $fd1, '  }' . "\n" );
-		fputs ( $fd1, '}' . "\n" );
+		($fd1 ? fputs ( $fd1, '  }' . "\n" ) : false);
+		($fd1 ? fputs ( $fd1, '}' . "\n" ) : false);
 
 		///rotina usada somente na alteração e na exclusão
 		if ($arr_arqnom [$u] == "alterar" || $arr_arqnom [$u] == "excluir") {
 			$resultp = $cldb_sysprikey->sql_record ( $cldb_sysprikey->sql_query ( null, $codarq, null, "db_syscampo.nomecam as nomecam", "db_sysprikey.sequen" ) );
 			db_fieldsmemory ( $resultp, 0 );
 
-			fputs ( $fd1, 'if(isset($chavepesquisa)){' . "\n" );
-			fputs ( $fd1, ' echo "' . "\n" );
-			fputs ( $fd1, '  <script>' . "\n" );
-			fputs ( $fd1, '      function js_db_libera(){' . "\n" );
+			($fd1 ? fputs ( $fd1, 'if(isset($chavepesquisa)){' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, ' echo "' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, '  <script>' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, '      function js_db_libera(){' . "\n" ) : false);
 			//rotina que direciona as abas
 			for($l = 0; $l < count ( $arr_nometabfilho ); $l ++) {
 				$codarqfilho = $arr_codarqfilho [$l];
@@ -390,36 +390,36 @@ for($u = 0; $u < count ( $arr_arqaba ); $u ++) {
 				$resultpkfilho = $cldb_sysprikey->sql_record ( $cldb_sysprikey->sql_query ( null, $codarqfilho, null, "db_syscampo.nomecam as nomecamfilho", "db_sysprikey.sequen" ) );
 				db_fieldsmemory ( $resultpkfilho, 0 );
 
-				fputs ( $fd1, '         parent.document.formaba.' . $nometabfilho . '.disabled=false;' . "\n" );
-				fputs ( $fd1, '         (window.CurrentWindow || parent.CurrentWindow).corpo.iframe_' . $nometabfilho . '.location.href=\'' . strtolower ( $siglamod . '1_' . $nometabfilho ) . '001.php?' . ($arr_arqnom [$u] == "excluir" ? "db_opcaoal=33&" : "") . $nomecamfilho . '=".@$' . $nomecam . '."\';' . "\n" );
+				($fd1 ? fputs ( $fd1, '         parent.document.formaba.' . $nometabfilho . '.disabled=false;' . "\n" ) : false);
+				($fd1 ? fputs ( $fd1, '         (window.CurrentWindow || parent.CurrentWindow).corpo.iframe_' . $nometabfilho . '.location.href=\'' . strtolower ( $siglamod . '1_' . $nometabfilho ) . '001.php?' . ($arr_arqnom [$u] == "excluir" ? "db_opcaoal=33&" : "") . $nomecamfilho . '=".@$' . $nomecam . '."\';' . "\n" ) : false);
 			}
-			fputs ( $fd1, '     ";' . "\n" );
+			($fd1 ? fputs ( $fd1, '     ";' . "\n" ) : false);
 
 			//rotina que simula um clique na primeira  aba
-			fputs ( $fd1, '         if(isset($liberaaba)){' . "\n" );
-			fputs ( $fd1, '           echo "  parent.mo_camada(\'' . $arr_nometabfilho [0] . '\');";' . "\n" );
-			fputs ( $fd1, '         }' . "\n" );
+			($fd1 ? fputs ( $fd1, '         if(isset($liberaaba)){' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, '           echo "  parent.mo_camada(\'' . $arr_nometabfilho [0] . '\');";' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, '         }' . "\n" ) : false);
 
-			fputs ( $fd1, ' echo"}\n' . "\n" );
-			fputs ( $fd1, '    js_db_libera();' . "\n" );
-			fputs ( $fd1, '  </script>\n' . "\n" );
-			fputs ( $fd1, ' ";' . "\n" );
-			fputs ( $fd1, '}' . "\n" );
+			($fd1 ? fputs ( $fd1, ' echo"}\n' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, '    js_db_libera();' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, '  </script>\n' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, ' ";' . "\n" ) : false);
+			($fd1 ? fputs ( $fd1, '}' . "\n" ) : false);
 
 			if ($arr_arqnom [$u] == "alterar" || $arr_arqnom [$u] == "excluir") {
-				fputs ( $fd1, ' if($db_opcao==22||$db_opcao==33){' . "\n" );
-				fputs ( $fd1, '    echo "<script>document.form1.pesquisar.click();</script>";' . "\n" );
-				fputs ( $fd1, ' }' . "\n" );
+				($fd1 ? fputs ( $fd1, ' if($db_opcao==22||$db_opcao==33){' . "\n" ) : false);
+				($fd1 ? fputs ( $fd1, '    echo "<script>document.form1.pesquisar.click();</script>";' . "\n" ) : false);
+				($fd1 ? fputs ( $fd1, ' }' . "\n" ) : false);
 			}
 		}
 		////////////////////////////
 		//fim
 
 
-		fputs ( $fd1, '?>' . "\n" );
+		($fd1 ? fputs ( $fd1, '?>' . "\n" ) : false);
 		// fim dos java scripts
 	}
-	fclose ( $fd1 );
+	($fd1 ? fclose ( $fd1 ) : false);
 }
 //final dos programas de manutenção
 /********************************************************************************************************************/
@@ -459,7 +459,7 @@ for($l = 0; $l < count ( $arr_nometabfilho ); $l ++) {
 	}
 	umask ( 74 );
 	$fd2 = fopen ( strtolower ( $arq003 ), "w" );
-	fputs ( $fd2, "<?\n" );
+	($fd2 ? fputs ( $fd2, "<?\n" ) : false);
 
 	$resultpk = $cldb_sysprikey->sql_record ( $cldb_sysprikey->sql_query ( null, $codarqfilho, null, "db_sysarquivo.nomearq,db_syscampo.nomecam,db_sysprikey.sequen", "db_sysprikey.sequen" ) );
 	$numrowspk = $cldb_sysprikey->numrows;
@@ -468,145 +468,145 @@ for($l = 0; $l < count ( $arr_nometabfilho ); $l ++) {
 	$numrowscamp = $cldb_sysarqcamp->numrows;
 
 	if ($numrowscamp > 0) {
-		fputs ( $fd2, 'require(modification("libs/db_stdlib.php"));' . "\n" );
-		fputs ( $fd2, 'require(modification("libs/db_conecta.php"));' . "\n" );
-		fputs ( $fd2, 'include(modification("libs/db_sessoes.php"));' . "\n" );
-		fputs ( $fd2, 'include(modification("libs/db_usuariosonline.php"));' . "\n" );
-		fputs ( $fd2, 'include(modification("classes/db_' . $nometabfilho . '_classe.php"));' . "\n" );
-		fputs ( $fd2, 'include(modification("classes/db_' . $nometab . '_classe.php"));' . "\n" );
-		fputs ( $fd2, 'include(modification("dbforms/db_funcoes.php"));' . "\n" );
-		fputs($fd2, "parse_str(\$HTTP_SERVER_VARS[\"QUERY_STRING\"] ?? '', \$queryString);\n");
+		($fd2 ? fputs ( $fd2, 'require(modification("libs/db_stdlib.php"));' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, 'require(modification("libs/db_conecta.php"));' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, 'include(modification("libs/db_sessoes.php"));' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, 'include(modification("libs/db_usuariosonline.php"));' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, 'include(modification("classes/db_' . $nometabfilho . '_classe.php"));' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, 'include(modification("classes/db_' . $nometab . '_classe.php"));' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, 'include(modification("dbforms/db_funcoes.php"));' . "\n" ) : false);
+		($fd2 ? fputs($fd2, "parse_str(\$HTTP_SERVER_VARS[\"QUERY_STRING\"] ?? '', \$queryString);\n") : false);
 		$queryKeys = ['alterar', 'excluir', 'incluir', 'opcao'];
 		for ($iQueryKey = 0; $iQueryKey < $numrowspk; $iQueryKey++) {
 			$queryKeys[] = trim(pg_result($resultpk, $iQueryKey, 'nomecam'));
 		}
 		foreach ($queryKeys as $queryKey) {
 			$queryIndex = var_export($queryKey, true);
-			fputs($fd2, "if (isset(\$queryString[{$queryIndex}])) {\n");
-			fputs($fd2, "  \${$queryKey} = \$queryString[{$queryIndex}];\n}\n");
+			($fd2 ? fputs($fd2, "if (isset(\$queryString[{$queryIndex}])) {\n") : false);
+			($fd2 ? fputs($fd2, "  \${$queryKey} = \$queryString[{$queryIndex}];\n}\n") : false);
 		}
-		fputs ( $fd2, 'db_postmemory($HTTP_POST_VARS);' . "\n" );
-		fputs ( $fd2, '$cl' . $nometabfilho . ' = new cl_' . $nometabfilho . ';' . "\n" );
-		fputs ( $fd2, '$cl' . $nometab . ' = new cl_' . $nometab . ';' . "\n" );
-		fputs ( $fd2, '$db_opcao = 22;' . "\n" );
-		fputs ( $fd2, '$db_botao = false;' . "\n" );
-		fputs ( $fd2, 'if(isset($alterar) || isset($excluir) || isset($incluir)){' . "\n" );
-		fputs ( $fd2, '  $sqlerro = false;' . "\n" );
-		fputs ( $fd2, '  /*' . "\n" );
+		($fd2 ? fputs ( $fd2, 'db_postmemory($HTTP_POST_VARS);' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '$cl' . $nometabfilho . ' = new cl_' . $nometabfilho . ';' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '$cl' . $nometab . ' = new cl_' . $nometab . ';' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '$db_opcao = 22;' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '$db_botao = false;' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, 'if(isset($alterar) || isset($excluir) || isset($incluir)){' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '  $sqlerro = false;' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '  /*' . "\n" ) : false);
 		for($r = 0; $r < $numrowscamp; $r ++) {
 			db_fieldsmemory ( $resultcamp, $r );
-			fputs ( $fd2, '$cl' . $nometabfilho . '->' . $nomecam . ' = $' . $nomecam . ';' . "\n" );
+			($fd2 ? fputs ( $fd2, '$cl' . $nometabfilho . '->' . $nomecam . ' = $' . $nomecam . ';' . "\n" ) : false);
 		}
-		fputs ( $fd2, '  */' . "\n" );
-		fputs ( $fd2, '}' . "\n" );
-		fputs ( $fd2, 'if(isset($incluir)){' . "\n" );
-		fputs ( $fd2, '  if($sqlerro==false){' . "\n" );
-		fputs ( $fd2, '    db_inicio_transacao();' . "\n" );
-		fputs ( $fd2, '    $cl' . $nometabfilho . '->incluir(' );
+		($fd2 ? fputs ( $fd2, '  */' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '}' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, 'if(isset($incluir)){' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '  if($sqlerro==false){' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    db_inicio_transacao();' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    $cl' . $nometabfilho . '->incluir(' ) : false);
 		if ($numrowspk > 0) {
 			$virgula = "";
 			for($p = 0; $p < $numrowspk; $p ++) {
 				db_fieldsmemory ( $resultpk, $p );
-				fputs ( $fd2, $virgula . '$' . trim ( $nomecam ) );
+				($fd2 ? fputs ( $fd2, $virgula . '$' . trim ( $nomecam ) ) : false);
 				$virgula = ",";
 			}
 		}
-		fputs ( $fd2, ');' . "\n" );
-		fputs ( $fd2, '    $erro_msg = $cl' . $nometabfilho . '->erro_msg;' . "\n" );
-		fputs ( $fd2, '    if($cl' . trim ( $nometabfilho ) . '->erro_status==0){' . "\n" );
-		fputs ( $fd2, '      $sqlerro=true;' . "\n" );
-		fputs ( $fd2, '    }' . "\n" );
-		fputs ( $fd2, '    db_fim_transacao($sqlerro);' . "\n" );
-		fputs ( $fd2, '  }' . "\n" );
-		fputs ( $fd2, '}else if(isset($alterar)){' . "\n" );
-		fputs ( $fd2, '  if($sqlerro==false){' . "\n" );
-		fputs ( $fd2, '    db_inicio_transacao();' . "\n" );
-		fputs ( $fd2, '    $cl' . trim ( $nometabfilho ) . '->alterar(' );
+		($fd2 ? fputs ( $fd2, ');' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    $erro_msg = $cl' . $nometabfilho . '->erro_msg;' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    if($cl' . trim ( $nometabfilho ) . '->erro_status==0){' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '      $sqlerro=true;' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    }' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    db_fim_transacao($sqlerro);' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '  }' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '}else if(isset($alterar)){' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '  if($sqlerro==false){' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    db_inicio_transacao();' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    $cl' . trim ( $nometabfilho ) . '->alterar(' ) : false);
 		if ($numrowspk > 0) {
 			$virgula = "";
 			for($p = 0; $p < $numrowspk; $p ++) {
 				db_fieldsmemory ( $resultpk, $p );
-				fputs ( $fd2, $virgula . '$' . trim ( $nomecam ) );
+				($fd2 ? fputs ( $fd2, $virgula . '$' . trim ( $nomecam ) ) : false);
 				$virgula = ",";
 			}
 		}
-		fputs ( $fd2, ');' . "\n" );
-		fputs ( $fd2, '    $erro_msg = $cl' . $nometabfilho . '->erro_msg;' . "\n" );
-		fputs ( $fd2, '    if($cl' . $nometabfilho . '->erro_status==0){' . "\n" );
-		fputs ( $fd2, '      $sqlerro=true;' . "\n" );
-		fputs ( $fd2, '    }' . "\n" );
-		fputs ( $fd2, '    db_fim_transacao($sqlerro);' . "\n" );
-		fputs ( $fd2, '  }' . "\n" );
-		fputs ( $fd2, '}else if(isset($excluir)){' . "\n" );
-		fputs ( $fd2, '  if($sqlerro==false){' . "\n" );
-		fputs ( $fd2, '    db_inicio_transacao();' . "\n" );
-		fputs ( $fd2, '    $cl' . $nometabfilho . '->excluir(' );
+		($fd2 ? fputs ( $fd2, ');' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    $erro_msg = $cl' . $nometabfilho . '->erro_msg;' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    if($cl' . $nometabfilho . '->erro_status==0){' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '      $sqlerro=true;' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    }' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    db_fim_transacao($sqlerro);' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '  }' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '}else if(isset($excluir)){' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '  if($sqlerro==false){' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    db_inicio_transacao();' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    $cl' . $nometabfilho . '->excluir(' ) : false);
 		if ($numrowspk > 0) {
 			$virgula = "";
 			for($p = 0; $p < $numrowspk; $p ++) {
 				db_fieldsmemory ( $resultpk, $p );
-				fputs ( $fd2, $virgula . '$' . trim ( $nomecam ) );
+				($fd2 ? fputs ( $fd2, $virgula . '$' . trim ( $nomecam ) ) : false);
 				$virgula = ",";
 			}
 		}
-		fputs ( $fd2, ');' . "\n" );
-		fputs ( $fd2, '    $erro_msg = $cl' . $nometabfilho . '->erro_msg;' . "\n" );
-		fputs ( $fd2, '    if($cl' . $nometabfilho . '->erro_status==0){' . "\n" );
-		fputs ( $fd2, '      $sqlerro=true;' . "\n" );
-		fputs ( $fd2, '    }' . "\n" );
-		fputs ( $fd2, '    db_fim_transacao($sqlerro);' . "\n" );
-		fputs ( $fd2, '  }' . "\n" );
-		fputs ( $fd2, '}else if(isset($opcao)){' . "\n" );
-		fputs ( $fd2, '   $result = $cl' . $nometabfilho . '->sql_record($cl' . $nometabfilho . '->sql_query(' );
+		($fd2 ? fputs ( $fd2, ');' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    $erro_msg = $cl' . $nometabfilho . '->erro_msg;' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    if($cl' . $nometabfilho . '->erro_status==0){' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '      $sqlerro=true;' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    }' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    db_fim_transacao($sqlerro);' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '  }' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '}else if(isset($opcao)){' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '   $result = $cl' . $nometabfilho . '->sql_record($cl' . $nometabfilho . '->sql_query(' ) : false);
 		if ($numrowspk > 0) {
 			$virgula = "";
 			for($p = 0; $p < $numrowspk; $p ++) {
 				db_fieldsmemory ( $resultpk, $p );
-				fputs ( $fd2, $virgula . '$' . trim ( $nomecam ) );
+				($fd2 ? fputs ( $fd2, $virgula . '$' . trim ( $nomecam ) ) : false);
 				$virgula = ",";
 			}
 		}
-		fputs ( $fd2, '));' . "\n" );
-		fputs ( $fd2, '   if($result!=false && $cl' . $nometabfilho . '->numrows>0){' . "\n" );
-		fputs ( $fd2, '     db_fieldsmemory($result,0);' . "\n" );
-		fputs ( $fd2, '   }' . "\n" );
-		fputs ( $fd2, '}' . "\n" );
+		($fd2 ? fputs ( $fd2, '));' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '   if($result!=false && $cl' . $nometabfilho . '->numrows>0){' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '     db_fieldsmemory($result,0);' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '   }' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '}' . "\n" ) : false);
 
-		fputs ( $fd2, '?>' . "\n" );
-		fputs ( $fd2, '<html>' . "\n" );
-		fputs ( $fd2, '<head>' . "\n" );
-		fputs ( $fd2, '<title>DBSeller Inform&aacute;tica Ltda - P&aacute;gina Inicial</title>' . "\n" );
-		fputs ( $fd2, '<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">' . "\n" );
-		fputs ( $fd2, '<meta http-equiv="Expires" CONTENT="0">' . "\n" );
-		fputs ( $fd2, '<script language="JavaScript" type="text/javascript" src="scripts/scripts.js"></script>' . "\n" );
-		fputs ( $fd2, '<link href="estilos.css" rel="stylesheet" type="text/css">' . "\n" );
-		fputs ( $fd2, '</head>' . "\n" );
-		fputs ( $fd2, '<body bgcolor=#CCCCCC leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" onLoad="a=1" >' . "\n" );
-		fputs ( $fd2, '<table width="790" border="0" cellspacing="0" cellpadding="0">' . "\n" );
-		fputs ( $fd2, '  <tr> ' . "\n" );
-		fputs ( $fd2, '    <td height="430" align="left" valign="top" bgcolor="#CCCCCC"> ' . "\n" );
-		fputs ( $fd2, '    <center>' . "\n" );
-		fputs ( $fd2, '	<?' . "\n" );
-		fputs ( $fd2, '	include(modification("forms/db_frm' . $nometabfilho . '.php"));' . "\n" );
-		fputs ( $fd2, '	?>' . "\n" );
-		fputs ( $fd2, '    </center>' . "\n" );
-		fputs ( $fd2, '	</td>' . "\n" );
-		fputs ( $fd2, '  </tr>' . "\n" );
-		fputs ( $fd2, '</table>' . "\n" );
-		fputs ( $fd2, '</body>' . "\n" );
-		fputs ( $fd2, '</html>' . "\n" );
-		fputs ( $fd2, '<?' . "\n" );
-		fputs ( $fd2, 'if(isset($alterar) || isset($excluir) || isset($incluir)){' . "\n" );
-		fputs ( $fd2, '    db_msgbox($erro_msg);' . "\n" );
-		fputs ( $fd2, '    if($cl' . $nometabfilho . '->erro_campo!=""){' . "\n" );
-		fputs ( $fd2, '        echo "<script> document.form1.".$cl' . $nometabfilho . '->erro_campo.".style.backgroundColor=\'#99A9AE\';</script>";' . "\n" );
-		fputs ( $fd2, '        echo "<script> document.form1.".$cl' . $nometabfilho . '->erro_campo.".focus();</script>";' . "\n" );
-		fputs ( $fd2, '    }' . "\n" );
-		fputs ( $fd2, '}' . "\n" );
+		($fd2 ? fputs ( $fd2, '?>' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '<html>' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '<head>' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '<title>DBSeller Inform&aacute;tica Ltda - P&aacute;gina Inicial</title>' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '<meta http-equiv="Expires" CONTENT="0">' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '<script language="JavaScript" type="text/javascript" src="scripts/scripts.js"></script>' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '<link href="estilos.css" rel="stylesheet" type="text/css">' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '</head>' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '<body bgcolor=#CCCCCC leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" onLoad="a=1" >' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '<table width="790" border="0" cellspacing="0" cellpadding="0">' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '  <tr> ' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    <td height="430" align="left" valign="top" bgcolor="#CCCCCC"> ' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    <center>' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '	<?' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '	include(modification("forms/db_frm' . $nometabfilho . '.php"));' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '	?>' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    </center>' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '	</td>' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '  </tr>' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '</table>' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '</body>' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '</html>' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '<?' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, 'if(isset($alterar) || isset($excluir) || isset($incluir)){' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    db_msgbox($erro_msg);' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    if($cl' . $nometabfilho . '->erro_campo!=""){' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '        echo "<script> document.form1.".$cl' . $nometabfilho . '->erro_campo.".style.backgroundColor=\'#99A9AE\';</script>";' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '        echo "<script> document.form1.".$cl' . $nometabfilho . '->erro_campo.".focus();</script>";' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '    }' . "\n" ) : false);
+		($fd2 ? fputs ( $fd2, '}' . "\n" ) : false);
 
-		fputs ( $fd2, '?>' . "\n" );
+		($fd2 ? fputs ( $fd2, '?>' . "\n" ) : false);
 	}
-	fclose ( $fd2 );
+	($fd2 ? fclose ( $fd2 ) : false);
 }
 //final
 /**********************************************************************************************************************/
@@ -652,7 +652,7 @@ for($l = 0; $l < count ( $arr_nometabfilho ); $l ++) {
 
 	umask ( 74 );
 	$fd = fopen ( strtolower ( $arquivo ), "w" );
-	fputs ( $fd, "<?\n" );
+	($fd ? fputs ( $fd, "<?\n" ) : false);
 	for($i = 0; $i < $numrows; $i ++) {
 		$varpk = "";
 		$pk = db_query ( "select a.nomearq,c.nomecam,p.sequen
@@ -674,10 +674,10 @@ for($l = 0; $l < count ( $arr_nometabfilho ); $l ++) {
 			      where codarq = " . $codarq . " order by a.seqarq" );
 		$Ncampos = pg_numrows ( $campo );
 		if ($Ncampos > 0) {
-			fputs ( $fd, "//MODULO: " . trim ( pg_result ( $result, $i, "nomemod" ) ) . "\n" );
-			fputs ( $fd, "include(modification(\"dbforms/db_classesgenericas.php\"));\n" );
-			fputs ( $fd, '$cliframe_alterar_excluir = new cl_iframe_alterar_excluir;' . "\n" );
-			fputs ( $fd, '$cl' . $nometabfilho . '->rotulo->label();' . "\n" );
+			($fd ? fputs ( $fd, "//MODULO: " . trim ( pg_result ( $result, $i, "nomemod" ) ) . "\n" ) : false);
+			($fd ? fputs ( $fd, "include(modification(\"dbforms/db_classesgenericas.php\"));\n" ) : false);
+			($fd ? fputs ( $fd, '$cliframe_alterar_excluir = new cl_iframe_alterar_excluir;' . "\n" ) : false);
+			($fd ? fputs ( $fd, '$cl' . $nometabfilho . '->rotulo->label();' . "\n" ) : false);
 
 			// testar se existe chaves estrangeiras deste arquivo
 			$forkey = db_query ( "select distinct f.codcam,b.nomecam as nomecerto,f.referen, q.nomearq, c.camiden,x.nomecam as nomepri, a.nomecam, a.tamanho,f.tipoobjrel
@@ -692,67 +692,67 @@ for($l = 0; $l < count ( $arr_nometabfilho ); $l ++) {
 			$campofk = "";
 			$campofktipo = "";
 			if ($Nforkey > 0) {
-				fputs ( $fd, '$clrotulo = new rotulocampo;' . "\n" );
+				($fd ? fputs ( $fd, '$clrotulo = new rotulocampo;' . "\n" ) : false);
 				for($fk = 0; $fk < $Nforkey; $fk ++) {
 					$campofk .= "#" . trim ( pg_result ( $forkey, $fk, 'codcam' ) );
 					if (trim ( pg_result ( $forkey, $fk, 'tipoobjrel' ) == "1" )) {
 						$campofktipo .= "#" . trim ( pg_result ( $forkey, $fk, 'codcam' ) );
 					}
-					fputs ( $fd, '$clrotulo->label("' . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . '");' . "\n" );
+					($fd ? fputs ( $fd, '$clrotulo->label("' . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . '");' . "\n" ) : false);
 				}
 			}
 
-			fputs ( $fd, 'if(isset($db_opcaoal)){' . "\n" );
-			fputs ( $fd, '   $db_opcao=33;' . "\n" );
-			fputs ( $fd, '    $db_botao=false;' . "\n" );
-			fputs ( $fd, '}else if(isset($opcao) && $opcao=="alterar"){' . "\n" );
-			fputs ( $fd, '    $db_botao=true;' . "\n" );
-			fputs ( $fd, '    $db_opcao = 2;' . "\n" );
-			fputs ( $fd, '}else if(isset($opcao) && $opcao=="excluir"){' . "\n" );
-			fputs ( $fd, '    $db_opcao = 3;' . "\n" );
-			fputs ( $fd, '    $db_botao=true;' . "\n" );
-			fputs ( $fd, '}else{  ' . "\n" );
-			fputs ( $fd, '    $db_opcao = 1;' . "\n" );
-			fputs ( $fd, '    $db_botao=true;' . "\n" );
-			fputs ( $fd, '    if(isset($novo) || isset($alterar) ||   isset($excluir) || (isset($incluir) && $sqlerro==false ) ){' . "\n" );
+			($fd ? fputs ( $fd, 'if(isset($db_opcaoal)){' . "\n" ) : false);
+			($fd ? fputs ( $fd, '   $db_opcao=33;' . "\n" ) : false);
+			($fd ? fputs ( $fd, '    $db_botao=false;' . "\n" ) : false);
+			($fd ? fputs ( $fd, '}else if(isset($opcao) && $opcao=="alterar"){' . "\n" ) : false);
+			($fd ? fputs ( $fd, '    $db_botao=true;' . "\n" ) : false);
+			($fd ? fputs ( $fd, '    $db_opcao = 2;' . "\n" ) : false);
+			($fd ? fputs ( $fd, '}else if(isset($opcao) && $opcao=="excluir"){' . "\n" ) : false);
+			($fd ? fputs ( $fd, '    $db_opcao = 3;' . "\n" ) : false);
+			($fd ? fputs ( $fd, '    $db_botao=true;' . "\n" ) : false);
+			($fd ? fputs ( $fd, '}else{  ' . "\n" ) : false);
+			($fd ? fputs ( $fd, '    $db_opcao = 1;' . "\n" ) : false);
+			($fd ? fputs ( $fd, '    $db_botao=true;' . "\n" ) : false);
+			($fd ? fputs ( $fd, '    if(isset($novo) || isset($alterar) ||   isset($excluir) || (isset($incluir) && $sqlerro==false ) ){' . "\n" ) : false);
 			for($j = 0; $j < $Ncampos; $j ++) {
 				if (trim ( pg_result ( $pk, 0, 'nomecam' ) ) != trim ( pg_result ( $campo, $j, "nomecam" ) )) {
-					fputs ( $fd, '     $' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ' = "";' . "\n" );
+					($fd ? fputs ( $fd, '     $' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ' = "";' . "\n" ) : false);
 				}
 			}
-			fputs ( $fd, '   }' . "\n" );
-			fputs ( $fd, '} ' . "\n" );
+			($fd ? fputs ( $fd, '   }' . "\n" ) : false);
+			($fd ? fputs ( $fd, '} ' . "\n" ) : false);
 
-			fputs ( $fd, '?>' . "\n" );
-			fputs ( $fd, '<form name="form1" method="post" action="">' . "\n" );
-			fputs ( $fd, '<center>' . "\n" );
-			fputs ( $fd, '<table border="0">' . "\n" );
+			($fd ? fputs ( $fd, '?>' . "\n" ) : false);
+			($fd ? fputs ( $fd, '<form name="form1" method="post" action="">' . "\n" ) : false);
+			($fd ? fputs ( $fd, '<center>' . "\n" ) : false);
+			($fd ? fputs ( $fd, '<table border="0">' . "\n" ) : false);
 			$gera_oid = false;
 			for($j = 0; $j < $Ncampos; $j ++) {
-				fputs ( $fd, '  <tr>' . "\n" );
+				($fd ? fputs ( $fd, '  <tr>' . "\n" ) : false);
 				//coluna label
-				fputs ( $fd, '    <td nowrap title="<?=@$T' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '?>">' . "\n" );
+				($fd ? fputs ( $fd, '    <td nowrap title="<?=@$T' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '?>">' . "\n" ) : false);
 				if ($varpk == "" && $gera_oid == false) {
 					$gera_oid = true;
-					fputs ( $fd, '    <input name="oid" type="hidden" value="<?=@$oid?>">' . "\n" );
+					($fd ? fputs ( $fd, '    <input name="oid" type="hidden" value="<?=@$oid?>">' . "\n" ) : false);
 				}
 				$funcaojava = '""';
 				if (strpos ( $campofk, trim ( pg_result ( $campo, $j, "codcam" ) ) ) > 0) {
 
 					if (strpos ( $campofktipo, trim ( pg_result ( $campo, $j, "codcam" ) ) ) == 0) {
-						fputs ( $fd, '       <?' . "\n" );
+						($fd ? fputs ( $fd, '       <?' . "\n" ) : false);
 						$funcaojava = '"js_pesquisa' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '(true);"';
-						fputs ( $fd, '       db_ancora(@$L' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ',' . $funcaojava . ',$db_opcao);' . "\n" );
-						fputs ( $fd, '       ?>' . "\n" );
+						($fd ? fputs ( $fd, '       db_ancora(@$L' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ',' . $funcaojava . ',$db_opcao);' . "\n" ) : false);
+						($fd ? fputs ( $fd, '       ?>' . "\n" ) : false);
 						$funcaojava = '" onchange=\'js_pesquisa' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '(false);\'"';
 					} else {
-						fputs ( $fd, '       <?=@$L' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '?>' . "\n" );
+						($fd ? fputs ( $fd, '       <?=@$L' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '?>' . "\n" ) : false);
 					}
 				} else {
-					fputs ( $fd, '       <?=@$L' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '?>' . "\n" );
+					($fd ? fputs ( $fd, '       <?=@$L' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '?>' . "\n" ) : false);
 				}
-				fputs ( $fd, '    </td>' . "\n" );
-				fputs ( $fd, '    <td> ' . "\n" );
+				($fd ? fputs ( $fd, '    </td>' . "\n" ) : false);
+				($fd ? fputs ( $fd, '    <td> ' . "\n" ) : false);
 				//$x = pg_result($campo,$j,"tipo");
 				$xc = pg_result ( $campo, $j, "conteudo" );
 
@@ -760,21 +760,21 @@ for($l = 0; $l < count ( $arr_nometabfilho ); $l ++) {
 				if (strpos ( $campofktipo, trim ( pg_result ( $campo, $j, "codcam" ) ) ) > 0) {
 					for($fk = 0; $fk < $Nforkey; $fk ++) {
 						if (pg_result ( $campo, $j, "codcam" ) == pg_result ( $forkey, $fk, 'codcam' ) && pg_result ( $forkey, $fk, 'tipoobjrel' ) == 1) {
-							fputs ( $fd, '       <?' . "\n" );
-							fputs ( $fd, '       include(modification("classes/db_' . trim ( pg_result ( $forkey, $fk, "nomearq" )) . '_classe.php");' . '\n' );
-							fputs ( $fd, '       $cl' . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ' = new cl_' . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ';' . "\n" );
-							fputs ( $fd, '       $result = $cl' . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . '->sql_record($cl' . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . '->sql_query(' );
+							($fd ? fputs ( $fd, '       <?' . "\n" ) : false);
+							($fd ? fputs ( $fd, '       include(modification("classes/db_' . trim ( pg_result ( $forkey, $fk, "nomearq" )) . '_classe.php");' . '\n' ) : false);
+							($fd ? fputs ( $fd, '       $cl' . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ' = new cl_' . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ';' . "\n" ) : false);
+							($fd ? fputs ( $fd, '       $result = $cl' . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . '->sql_record($cl' . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . '->sql_query(' ) : false);
 							$virgulapk = "";
 							for($pkk = 0; $pkk < pg_numrows ( $pk ); $pkk ++) {
-								fputs ( $fd, $virgulapk . '""' );
+								($fd ? fputs ( $fd, $virgulapk . '""' ) : false);
 								$virgulapk = ",";
 							}
 							if ($virgulapk == "") {
-								fputs ( $fd, '""' );
+								($fd ? fputs ( $fd, '""' ) : false);
 							}
-							fputs ( $fd, ',"",""));' . "\n" );
-							fputs ( $fd, '       db_selectrecord("' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '",$result,true,$db_opcao);' . "\n" );
-							fputs ( $fd, '       ?>' . "\n" );
+							($fd ? fputs ( $fd, ',"",""));' . "\n" ) : false);
+							($fd ? fputs ( $fd, '       db_selectrecord("' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '",$result,true,$db_opcao);' . "\n" ) : false);
+							($fd ? fputs ( $fd, '       ?>' . "\n" ) : false);
 
 						}
 					}
@@ -791,23 +791,23 @@ for($l = 0; $l < count ( $arr_nometabfilho ); $l ++) {
 							if ((substr ( $xc, 0, 3 ) == "cha") || (substr ( $xc, 0, 3 ) == "var") || (substr ( $xc, 0, 3 ) == "flo")) {
 								if (strpos ( "--" . $varpk, trim ( pg_result ( $campo, $j, "nomecam" ) ) ) != 0) {
 									//chave primaria
-									fputs ( $fd, "<?" . "\n" );
-									fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',3," . $funcaojava . ")" . "\n" );
-									fputs ( $fd, "?>" . "\n" );
+									($fd ? fputs ( $fd, "<?" . "\n" ) : false);
+									($fd ? fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',3," . $funcaojava . ")" . "\n" ) : false);
+									($fd ? fputs ( $fd, "?>" . "\n" ) : false);
 								} else {
-									fputs ( $fd, "<?" . "\n" );
-									fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',$" . "db_opcao," . $funcaojava . ")" . "\n" );
-									fputs ( $fd, "?>" . "\n" );
+									($fd ? fputs ( $fd, "<?" . "\n" ) : false);
+									($fd ? fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',$" . "db_opcao," . $funcaojava . ")" . "\n" ) : false);
+									($fd ? fputs ( $fd, "?>" . "\n" ) : false);
 								}
 							} else if (substr ( $xc, 0, 3 ) == "boo") {
-								fputs ( $fd, "<?" . "\n" );
-								fputs ( $fd, '$x = array("f"=>"NAO","t"=>"SIM");' . "\n" );
-								fputs ( $fd, "db_select('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'," . '$x' . ",true,$" . "db_opcao," . $funcaojava . ");" . "\n" );
-								fputs ( $fd, "?>" . "\n" );
+								($fd ? fputs ( $fd, "<?" . "\n" ) : false);
+								($fd ? fputs ( $fd, '$x = array("f"=>"NAO","t"=>"SIM");' . "\n" ) : false);
+								($fd ? fputs ( $fd, "db_select('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'," . '$x' . ",true,$" . "db_opcao," . $funcaojava . ");" . "\n" ) : false);
+								($fd ? fputs ( $fd, "?>" . "\n" ) : false);
 							} else if (substr ( $xc, 0, 3 ) == "tex") {
-								fputs ( $fd, "<?" . "\n" );
-								fputs ( $fd, "db_textarea('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',0,0,$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',$" . "db_opcao," . $funcaojava . ")" . "\n" );
-								fputs ( $fd, "?>" . "\n" );
+								($fd ? fputs ( $fd, "<?" . "\n" ) : false);
+								($fd ? fputs ( $fd, "db_textarea('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',0,0,$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',$" . "db_opcao," . $funcaojava . ")" . "\n" ) : false);
+								($fd ? fputs ( $fd, "?>" . "\n" ) : false);
 							} else {
 								$result09 = $cldb_sysarqcamp->sql_record ( $cldb_sysarqcamp->sql_query_file ( null, pg_result ( $campo, $j, "codcam" ), null, "codsequencia" ) );
 								$opcao = "$" . "db_opcao";
@@ -818,149 +818,149 @@ for($l = 0; $l < count ( $arr_nometabfilho ); $l ++) {
 									}
 								}
 								if (strpos ( "--" . $varpk, trim ( pg_result ( $campo, $j, "nomecam" ) ) ) != 0) {
-									fputs ( $fd, "<?" . "\n" );
+									($fd ? fputs ( $fd, "<?" . "\n" ) : false);
 									if (strpos ( pg_result ( $campo, $j, "nomecam" ), "anousu" ) > 0) {
-										fputs ( $fd, "$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . " = db_getsession('DB_anousu');" . "\n" );
+										($fd ? fputs ( $fd, "$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . " = db_getsession('DB_anousu');" . "\n" ) : false);
 									}
-									fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text'," . $opcao . "," . $funcaojava . ")" . "\n" );
-									fputs ( $fd, "?>" . "\n" );
+									($fd ? fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text'," . $opcao . "," . $funcaojava . ")" . "\n" ) : false);
+									($fd ? fputs ( $fd, "?>" . "\n" ) : false);
 								} else {
-									fputs ( $fd, "<?" . "\n" );
+									($fd ? fputs ( $fd, "<?" . "\n" ) : false);
 									if (strpos ( pg_result ( $campo, $j, "nomecam" ), "anousu" ) > 0) {
-										fputs ( $fd, "$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . " = db_getsession('DB_anousu');" . "\n" );
-										fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',3," . $funcaojava . ")" . "\n" );
+										($fd ? fputs ( $fd, "$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . " = db_getsession('DB_anousu');" . "\n" ) : false);
+										($fd ? fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',3," . $funcaojava . ")" . "\n" ) : false);
 									} else {
-										fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text'," . $opcao . "," . $funcaojava . ")" . "\n" );
+										($fd ? fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text'," . $opcao . "," . $funcaojava . ")" . "\n" ) : false);
 									}
-									fputs ( $fd, "?>" . "\n" );
+									($fd ? fputs ( $fd, "?>" . "\n" ) : false);
 								}
 							}
 						} else {
-							fputs ( $fd, "<?" . "\n" );
-							fputs ( $fd, "db_inputdata('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "',@$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "_dia,@$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "_mes,@$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "_ano,true,'text',$" . "db_opcao," . $funcaojava . ")" . "\n" );
-							fputs ( $fd, "?>" . "\n" );
+							($fd ? fputs ( $fd, "<?" . "\n" ) : false);
+							($fd ? fputs ( $fd, "db_inputdata('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "',@$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "_dia,@$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "_mes,@$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "_ano,true,'text',$" . "db_opcao," . $funcaojava . ")" . "\n" ) : false);
+							($fd ? fputs ( $fd, "?>" . "\n" ) : false);
 						}
 						if ($funcaojava != '""') {
 							// strpos($campofk,pg_result($campo,$j,"codcam")) > 0 ){
-							fputs ( $fd, '       <?' . "\n" );
+							($fd ? fputs ( $fd, '       <?' . "\n" ) : false);
 							for($fk = 0; $fk < $Nforkey; $fk ++) {
 								if (pg_result ( $forkey, $fk, 'codcam' ) == pg_result ( $campo, $j, "codcam" )) {
-									fputs ( $fd, "db_input('" . trim ( pg_result ( $forkey, $fk, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $forkey, $fk, "tamanho" ) ) . ',$I' . trim ( pg_result ( $forkey, $fk, "nomecam" ) ) . ",true,'text',3,'')" . "\n" );
+									($fd ? fputs ( $fd, "db_input('" . trim ( pg_result ( $forkey, $fk, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $forkey, $fk, "tamanho" ) ) . ',$I' . trim ( pg_result ( $forkey, $fk, "nomecam" ) ) . ",true,'text',3,'')" . "\n" ) : false);
 								}
 							}
-							fputs ( $fd, '       ?>' . "\n" );
+							($fd ? fputs ( $fd, '       ?>' . "\n" ) : false);
 						}
 
 					} else {
 
-						fputs ( $fd, "<?" . "\n" );
-						fputs ( $fd, '$x = array(' );
+						($fd ? fputs ( $fd, "<?" . "\n" ) : false);
+						($fd ? fputs ( $fd, '$x = array(' ) : false);
 						$virgula = "";
 						for($ver = 0; $ver < pg_numrows ( $verres ); $ver ++) {
 
-							fputs ( $fd, $virgula . "'" . pg_result ( $verres, $ver, 'defcampo' ) . "'=>'" . pg_result ( $verres, $ver, 'defdescr' ) . "'" );
+							($fd ? fputs ( $fd, $virgula . "'" . pg_result ( $verres, $ver, 'defcampo' ) . "'=>'" . pg_result ( $verres, $ver, 'defdescr' ) . "'" ) : false);
 							$virgula = ",";
 						}
-						fputs ( $fd, ");" . "\n" );
-						fputs ( $fd, "db_select('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'," . '$x' . ",true,$" . "db_opcao," . $funcaojava . ");" . "\n" );
-						fputs ( $fd, "?>" . "\n" );
+						($fd ? fputs ( $fd, ");" . "\n" ) : false);
+						($fd ? fputs ( $fd, "db_select('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'," . '$x' . ",true,$" . "db_opcao," . $funcaojava . ");" . "\n" ) : false);
+						($fd ? fputs ( $fd, "?>" . "\n" ) : false);
 
 					}
 
 				}
 
-				fputs ( $fd, '    </td>' . "\n" );
-				fputs ( $fd, '  </tr>' . "\n" );
+				($fd ? fputs ( $fd, '    </td>' . "\n" ) : false);
+				($fd ? fputs ( $fd, '  </tr>' . "\n" ) : false);
 			}
 
-			fputs ( $fd, '  </tr>' . "\n" );
-			fputs ( $fd, '    <td colspan="2" align="center">' . "\n" );
-			fputs ( $fd, ' <input name="<?=($db_opcao==1?"incluir":($db_opcao==2||$db_opcao==22?"alterar":"excluir"))?>" type="submit" id="db_opcao" value="<?=($db_opcao==1?"Incluir":($db_opcao==2||$db_opcao==22?"Alterar":"Excluir"))?>" <?=($db_botao==false?"disabled":"")?>  >' . "\n" );
-			fputs ( $fd, ' <input name="novo" type="button" id="cancelar" value="Novo" onclick="js_cancelar();" <?=($db_opcao==1||isset($db_opcaoal)?"style=\'visibility:hidden;\'":"")?> >' . "\n" );
-			fputs ( $fd, '    </td>' . "\n" );
-			fputs ( $fd, '  </tr>' . "\n" );
-			fputs ( $fd, '  </table>' . "\n" );
+			($fd ? fputs ( $fd, '  </tr>' . "\n" ) : false);
+			($fd ? fputs ( $fd, '    <td colspan="2" align="center">' . "\n" ) : false);
+			($fd ? fputs ( $fd, ' <input name="<?=($db_opcao==1?"incluir":($db_opcao==2||$db_opcao==22?"alterar":"excluir"))?>" type="submit" id="db_opcao" value="<?=($db_opcao==1?"Incluir":($db_opcao==2||$db_opcao==22?"Alterar":"Excluir"))?>" <?=($db_botao==false?"disabled":"")?>  >' . "\n" ) : false);
+			($fd ? fputs ( $fd, ' <input name="novo" type="button" id="cancelar" value="Novo" onclick="js_cancelar();" <?=($db_opcao==1||isset($db_opcaoal)?"style=\'visibility:hidden;\'":"")?> >' . "\n" ) : false);
+			($fd ? fputs ( $fd, '    </td>' . "\n" ) : false);
+			($fd ? fputs ( $fd, '  </tr>' . "\n" ) : false);
+			($fd ? fputs ( $fd, '  </table>' . "\n" ) : false);
 
-			fputs ( $fd, ' <table>' . "\n" );
-			fputs ( $fd, '  <tr>' . "\n" );
-			fputs ( $fd, '    <td valign="top"  align="center">  ' . "\n" );
-			fputs ( $fd, '    <?' . "\n" );
-			fputs ( $fd, '	 $chavepri= array(' );
+			($fd ? fputs ( $fd, ' <table>' . "\n" ) : false);
+			($fd ? fputs ( $fd, '  <tr>' . "\n" ) : false);
+			($fd ? fputs ( $fd, '    <td valign="top"  align="center">  ' . "\n" ) : false);
+			($fd ? fputs ( $fd, '    <?' . "\n" ) : false);
+			($fd ? fputs ( $fd, '	 $chavepri= array(' ) : false);
 			$vir = '';
 			for($p = 0; $p < $Npk; $p ++) {
-				fputs ( $fd, $vir . '"' . trim ( pg_result ( $pk, $p, 'nomecam' ) ) . '"=>@$' . trim ( pg_result ( $pk, $p, 'nomecam' ) ) );
+				($fd ? fputs ( $fd, $vir . '"' . trim ( pg_result ( $pk, $p, 'nomecam' ) ) . '"=>@$' . trim ( pg_result ( $pk, $p, 'nomecam' ) ) ) : false);
 				$vir = ',';
 			}
-			fputs ( $fd, ');' . "\n" );
+			($fd ? fputs ( $fd, ');' . "\n" ) : false);
 
-			fputs ( $fd, '	 $cliframe_alterar_excluir->chavepri=$chavepri;' . "\n" );
-			fputs ( $fd, '	 $cliframe_alterar_excluir->sql     = $cl' . $nometabfilho . '->sql_query_file($' . trim ( pg_result ( $pk, 0, 'nomecam' ) ) . ');' . "\n" );
+			($fd ? fputs ( $fd, '	 $cliframe_alterar_excluir->chavepri=$chavepri;' . "\n" ) : false);
+			($fd ? fputs ( $fd, '	 $cliframe_alterar_excluir->sql     = $cl' . $nometabfilho . '->sql_query_file($' . trim ( pg_result ( $pk, 0, 'nomecam' ) ) . ');' . "\n" ) : false);
 
-			fputs ( $fd, '	 $cliframe_alterar_excluir->campos  ="' );
+			($fd ? fputs ( $fd, '	 $cliframe_alterar_excluir->campos  ="' ) : false);
 			$vir = '';
 			for($r = 0; $r < pg_numrows ( $campo ); $r ++) {
-				fputs ( $fd, $vir . trim ( pg_result ( $campo, $r, "nomecam" ) ) );
+				($fd ? fputs ( $fd, $vir . trim ( pg_result ( $campo, $r, "nomecam" ) ) ) : false);
 				$vir = ',';
 			}
-			fputs ( $fd, '";' . "\n" );
-			fputs ( $fd, '	 $cliframe_alterar_excluir->legenda="ITENS LANÇADOS";' . "\n" );
-			fputs ( $fd, '	 $cliframe_alterar_excluir->iframe_height ="160";' . "\n" );
-			fputs ( $fd, '	 $cliframe_alterar_excluir->iframe_width ="700";' . "\n" );
-			fputs ( $fd, '	 $cliframe_alterar_excluir->iframe_alterar_excluir($db_opcao);' . "\n" );
-			fputs ( $fd, '    ?>' . "\n" );
-			fputs ( $fd, '    </td>' . "\n" );
-			fputs ( $fd, '   </tr>' . "\n" );
-			fputs ( $fd, ' </table>' . "\n" );
+			($fd ? fputs ( $fd, '";' . "\n" ) : false);
+			($fd ? fputs ( $fd, '	 $cliframe_alterar_excluir->legenda="ITENS LANÇADOS";' . "\n" ) : false);
+			($fd ? fputs ( $fd, '	 $cliframe_alterar_excluir->iframe_height ="160";' . "\n" ) : false);
+			($fd ? fputs ( $fd, '	 $cliframe_alterar_excluir->iframe_width ="700";' . "\n" ) : false);
+			($fd ? fputs ( $fd, '	 $cliframe_alterar_excluir->iframe_alterar_excluir($db_opcao);' . "\n" ) : false);
+			($fd ? fputs ( $fd, '    ?>' . "\n" ) : false);
+			($fd ? fputs ( $fd, '    </td>' . "\n" ) : false);
+			($fd ? fputs ( $fd, '   </tr>' . "\n" ) : false);
+			($fd ? fputs ( $fd, ' </table>' . "\n" ) : false);
 
-			fputs ( $fd, '  </center>' . "\n" );
-			fputs ( $fd, '</form>' . "\n" );
+			($fd ? fputs ( $fd, '  </center>' . "\n" ) : false);
+			($fd ? fputs ( $fd, '</form>' . "\n" ) : false);
 			//
 			// escreve os java scripts para controle dos iframe
-			fputs ( $fd, '<script>' . "\n" );
+			($fd ? fputs ( $fd, '<script>' . "\n" ) : false);
 
-			fputs ( $fd, 'function js_cancelar(){' . "\n" );
-			fputs ( $fd, '  var opcao = document.createElement("input");' . "\n" );
-			fputs ( $fd, '  opcao.setAttribute("type","hidden");' . "\n" );
-			fputs ( $fd, '  opcao.setAttribute("name","novo");' . "\n" );
-			fputs ( $fd, '  opcao.setAttribute("value","true");' . "\n" );
-			fputs ( $fd, '  document.form1.appendChild(opcao);' . "\n" );
-			fputs ( $fd, '  document.form1.submit();' . "\n" );
-			fputs ( $fd, '}' . "\n" );
+			($fd ? fputs ( $fd, 'function js_cancelar(){' . "\n" ) : false);
+			($fd ? fputs ( $fd, '  var opcao = document.createElement("input");' . "\n" ) : false);
+			($fd ? fputs ( $fd, '  opcao.setAttribute("type","hidden");' . "\n" ) : false);
+			($fd ? fputs ( $fd, '  opcao.setAttribute("name","novo");' . "\n" ) : false);
+			($fd ? fputs ( $fd, '  opcao.setAttribute("value","true");' . "\n" ) : false);
+			($fd ? fputs ( $fd, '  document.form1.appendChild(opcao);' . "\n" ) : false);
+			($fd ? fputs ( $fd, '  document.form1.submit();' . "\n" ) : false);
+			($fd ? fputs ( $fd, '}' . "\n" ) : false);
 
 			for($fk = 0; $fk < $Nforkey; $fk ++) {
-				fputs ( $fd, 'function js_pesquisa' . trim ( pg_result ( $forkey, $fk, "nomecerto" ) ) . '(mostra){' . "\n" );
-				fputs ( $fd, '  if(mostra==true){' . "\n" );
-				fputs ( $fd, "    js_OpenJanelaIframe('CurrentWindow.corpo.iframe_" . $nometabfilho . "','db_iframe_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "','func_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ".php?funcao_js=parent.js_mostra" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "1|" . trim ( pg_result ( $forkey, $fk, 'nomepri' ) ) . "|" . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . "','Pesquisa',true,'0','1','775','390');" . "\n" );
-				fputs ( $fd, "  }else{" . "\n" );
-				fputs ( $fd, "     if(document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".value != ''){ " . "\n" );
-				fputs ( $fd, "        js_OpenJanelaIframe('CurrentWindow.corpo.iframe_" . $nometabfilho . "','db_iframe_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "','func_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ".php?pesquisa_chave='+document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".value+'&funcao_js=parent.js_mostra" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "','Pesquisa',false);" . "\n" );
-				fputs ( $fd, "     }else{" . "\n" );
-				fputs ( $fd, "       document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . ".value = ''; " . "\n" );
-				fputs ( $fd, "     }" . "\n" );
-				fputs ( $fd, "  }" . "\n" );
-				fputs ( $fd, "}" . "\n" );
-				fputs ( $fd, "function js_mostra" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "(chave,erro){" . "\n" );
-				fputs ( $fd, "  document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . ".value = chave; " . "\n" );
+				($fd ? fputs ( $fd, 'function js_pesquisa' . trim ( pg_result ( $forkey, $fk, "nomecerto" ) ) . '(mostra){' . "\n" ) : false);
+				($fd ? fputs ( $fd, '  if(mostra==true){' . "\n" ) : false);
+				($fd ? fputs ( $fd, "    js_OpenJanelaIframe('CurrentWindow.corpo.iframe_" . $nometabfilho . "','db_iframe_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "','func_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ".php?funcao_js=parent.js_mostra" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "1|" . trim ( pg_result ( $forkey, $fk, 'nomepri' ) ) . "|" . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . "','Pesquisa',true,'0','1','775','390');" . "\n" ) : false);
+				($fd ? fputs ( $fd, "  }else{" . "\n" ) : false);
+				($fd ? fputs ( $fd, "     if(document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".value != ''){ " . "\n" ) : false);
+				($fd ? fputs ( $fd, "        js_OpenJanelaIframe('CurrentWindow.corpo.iframe_" . $nometabfilho . "','db_iframe_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "','func_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ".php?pesquisa_chave='+document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".value+'&funcao_js=parent.js_mostra" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "','Pesquisa',false);" . "\n" ) : false);
+				($fd ? fputs ( $fd, "     }else{" . "\n" ) : false);
+				($fd ? fputs ( $fd, "       document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . ".value = ''; " . "\n" ) : false);
+				($fd ? fputs ( $fd, "     }" . "\n" ) : false);
+				($fd ? fputs ( $fd, "  }" . "\n" ) : false);
+				($fd ? fputs ( $fd, "}" . "\n" ) : false);
+				($fd ? fputs ( $fd, "function js_mostra" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "(chave,erro){" . "\n" ) : false);
+				($fd ? fputs ( $fd, "  document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . ".value = chave; " . "\n" ) : false);
 
-				fputs ( $fd, "  if(erro==true){ " . "\n" );
-				fputs ( $fd, "    document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".focus(); " . "\n" );
-				fputs ( $fd, "    document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".value = ''; " . "\n" );
-				fputs ( $fd, "  }" . "\n" );
+				($fd ? fputs ( $fd, "  if(erro==true){ " . "\n" ) : false);
+				($fd ? fputs ( $fd, "    document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".focus(); " . "\n" ) : false);
+				($fd ? fputs ( $fd, "    document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".value = ''; " . "\n" ) : false);
+				($fd ? fputs ( $fd, "  }" . "\n" ) : false);
 
-				fputs ( $fd, "}" . "\n" );
+				($fd ? fputs ( $fd, "}" . "\n" ) : false);
 
-				fputs ( $fd, "function js_mostra" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "1(chave1,chave2){" . "\n" );
-				fputs ( $fd, "  document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".value = chave1;" . "\n" );
-				fputs ( $fd, "  document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . ".value = chave2;" . "\n" );
-				fputs ( $fd, "  db_iframe_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ".hide();" . "\n" );
-				fputs ( $fd, "}" . "\n" );
+				($fd ? fputs ( $fd, "function js_mostra" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "1(chave1,chave2){" . "\n" ) : false);
+				($fd ? fputs ( $fd, "  document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".value = chave1;" . "\n" ) : false);
+				($fd ? fputs ( $fd, "  document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . ".value = chave2;" . "\n" ) : false);
+				($fd ? fputs ( $fd, "  db_iframe_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ".hide();" . "\n" ) : false);
+				($fd ? fputs ( $fd, "}" . "\n" ) : false);
 			}
-			fputs ( $fd, "</script>" . "\n" );
+			($fd ? fputs ( $fd, "</script>" . "\n" ) : false);
 			// fim dos java scripts
 		}
 	}
 
-	fclose ( $fd );
+	($fd ? fclose ( $fd ) : false);
 }
 //final
 /**********************************************************************************************************************/
@@ -1029,7 +1029,7 @@ if ($numrows == 0) {
 
 	umask ( 74 );
 	$fd = fopen ( strtolower ( $arquivo ), "w" );
-	fputs ( $fd, "<?\n" );
+	($fd ? fputs ( $fd, "<?\n" ) : false);
 	for($i = 0; $i < $numrows; $i ++) {
 		$varpk = "";
 		$pk = db_query ( "select a.nomearq,c.nomecam,p.sequen
@@ -1051,8 +1051,8 @@ if ($numrows == 0) {
                           where codarq = " . pg_result ( $result, $i, "codarq" ) . " order by a.seqarq" );
 		$Ncampos = pg_numrows ( $campo );
 		if ($Ncampos > 0) {
-			fputs ( $fd, "//MODULO: " . trim ( pg_result ( $result, $i, "nomemod" ) ) . "\n" );
-			fputs ( $fd, '$cl' . trim ( pg_result ( $result, $i, "nomearq" ) ) . '->rotulo->label();' . "\n" );
+			($fd ? fputs ( $fd, "//MODULO: " . trim ( pg_result ( $result, $i, "nomemod" ) ) . "\n" ) : false);
+			($fd ? fputs ( $fd, '$cl' . trim ( pg_result ( $result, $i, "nomearq" ) ) . '->rotulo->label();' . "\n" ) : false);
 
 			// testar se existe chaves estrangeiras deste arquivo
 			$forkey = db_query ( "select distinct f.codcam,b.nomecam as nomecerto,f.referen, q.nomearq, c.camiden,x.nomecam as nomepri, a.nomecam, a.tamanho,f.tipoobjrel
@@ -1067,52 +1067,52 @@ if ($numrows == 0) {
 			$campofk = "";
 			$campofktipo = "";
 			if ($Nforkey > 0) {
-				fputs ( $fd, '$clrotulo = new rotulocampo;' . "\n" );
+				($fd ? fputs ( $fd, '$clrotulo = new rotulocampo;' . "\n" ) : false);
 				for($fk = 0; $fk < $Nforkey; $fk ++) {
 					$campofk .= "#" . trim ( pg_result ( $forkey, $fk, 'codcam' ) );
 					if (trim ( pg_result ( $forkey, $fk, 'tipoobjrel' ) == "1" )) {
 						$campofktipo .= "#" . trim ( pg_result ( $forkey, $fk, 'codcam' ) );
 					}
-					fputs ( $fd, '$clrotulo->label("' . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . '");' . "\n" );
+					($fd ? fputs ( $fd, '$clrotulo->label("' . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . '");' . "\n" ) : false);
 				}
 			}
-			fputs ( $fd, '      if($db_opcao==1){' . "\n" );
-			fputs ( $fd, ' 	   $db_action="' . strtolower ( $siglamod . '1_' . $nometab ) . '004.php";' . "\n" );
-			fputs ( $fd, '      }else if($db_opcao==2||$db_opcao==22){' . "\n" );
-			fputs ( $fd, ' 	   $db_action="' . strtolower ( $siglamod . '1_' . $nometab ) . '005.php";' . "\n" );
-			fputs ( $fd, '      }else if($db_opcao==3||$db_opcao==33){' . "\n" );
-			fputs ( $fd, ' 	   $db_action="' . strtolower ( $siglamod . '1_' . $nometab ) . '006.php";' . "\n" );
-			fputs ( $fd, '      }  ' . "\n" );
-			fputs ( $fd, '?>' . "\n" );
-			fputs ( $fd, '<form name="form1" method="post" action="<?=$db_action?>">' . "\n" );
-			fputs ( $fd, '<center>' . "\n" );
-			fputs ( $fd, '<table border="0">' . "\n" );
+			($fd ? fputs ( $fd, '      if($db_opcao==1){' . "\n" ) : false);
+			($fd ? fputs ( $fd, ' 	   $db_action="' . strtolower ( $siglamod . '1_' . $nometab ) . '004.php";' . "\n" ) : false);
+			($fd ? fputs ( $fd, '      }else if($db_opcao==2||$db_opcao==22){' . "\n" ) : false);
+			($fd ? fputs ( $fd, ' 	   $db_action="' . strtolower ( $siglamod . '1_' . $nometab ) . '005.php";' . "\n" ) : false);
+			($fd ? fputs ( $fd, '      }else if($db_opcao==3||$db_opcao==33){' . "\n" ) : false);
+			($fd ? fputs ( $fd, ' 	   $db_action="' . strtolower ( $siglamod . '1_' . $nometab ) . '006.php";' . "\n" ) : false);
+			($fd ? fputs ( $fd, '      }  ' . "\n" ) : false);
+			($fd ? fputs ( $fd, '?>' . "\n" ) : false);
+			($fd ? fputs ( $fd, '<form name="form1" method="post" action="<?=$db_action?>">' . "\n" ) : false);
+			($fd ? fputs ( $fd, '<center>' . "\n" ) : false);
+			($fd ? fputs ( $fd, '<table border="0">' . "\n" ) : false);
 			$gera_oid = false;
 			for($j = 0; $j < $Ncampos; $j ++) {
-				fputs ( $fd, '  <tr>' . "\n" );
+				($fd ? fputs ( $fd, '  <tr>' . "\n" ) : false);
 				//coluna label
-				fputs ( $fd, '    <td nowrap title="<?=@$T' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '?>">' . "\n" );
+				($fd ? fputs ( $fd, '    <td nowrap title="<?=@$T' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '?>">' . "\n" ) : false);
 				if ($varpk == "" && $gera_oid == false) {
 					$gera_oid = true;
-					fputs ( $fd, '    <input name="oid" type="hidden" value="<?=@$oid?>">' . "\n" );
+					($fd ? fputs ( $fd, '    <input name="oid" type="hidden" value="<?=@$oid?>">' . "\n" ) : false);
 				}
 				$funcaojava = '""';
 				if (strpos ( $campofk, trim ( pg_result ( $campo, $j, "codcam" ) ) ) > 0) {
 
 					if (strpos ( $campofktipo, trim ( pg_result ( $campo, $j, "codcam" ) ) ) == 0) {
-						fputs ( $fd, '       <?' . "\n" );
+						($fd ? fputs ( $fd, '       <?' . "\n" ) : false);
 						$funcaojava = '"js_pesquisa' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '(true);"';
-						fputs ( $fd, '       db_ancora(@$L' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ',' . $funcaojava . ',$db_opcao);' . "\n" );
-						fputs ( $fd, '       ?>' . "\n" );
+						($fd ? fputs ( $fd, '       db_ancora(@$L' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ',' . $funcaojava . ',$db_opcao);' . "\n" ) : false);
+						($fd ? fputs ( $fd, '       ?>' . "\n" ) : false);
 						$funcaojava = '" onchange=\'js_pesquisa' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '(false);\'"';
 					} else {
-						fputs ( $fd, '       <?=@$L' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '?>' . "\n" );
+						($fd ? fputs ( $fd, '       <?=@$L' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '?>' . "\n" ) : false);
 					}
 				} else {
-					fputs ( $fd, '       <?=@$L' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '?>' . "\n" );
+					($fd ? fputs ( $fd, '       <?=@$L' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '?>' . "\n" ) : false);
 				}
-				fputs ( $fd, '    </td>' . "\n" );
-				fputs ( $fd, '    <td> ' . "\n" );
+				($fd ? fputs ( $fd, '    </td>' . "\n" ) : false);
+				($fd ? fputs ( $fd, '    <td> ' . "\n" ) : false);
 				//$x = pg_result($campo,$j,"tipo");
 				$xc = pg_result ( $campo, $j, "conteudo" );
 
@@ -1120,21 +1120,21 @@ if ($numrows == 0) {
 				if (strpos ( $campofktipo, trim ( pg_result ( $campo, $j, "codcam" ) ) ) > 0) {
 					for($fk = 0; $fk < $Nforkey; $fk ++) {
 						if (pg_result ( $campo, $j, "codcam" ) == pg_result ( $forkey, $fk, 'codcam' ) && pg_result ( $forkey, $fk, 'tipoobjrel' ) == 1) {
-							fputs ( $fd, '       <?' . "\n" );
-							fputs ( $fd, '       include(modification("classes/db_' . trim ( pg_result ( $forkey, $fk, 'nomearq' )) . '_classe.php");' . "\n" );
-							fputs ( $fd, '       $cl' . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ' = new cl_' . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ';' . "\n" );
-							fputs ( $fd, '       $result = $cl' . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . '->sql_record($cl' . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . '->sql_query(' );
+							($fd ? fputs ( $fd, '       <?' . "\n" ) : false);
+							($fd ? fputs ( $fd, '       include(modification("classes/db_' . trim ( pg_result ( $forkey, $fk, 'nomearq' )) . '_classe.php");' . "\n" ) : false);
+							($fd ? fputs ( $fd, '       $cl' . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ' = new cl_' . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ';' . "\n" ) : false);
+							($fd ? fputs ( $fd, '       $result = $cl' . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . '->sql_record($cl' . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . '->sql_query(' ) : false);
 							$virgulapk = "";
 							for($pkk = 0; $pkk < pg_numrows ( $pk ); $pkk ++) {
-								fputs ( $fd, $virgulapk . '""' );
+								($fd ? fputs ( $fd, $virgulapk . '""' ) : false);
 								$virgulapk = ",";
 							}
 							if ($virgulapk == "") {
-								fputs ( $fd, '""' );
+								($fd ? fputs ( $fd, '""' ) : false);
 							}
-							fputs ( $fd, ',"",""));' . "\n" );
-							fputs ( $fd, '       db_selectrecord("' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '",$result,true,$db_opcao);' . "\n" );
-							fputs ( $fd, '       ?>' . "\n" );
+							($fd ? fputs ( $fd, ',"",""));' . "\n" ) : false);
+							($fd ? fputs ( $fd, '       db_selectrecord("' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . '",$result,true,$db_opcao);' . "\n" ) : false);
+							($fd ? fputs ( $fd, '       ?>' . "\n" ) : false);
 
 						}
 					}
@@ -1151,28 +1151,28 @@ if ($numrows == 0) {
 							if ((substr ( $xc, 0, 3 ) == "cha") || (substr ( $xc, 0, 3 ) == "var") || (substr ( $xc, 0, 3 ) == "flo")) {
 								if (strpos ( "--" . $varpk, trim ( pg_result ( $campo, $j, "nomecam" ) ) ) != 0) {
 									//chave primaria
-									fputs ( $fd, "<?" . "\n" );
-									fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',3," . $funcaojava . ")" . "\n" );
-									fputs ( $fd, "?>" . "\n" );
+									($fd ? fputs ( $fd, "<?" . "\n" ) : false);
+									($fd ? fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',3," . $funcaojava . ")" . "\n" ) : false);
+									($fd ? fputs ( $fd, "?>" . "\n" ) : false);
 								} else {
-									fputs ( $fd, "<?" . "\n" );
-									fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',$" . "db_opcao," . $funcaojava . ")" . "\n" );
-									fputs ( $fd, "?>" . "\n" );
+									($fd ? fputs ( $fd, "<?" . "\n" ) : false);
+									($fd ? fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',$" . "db_opcao," . $funcaojava . ")" . "\n" ) : false);
+									($fd ? fputs ( $fd, "?>" . "\n" ) : false);
 								}
 							} else if (substr ( $xc, 0, 3 ) == "boo") {
-								fputs ( $fd, "<?" . "\n" );
-								fputs ( $fd, '$x = array("f"=>"NAO","t"=>"SIM");' . "\n" );
-								fputs ( $fd, "db_select('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'," . '$x' . ",true,$" . "db_opcao," . $funcaojava . ");" . "\n" );
-								fputs ( $fd, "?>" . "\n" );
+								($fd ? fputs ( $fd, "<?" . "\n" ) : false);
+								($fd ? fputs ( $fd, '$x = array("f"=>"NAO","t"=>"SIM");' . "\n" ) : false);
+								($fd ? fputs ( $fd, "db_select('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'," . '$x' . ",true,$" . "db_opcao," . $funcaojava . ");" . "\n" ) : false);
+								($fd ? fputs ( $fd, "?>" . "\n" ) : false);
 							} else if (substr ( $xc, 0, 3 ) == "tex") {
-								fputs ( $fd, "<?" . "\n" );
-								fputs ( $fd, "db_textarea('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',0,0,$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',$" . "db_opcao," . $funcaojava . ")" . "\n" );
-								fputs ( $fd, "?>" . "\n" );
+								($fd ? fputs ( $fd, "<?" . "\n" ) : false);
+								($fd ? fputs ( $fd, "db_textarea('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',0,0,$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',$" . "db_opcao," . $funcaojava . ")" . "\n" ) : false);
+								($fd ? fputs ( $fd, "?>" . "\n" ) : false);
 							} else {
 								if (strpos ( "--" . $varpk, trim ( pg_result ( $campo, $j, "nomecam" ) ) ) != 0) {
-									fputs ( $fd, "<?" . "\n" );
+									($fd ? fputs ( $fd, "<?" . "\n" ) : false);
 									if (strpos ( pg_result ( $campo, $j, "nomecam" ), "anousu" ) > 0) {
-										fputs ( $fd, "$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . " = db_getsession('DB_anousu');" . "\n" );
+										($fd ? fputs ( $fd, "$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . " = db_getsession('DB_anousu');" . "\n" ) : false);
 									}
 									$result09 = $cldb_sysarqcamp->sql_record ( $cldb_sysarqcamp->sql_query_file ( null, pg_result ( $campo, $j, "codcam" ), null, "codsequencia" ) );
 									$opcao = "$" . "db_opcao";
@@ -1182,164 +1182,164 @@ if ($numrows == 0) {
 											$opcao = '3';
 										}
 									}
-									fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text'," . $opcao . "," . $funcaojava . ")" . "\n" );
-									fputs ( $fd, "?>" . "\n" );
+									($fd ? fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text'," . $opcao . "," . $funcaojava . ")" . "\n" ) : false);
+									($fd ? fputs ( $fd, "?>" . "\n" ) : false);
 								} else {
-									fputs ( $fd, "<?" . "\n" );
+									($fd ? fputs ( $fd, "<?" . "\n" ) : false);
 									if (strpos ( pg_result ( $campo, $j, "nomecam" ), "anousu" ) > 0) {
-										fputs ( $fd, "$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . " = db_getsession('DB_anousu');" . "\n" );
-										fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',3," . $funcaojava . ")" . "\n" );
+										($fd ? fputs ( $fd, "$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . " = db_getsession('DB_anousu');" . "\n" ) : false);
+										($fd ? fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',3," . $funcaojava . ")" . "\n" ) : false);
 									} else {
-										fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',$" . "db_opcao," . $funcaojava . ")" . "\n" );
+										($fd ? fputs ( $fd, "db_input('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $campo, $j, "tamanho" ) ) . ',$I' . trim ( pg_result ( $campo, $j, "nomecam" ) ) . ",true,'text',$" . "db_opcao," . $funcaojava . ")" . "\n" ) : false);
 									}
-									fputs ( $fd, "?>" . "\n" );
+									($fd ? fputs ( $fd, "?>" . "\n" ) : false);
 								}
 							}
 						} else {
-							fputs ( $fd, "<?" . "\n" );
-							fputs ( $fd, "db_inputdata('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "',@$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "_dia,@$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "_mes,@$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "_ano,true,'text',$" . "db_opcao," . $funcaojava . ")" . "\n" );
-							fputs ( $fd, "?>" . "\n" );
+							($fd ? fputs ( $fd, "<?" . "\n" ) : false);
+							($fd ? fputs ( $fd, "db_inputdata('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "',@$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "_dia,@$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "_mes,@$" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "_ano,true,'text',$" . "db_opcao," . $funcaojava . ")" . "\n" ) : false);
+							($fd ? fputs ( $fd, "?>" . "\n" ) : false);
 						}
 						if ($funcaojava != '""') {
 							// strpos($campofk,pg_result($campo,$j,"codcam")) > 0 ){
-							fputs ( $fd, '       <?' . "\n" );
+							($fd ? fputs ( $fd, '       <?' . "\n" ) : false);
 							for($fk = 0; $fk < $Nforkey; $fk ++) {
 								if (pg_result ( $forkey, $fk, 'codcam' ) == pg_result ( $campo, $j, "codcam" )) {
-									fputs ( $fd, "db_input('" . trim ( pg_result ( $forkey, $fk, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $forkey, $fk, "tamanho" ) ) . ',$I' . trim ( pg_result ( $forkey, $fk, "nomecam" ) ) . ",true,'text',3,'')" . "\n" );
+									($fd ? fputs ( $fd, "db_input('" . trim ( pg_result ( $forkey, $fk, "nomecam" ) ) . "'" . ',' . trim ( pg_result ( $forkey, $fk, "tamanho" ) ) . ',$I' . trim ( pg_result ( $forkey, $fk, "nomecam" ) ) . ",true,'text',3,'')" . "\n" ) : false);
 								}
 							}
-							fputs ( $fd, '       ?>' . "\n" );
+							($fd ? fputs ( $fd, '       ?>' . "\n" ) : false);
 						}
 
 					} else {
 
-						fputs ( $fd, "<?" . "\n" );
-						fputs ( $fd, '$x = array(' );
+						($fd ? fputs ( $fd, "<?" . "\n" ) : false);
+						($fd ? fputs ( $fd, '$x = array(' ) : false);
 						$virgula = "";
 						for($ver = 0; $ver < pg_numrows ( $verres ); $ver ++) {
 
-							fputs ( $fd, $virgula . "'" . pg_result ( $verres, $ver, 'defcampo' ) . "'=>'" . pg_result ( $verres, $ver, 'defdescr' ) . "'" );
+							($fd ? fputs ( $fd, $virgula . "'" . pg_result ( $verres, $ver, 'defcampo' ) . "'=>'" . pg_result ( $verres, $ver, 'defdescr' ) . "'" ) : false);
 							$virgula = ",";
 						}
-						fputs ( $fd, ");" . "\n" );
-						fputs ( $fd, "db_select('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'," . '$x' . ",true,$" . "db_opcao," . $funcaojava . ");" . "\n" );
-						fputs ( $fd, "?>" . "\n" );
+						($fd ? fputs ( $fd, ");" . "\n" ) : false);
+						($fd ? fputs ( $fd, "db_select('" . trim ( pg_result ( $campo, $j, "nomecam" ) ) . "'," . '$x' . ",true,$" . "db_opcao," . $funcaojava . ");" . "\n" ) : false);
+						($fd ? fputs ( $fd, "?>" . "\n" ) : false);
 
 					}
 
 				}
 
-				fputs ( $fd, '    </td>' . "\n" );
-				fputs ( $fd, '  </tr>' . "\n" );
+				($fd ? fputs ( $fd, '    </td>' . "\n" ) : false);
+				($fd ? fputs ( $fd, '  </tr>' . "\n" ) : false);
 			}
-			fputs ( $fd, '  </table>' . "\n" );
-			fputs ( $fd, '  </center>' . "\n" );
-			fputs ( $fd, '<input name="<?=($db_opcao==1?"incluir":($db_opcao==2||$db_opcao==22?"alterar":"excluir"))?>" type="submit" id="db_opcao" value="<?=($db_opcao==1?"Incluir":($db_opcao==2||$db_opcao==22?"Alterar":"Excluir"))?>" <?=($db_botao==false?"disabled":"")?> >' . "\n" );
-			fputs ( $fd, '<input name="pesquisar" type="button" id="pesquisar" value="Pesquisar" onclick="js_pesquisa();" >' . "\n" );
-			fputs ( $fd, '</form>' . "\n" );
+			($fd ? fputs ( $fd, '  </table>' . "\n" ) : false);
+			($fd ? fputs ( $fd, '  </center>' . "\n" ) : false);
+			($fd ? fputs ( $fd, '<input name="<?=($db_opcao==1?"incluir":($db_opcao==2||$db_opcao==22?"alterar":"excluir"))?>" type="submit" id="db_opcao" value="<?=($db_opcao==1?"Incluir":($db_opcao==2||$db_opcao==22?"Alterar":"Excluir"))?>" <?=($db_botao==false?"disabled":"")?> >' . "\n" ) : false);
+			($fd ? fputs ( $fd, '<input name="pesquisar" type="button" id="pesquisar" value="Pesquisar" onclick="js_pesquisa();" >' . "\n" ) : false);
+			($fd ? fputs ( $fd, '</form>' . "\n" ) : false);
 			//
 			// escreve os java scripts para controle dos iframe
-			fputs ( $fd, '<script>' . "\n" );
+			($fd ? fputs ( $fd, '<script>' . "\n" ) : false);
 			for($fk = 0; $fk < $Nforkey; $fk ++) {
-				fputs ( $fd, 'function js_pesquisa' . trim ( pg_result ( $forkey, $fk, "nomecerto" ) ) . '(mostra){' . "\n" );
-				fputs ( $fd, '  if(mostra==true){' . "\n" );
+				($fd ? fputs ( $fd, 'function js_pesquisa' . trim ( pg_result ( $forkey, $fk, "nomecerto" ) ) . '(mostra){' . "\n" ) : false);
+				($fd ? fputs ( $fd, '  if(mostra==true){' . "\n" ) : false);
 				//fputs($fd,"    db_iframe.jan.location.href = 'func_".trim(pg_result($forkey,$fk,'nomearq')).".php?funcao_js=parent.js_mostra".trim(pg_result($forkey,$fk,'nomearq'))."1|0|1';"."\n");
 
 
-				fputs ( $fd, "    js_OpenJanelaIframe('CurrentWindow.corpo.iframe_" . $nometab . "','db_iframe_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "','func_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ".php?funcao_js=parent.js_mostra" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "1|" . trim ( pg_result ( $forkey, $fk, 'nomepri' ) ) . "|" . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . "','Pesquisa',true,'0','1','775','390');" . "\n" );
+				($fd ? fputs ( $fd, "    js_OpenJanelaIframe('CurrentWindow.corpo.iframe_" . $nometab . "','db_iframe_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "','func_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ".php?funcao_js=parent.js_mostra" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "1|" . trim ( pg_result ( $forkey, $fk, 'nomepri' ) ) . "|" . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . "','Pesquisa',true,'0','1','775','390');" . "\n" ) : false);
 
 				//fputs($fd,"    db_iframe.mostraMsg();"."\n");
 				//fputs($fd,"    db_iframe.show();"."\n");
 				//fputs($fd,"    db_iframe.focus();"."\n");
-				fputs ( $fd, "  }else{" . "\n" );
-				fputs ( $fd, "     if(document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".value != ''){ " . "\n" );
-				fputs ( $fd, "        js_OpenJanelaIframe('CurrentWindow.corpo.iframe_" . $nometab . "','db_iframe_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "','func_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ".php?pesquisa_chave='+document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".value+'&funcao_js=parent.js_mostra" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "','Pesquisa',false,'0','1','775','390');" . "\n" );
-				fputs ( $fd, "     }else{" . "\n" );
-				fputs ( $fd, "       document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . ".value = ''; " . "\n" );
-				fputs ( $fd, "     }" . "\n" );
+				($fd ? fputs ( $fd, "  }else{" . "\n" ) : false);
+				($fd ? fputs ( $fd, "     if(document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".value != ''){ " . "\n" ) : false);
+				($fd ? fputs ( $fd, "        js_OpenJanelaIframe('CurrentWindow.corpo.iframe_" . $nometab . "','db_iframe_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "','func_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ".php?pesquisa_chave='+document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".value+'&funcao_js=parent.js_mostra" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "','Pesquisa',false,'0','1','775','390');" . "\n" ) : false);
+				($fd ? fputs ( $fd, "     }else{" . "\n" ) : false);
+				($fd ? fputs ( $fd, "       document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . ".value = ''; " . "\n" ) : false);
+				($fd ? fputs ( $fd, "     }" . "\n" ) : false);
 				//fputs($fd,"    db_iframe.jan.location.href = 'func_".trim(pg_result($forkey,$fk,'nomearq')).".php?pesquisa_chave='+document.form1.".trim(pg_result($forkey,$fk,'nomecerto')).".value+'&funcao_js=parent.js_mostra".trim(pg_result($forkey,$fk,'nomearq'))."';"."\n");
-				fputs ( $fd, "  }" . "\n" );
-				fputs ( $fd, "}" . "\n" );
-				fputs ( $fd, "function js_mostra" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "(chave,erro){" . "\n" );
-				fputs ( $fd, "  document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . ".value = chave; " . "\n" );
+				($fd ? fputs ( $fd, "  }" . "\n" ) : false);
+				($fd ? fputs ( $fd, "}" . "\n" ) : false);
+				($fd ? fputs ( $fd, "function js_mostra" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "(chave,erro){" . "\n" ) : false);
+				($fd ? fputs ( $fd, "  document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . ".value = chave; " . "\n" ) : false);
 
-				fputs ( $fd, "  if(erro==true){ " . "\n" );
-				fputs ( $fd, "    document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".focus(); " . "\n" );
-				fputs ( $fd, "    document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".value = ''; " . "\n" );
-				fputs ( $fd, "  }" . "\n" );
+				($fd ? fputs ( $fd, "  if(erro==true){ " . "\n" ) : false);
+				($fd ? fputs ( $fd, "    document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".focus(); " . "\n" ) : false);
+				($fd ? fputs ( $fd, "    document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".value = ''; " . "\n" ) : false);
+				($fd ? fputs ( $fd, "  }" . "\n" ) : false);
 
-				fputs ( $fd, "}" . "\n" );
+				($fd ? fputs ( $fd, "}" . "\n" ) : false);
 
-				fputs ( $fd, "function js_mostra" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "1(chave1,chave2){" . "\n" );
-				fputs ( $fd, "  document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".value = chave1;" . "\n" );
-				fputs ( $fd, "  document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . ".value = chave2;" . "\n" );
-				fputs ( $fd, "  db_iframe_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ".hide();" . "\n" );
-				fputs ( $fd, "}" . "\n" );
+				($fd ? fputs ( $fd, "function js_mostra" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . "1(chave1,chave2){" . "\n" ) : false);
+				($fd ? fputs ( $fd, "  document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecerto' ) ) . ".value = chave1;" . "\n" ) : false);
+				($fd ? fputs ( $fd, "  document.form1." . trim ( pg_result ( $forkey, $fk, 'nomecam' ) ) . ".value = chave2;" . "\n" ) : false);
+				($fd ? fputs ( $fd, "  db_iframe_" . trim ( pg_result ( $forkey, $fk, 'nomearq' ) ) . ".hide();" . "\n" ) : false);
+				($fd ? fputs ( $fd, "}" . "\n" ) : false);
 			}
-			fputs ( $fd, "function js_pesquisa(){" . "\n" );
+			($fd ? fputs ( $fd, "function js_pesquisa(){" . "\n" ) : false);
 
 			//fputs($fd,"  db_iframe.jan.location.href = 'func_".trim(pg_result($result,$i,'nomearq')).".php?funcao_js=parent.js_preenchepesquisa|0");
 
 
 			if (pg_numrows ( $pk ) > 0) {
 
-				fputs ( $fd, "  js_OpenJanelaIframe('CurrentWindow.corpo.iframe_" . $nometab . "','db_iframe_" . trim ( pg_result ( $result, $i, 'nomearq' ) ) . "','func_" . trim ( pg_result ( $result, $i, 'nomearq' ) ) . ".php?funcao_js=parent.js_preenchepesquisa|" . trim ( pg_result ( $pk, 0, 'nomecam' ) ) );
+				($fd ? fputs ( $fd, "  js_OpenJanelaIframe('CurrentWindow.corpo.iframe_" . $nometab . "','db_iframe_" . trim ( pg_result ( $result, $i, 'nomearq' ) ) . "','func_" . trim ( pg_result ( $result, $i, 'nomearq' ) ) . ".php?funcao_js=parent.js_preenchepesquisa|" . trim ( pg_result ( $pk, 0, 'nomecam' ) ) ) : false);
 
 				$Npk = pg_numrows ( $pk );
 				$virgula = "";
 				$virconc = "";
 				for($p = 1; $p < $Npk; $p ++) {
-					fputs ( $fd, "|" . trim ( pg_result ( $pk, $p, 'nomecam' ) ) );
+					($fd ? fputs ( $fd, "|" . trim ( pg_result ( $pk, $p, 'nomecam' ) ) ) : false);
 				}
 			} else {
-				fputs ( $fd, "  js_OpenJanelaIframe('CurrentWindow.corpo.iframe_" . $nometab . "','db_iframe_" . trim ( pg_result ( $result, $i, 'nomearq' ) ) . "','func_" . trim ( pg_result ( $result, $i, 'nomearq' ) ) . ".php?funcao_js=parent.js_preenchepesquisa|0" );
+				($fd ? fputs ( $fd, "  js_OpenJanelaIframe('CurrentWindow.corpo.iframe_" . $nometab . "','db_iframe_" . trim ( pg_result ( $result, $i, 'nomearq' ) ) . "','func_" . trim ( pg_result ( $result, $i, 'nomearq' ) ) . ".php?funcao_js=parent.js_preenchepesquisa|0" ) : false);
 
 			}
 
 			//fputs($fd,"';"."\n");
-			fputs ( $fd, "','Pesquisa',true,'0','1','775','390');" . "\n" );
+			($fd ? fputs ( $fd, "','Pesquisa',true,'0','1','775','390');" . "\n" ) : false);
 
 			//fputs($fd,"  db_iframe.mostraMsg();"."\n");
 			//fputs($fd,"  db_iframe.show();"."\n");
 			//fputs($fd,"  db_iframe.focus();"."\n");
-			fputs ( $fd, "}" . "\n" );
-			fputs ( $fd, "function js_preenchepesquisa(chave" );
+			($fd ? fputs ( $fd, "}" . "\n" ) : false);
+			($fd ? fputs ( $fd, "function js_preenchepesquisa(chave" ) : false);
 
 			if (pg_numrows ( $pk ) > 1) {
 				$Npk = pg_numrows ( $pk );
 				$virgula = "";
 				$virconc = "";
 				for($p = 1; $p < $Npk; $p ++) {
-					fputs ( $fd, ",chave" . $p );
+					($fd ? fputs ( $fd, ",chave" . $p ) : false);
 				}
 			}
 
-			fputs ( $fd, "){" . "\n" );
-			fputs ( $fd, "  db_iframe_" . trim ( pg_result ( $result, $i, 'nomearq' ) ) . ".hide();" . "\n" );
-			fputs ( $fd, '  <?' . "\n" );
-			fputs ( $fd, '  if($db_opcao!=1){' . "\n" );
-			fputs ( $fd, "    echo \" location.href = '\".basename($" . "GLOBALS[\"HTTP_SERVER_VARS\"][\"PHP_SELF\"]).\"?chavepesquisa='+chave" );
+			($fd ? fputs ( $fd, "){" . "\n" ) : false);
+			($fd ? fputs ( $fd, "  db_iframe_" . trim ( pg_result ( $result, $i, 'nomearq' ) ) . ".hide();" . "\n" ) : false);
+			($fd ? fputs ( $fd, '  <?' . "\n" ) : false);
+			($fd ? fputs ( $fd, '  if($db_opcao!=1){' . "\n" ) : false);
+			($fd ? fputs ( $fd, "    echo \" location.href = '\".basename($" . "GLOBALS[\"HTTP_SERVER_VARS\"][\"PHP_SELF\"]).\"?chavepesquisa='+chave" ) : false);
 			if (pg_numrows ( $pk ) > 1) {
 				$Npk = pg_numrows ( $pk );
 				$virgula = "";
 				$virconc = "";
 				for($p = 1; $p < $Npk; $p ++) {
-					fputs ( $fd, "+'&chavepesquisa" . $p . "='+chave" . $p );
+					($fd ? fputs ( $fd, "+'&chavepesquisa" . $p . "='+chave" . $p ) : false);
 				}
 			}
 
-			fputs ( $fd, "\";" . "\n" );
-			fputs ( $fd, "  }" . "\n" );
-			fputs ( $fd, '  ?>' . "\n" );
+			($fd ? fputs ( $fd, "\";" . "\n" ) : false);
+			($fd ? fputs ( $fd, "  }" . "\n" ) : false);
+			($fd ? fputs ( $fd, '  ?>' . "\n" ) : false);
 
 			//	fputs($fd,';'."\n");
-			fputs ( $fd, "}" . "\n" );
-			fputs ( $fd, "</script>" . "\n" );
+			($fd ? fputs ( $fd, "}" . "\n" ) : false);
+			($fd ? fputs ( $fd, "</script>" . "\n" ) : false);
 			// fim dos java scripts
 		}
 	}
 }
-fclose ( $fd );
+($fd ? fclose ( $fd ) : false);
 ?>
 <table width="100%">
 	<tr>
