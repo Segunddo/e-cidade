@@ -58,7 +58,7 @@ Comparação no commit `2e3a1dbcf`, com o dump oficial restaurado no banco desca
 
 As requisições foram feitas diretamente a cada runtime, com sua própria sessão. Os códigos 500 para Bearer inválido ou revogado aparecem nos dois runtimes. A pasta de sessões dos contêineres de teste usou grupo `www-data` e modo `1770` para permitir a limpeza de sessões pelo PHP.
 
-O teste desta tabela cobre o fluxo de um usuário em cada runtime. A validação cruzada de tokens, o fluxo com `clientCredential` e a instalação padrão do lock continuam pendentes. No alvo, a listagem completa de rotas pelo Artisan também falhou ao carregar `ConfiguracaoRepository` da Matrícula Online.
+O teste desta tabela cobre o fluxo de um usuário em cada runtime. A instalação padrão do lock continua pendente. A validação cruzada e a consulta com `clientCredential` foram executadas separadamente e estão registradas abaixo. No alvo, a listagem completa de rotas pelo Artisan também falhou ao carregar `ConfiguracaoRepository` da Matrícula Online.
 
 ### Endpoint direto do Passport
 
@@ -84,3 +84,21 @@ A equipe executou os 992 casos no commit `7608dff2a`, com Laravel 13.43.0, Passp
 Os 96 inconclusivos tiveram respostas 5xx nos dois runtimes. O caso `auth-token-expirado` ficou sem evidência porque faltava a chave privada de teste no checkout da suíte.
 
 Entre as 461 divergências, 262 são mudanças nas mensagens de validação. Para decidir a compatibilidade com os consumidores, verifique também os erros OAuth (status e JSON), as rotas JSON removidas no Passport 13, os valores de paginação e os campos numéricos que passaram de string a número. O relatório também registra dois casos de `count(null)` e dois casos de erro de sintaxe que precisam de triagem nas áreas responsáveis. A migração do esquema OAuth e a consolidação do hasher duplicado entre os PRs #87 e #89 seguem pendentes. [Relatório da equipe e detalhamento dos diffs](https://github.com/Segunddo/e-cidade/blob/5d3fec23b/regressao/baseline/lab-lar13-resultado-2026-12-01.md#terceira-rodada-commit-publicado-do-89-7608dff2a-sem-nenhum-ajuste-de-laborat%C3%B3rio).
+
+### Verificações complementares
+
+Testes locais com o mesmo banco restaurado e o mesmo par de chaves dos dois runtimes. A rota `GET /v4/api/financeiro/contabilidade/sistemas` respondeu 200 a tokens válidos e rejeitou tokens expirados com HTTP 500. O resultado foi o mesmo para os quatro pares de emissão e consumo, incluindo 7.4 → 8.5 e 8.5 → 7.4. O token expirado foi produzido com a chave local descartável e o procedimento da suíte. A contagem da rodada de 992 casos acima permanece como foi publicada.
+
+A consulta `GET /v4/api/saude/ambulatorial/cid`, protegida pelo middleware `clientCredential`, retornou 200 com Bearer e 500 sem token nos dois runtimes. O Bearer foi emitido pelo password grant. A emissão pelo grant `client_credentials` e outras rotas desse grupo ainda precisam de validação própria.
+
+### Decisões de compatibilidade para a equipe
+
+| Mudança observada | Proposta para validação |
+| --- | --- |
+| Mensagens de validação em português | Confirmar com os consumidores se dependem do texto em inglês. Se dependem, preservar a resposta antiga na API até ajustar as integrações. Documentar status, código e JSON esperados. |
+| Erros OAuth passam para 400/401 com `error` e `error_description` | Manter os retornos do Passport 13 se os consumidores conseguirem interpretar os novos status e campos. Conferir login e renovação nos clientes antes da troca. |
+| `page: null` passa a `page: 1` | Verificar como os consumidores distinguem paginação ausente de primeira página. Preservar `null` nas rotas afetadas caso essa distinção faça parte do contrato. |
+| Valores como `tx_banc: "0"` passam a números | Preservar o tipo histórico na serialização das rotas afetadas até confirmar a mudança com os consumidores. Conferir também os valores de saldo. |
+| Rotas JSON antigas do Passport perdem cobertura | Inventariar chamadas a `clients`, `scopes`, `tokens` e `personal-access-tokens` antes de decidir se precisam de compatibilidade. |
+
+Os PRs #87 e #89 estão abertos. Para seguir diretamente com Laravel 13, a proposta é manter uma única implementação do verificador de segredo no #89 e alinhar a montagem do vendor com o `composer-85.lock`. Se o #87 for integrado primeiro como etapa com Laravel 8 e JWT 4, atualizar o #89 sobre essa base e reaproveitar o verificador já integrado. Em ambos os caminhos, o esquema de clientes e a migração dos segredos ficam para uma mudança coordenada com o desligamento do Passport 10.
