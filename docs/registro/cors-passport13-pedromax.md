@@ -1,3 +1,5 @@
+> HISTORICO da validacao isolada. A validacao conjunta atual dos PRs #89/#90 esta em [integracao-pr89-pr90.md](integracao-pr89-pr90.md). As configuracoes do provider descritas abaixo foram reduzidas na revisao para evitar duplicacao.
+
 # PHP8-38 / PHP8-39 - CORS e Passport 13
 
 Proposta complementar para a Issue #33. A atribuicao da frente consta na Issue #34; esta entrega deve ficar em Draft para revisao do responsavel. Base conferida: 92187f10041d20884299a23c2efc735393febde8. Fontes validados no commit 4fdfa645cc874c2edba9dc30ccae5586bbd8e446.

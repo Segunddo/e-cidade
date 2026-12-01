@@ -1181,12 +1181,6 @@
       "quando": "2026-12-01T17:00:15Z",
       "quem": "PedroMaxDEV"
     },
-    "ecidade/app/Auth/SegredoClienteTextoPuro.php": {
-      "observacao": "Proposta CORS/Passport 13: controles dirigidos aprovados; MCP 20261201-132203-laravel-9efd com 420 IDENTICO, 473 DIVERGE, 99 INCONCLUSIVO e 0 ERRO_AMBIENTE. Sem aceite global; revisao do responsavel pendente.",
-      "padroes": [],
-      "quando": "2026-12-01T17:00:15Z",
-      "quem": "PedroMaxDEV"
-    },
     "ecidade/app/Domain/Configuracao/Departamento/Models/Departamento.php": {
       "observacao": "time Laravel",
       "padroes": [
@@ -2096,15 +2090,15 @@
       "quem": "Gustavo"
     },
     "ecidade/app/Http/Middleware/CorsMiddleware.php": {
-      "observacao": "Proposta CORS/Passport 13: controles dirigidos aprovados; MCP 20261201-132203-laravel-9efd com 420 IDENTICO, 473 DIVERGE, 99 INCONCLUSIVO e 0 ERRO_AMBIENTE. Sem aceite global; revisao do responsavel pendente.",
+      "observacao": "Draft PR90 conciliado localmente com PR89; MCP 20261201-192002-laravel-4171 {'IDENTICO': 679, 'DIVERGE': 212, 'INCONCLUSIVO': 101, 'ERRO_AMBIENTE': 0}. Provas dirigidas e tokens cruzados conferidos. Sem aceite global, sem merge; responsavel PR89 precisa revisar resolucao documentada.",
       "padroes": [],
-      "quando": "2026-12-01T17:00:15Z",
+      "quando": "2026-12-01T22:50:28Z",
       "quem": "PedroMaxDEV"
     },
     "ecidade/app/Http/Middleware/Passport13LegacyErrors.php": {
-      "observacao": "Proposta CORS/Passport 13: controles dirigidos aprovados; MCP 20261201-132203-laravel-9efd com 420 IDENTICO, 473 DIVERGE, 99 INCONCLUSIVO e 0 ERRO_AMBIENTE. Sem aceite global; revisao do responsavel pendente.",
+      "observacao": "Draft PR90 conciliado localmente com PR89; MCP 20261201-192002-laravel-4171 {'IDENTICO': 679, 'DIVERGE': 212, 'INCONCLUSIVO': 101, 'ERRO_AMBIENTE': 0}. Provas dirigidas e tokens cruzados conferidos. Sem aceite global, sem merge; responsavel PR89 precisa revisar resolucao documentada.",
       "padroes": [],
-      "quando": "2026-12-01T17:00:15Z",
+      "quando": "2026-12-01T22:50:28Z",
       "quem": "PedroMaxDEV"
     },
     "ecidade/app/Providers/AppServiceProvider.php": {
@@ -2152,9 +2146,9 @@
       "quem": "Gustavo"
     },
     "ecidade/app/Providers/Passport13CompatibilityServiceProvider.php": {
-      "observacao": "Proposta CORS/Passport 13: controles dirigidos aprovados; MCP 20261201-132203-laravel-9efd com 420 IDENTICO, 473 DIVERGE, 99 INCONCLUSIVO e 0 ERRO_AMBIENTE. Sem aceite global; revisao do responsavel pendente.",
+      "observacao": "Draft PR90 conciliado localmente com PR89; MCP 20261201-192002-laravel-4171 {'IDENTICO': 679, 'DIVERGE': 212, 'INCONCLUSIVO': 101, 'ERRO_AMBIENTE': 0}. Provas dirigidas e tokens cruzados conferidos. Sem aceite global, sem merge; responsavel PR89 precisa revisar resolucao documentada.",
       "padroes": [],
-      "quando": "2026-12-01T17:31:12Z",
+      "quando": "2026-12-01T22:50:28Z",
       "quem": "PedroMaxDEV"
     },
     "ecidade/arr1_cadconveniogrupotaxa001.php": {
@@ -35310,25 +35304,6 @@
       "quem": "Thiago432544"
     }
   },
-  "reivindicacoes": {
-    "ecidade/app/Http/Middleware/CorsMiddleware.php": {
-      "desde": "2026-12-01T22:18:11Z",
-      "expira": "2026-12-02T02:18:11Z",
-      "motivo": "Proposta isolada CORS e Passport 13, complemento PHP8-38/39 para revisao; nao altera PR87",
-      "quem": "PedroMaxDEV"
-    },
-    "ecidade/app/Http/Middleware/Passport13LegacyErrors.php": {
-      "desde": "2026-12-01T22:18:11Z",
-      "expira": "2026-12-02T02:18:11Z",
-      "motivo": "Proposta isolada CORS e Passport 13, complemento PHP8-38/39 para revisao; nao altera PR87",
-      "quem": "PedroMaxDEV"
-    },
-    "ecidade/app/Providers/Passport13CompatibilityServiceProvider.php": {
-      "desde": "2026-12-01T22:18:11Z",
-      "expira": "2026-12-02T02:18:11Z",
-      "motivo": "Proposta isolada CORS e Passport 13, complemento PHP8-38/39 para revisao; nao altera PR87",
-      "quem": "PedroMaxDEV"
-    }
-  },
+  "reivindicacoes": {},
   "versao": 1
 }
