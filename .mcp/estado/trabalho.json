@@ -2094,7 +2094,7 @@
     "ecidade/app/Providers/Passport13CompatibilityServiceProvider.php": {
       "observacao": "Proposta CORS/Passport 13: controles dirigidos aprovados; MCP 20261201-132203-laravel-9efd com 420 IDENTICO, 473 DIVERGE, 99 INCONCLUSIVO e 0 ERRO_AMBIENTE. Sem aceite global; revisao do responsavel pendente.",
       "padroes": [],
-      "quando": "2026-12-01T17:00:15Z",
+      "quando": "2026-12-01T17:31:12Z",
       "quem": "PedroMaxDEV"
     },
     "ecidade/arr1_cadconveniogrupotaxa001.php": {

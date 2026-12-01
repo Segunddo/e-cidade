@@ -67,3 +67,9 @@ A bateria oficial deve apontar para o laboratorio Laravel 13 com REGRESSAO_LARAV
 - [ecidade/app/Providers/Passport13CompatibilityServiceProvider.php](https://github.com/Segunddo/e-cidade/blob/4fdfa645cc874c2edba9dc30ccae5586bbd8e446/ecidade/app/Providers/Passport13CompatibilityServiceProvider.php#L24)
 - [ecidade/app/Auth/AccessTokenComDatasInteiras.php](https://github.com/Segunddo/e-cidade/blob/4fdfa645cc874c2edba9dc30ccae5586bbd8e446/ecidade/app/Auth/AccessTokenComDatasInteiras.php#L33)
 - [ecidade/app/Http/Middleware/Passport13LegacyErrors.php](https://github.com/Segunddo/e-cidade/blob/4fdfa645cc874c2edba9dc30ccae5586bbd8e446/ecidade/app/Http/Middleware/Passport13LegacyErrors.php#L17)
+
+## Ajuste posterior de inicializacao
+
+Depois da rodada completa no commit 4fdfa645, o commit 51fe85c ajustou somente a ordem de inicializacao do kernel e do alias clientCredential. A bateria de 992 casos nao foi repetida depois desse ajuste. A verificacao dirigida final aprovou quatro contextos de boot (HTTP/console, Laravel 8/13), lint do provider nas duas versoes, tres casos reais de console com respostas iguais antes/depois, oito controles HTTP equivalentes e acesso clientCredential HTTP 200 com 15.234 registros. A quarta prova reproduzivel e ferramentas/laravel-compatibilidade/prova-boot-passport.php.
+
+O gabarito historico e as divergencias da rodada completa continuam preservados. Esse ajuste dirigido nao transforma os 473 DIVERGE em aprovados.
