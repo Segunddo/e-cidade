@@ -1,0 +1,43 @@
+# APIs do e-Cidade no Passport 13
+
+O Laravel 13 do PHP 8.5 usa `ecidade/composer-85.json` e `ecidade/composer-85.lock`. A referência PHP 7.4 usa Laravel 8 e Passport 10. Os dois runtimes usam os mesmos registros de clientes OAuth durante a transição.
+
+## Compatibilidade das APIs
+
+- `POST /v4/login` continua usando o password grant. No Passport 13, o provider habilita esse grant e configura o modelo para usar IDs inteiros, como o do cliente OAuth já cadastrado.
+- A verificação do segredo legado fica restrita ao repositório de clientes do Passport 13. A comparação usa `hash_equals` com o segredo existente no banco. A migração do esquema e dos segredos dos clientes deve acompanhar a retirada do Passport 10.
+- As rotas com middleware `clientCredential` usam `CheckToken` com Passport 13. O Passport 10 continua usando o alias configurado no kernel.
+- O login por sessão desativa o rehash automático para preservar o formato de senha do e-Cidade em `db_usuarios.senha`.
+
+## Preparar o runtime PHP 8.5
+
+Instale as dependências do 8.5 a partir da raiz:
+
+```bash
+bash docker/composer-85/composer-85.sh install --no-scripts
+mkdir -p runtime-85/bootstrap-cache runtime-85/storage/{app,framework/cache,framework/sessions,framework/views,logs}
+```
+
+Na revisão `92187f100`, o Composer em PHP 8.5 recusou o lock por causa de `bacon/bacon-qr-code 1.0.3` e `khanamiryan/qrcode-detector-decoder 1`, dependências que declaram suporte até o PHP 7. A instalação padrão depende de resolver essas restrições com o grupo Laravel.
+
+No serviço `ecidade_php85`, após a montagem de `./ecidade`, monte:
+
+```yaml
+- ./runtime-85/vendor:/var/www/html/vendor:ro
+- ./runtime-85/bootstrap-cache:/var/www/html/bootstrap/cache
+- ./runtime-85/storage:/var/www/html/storage
+```
+
+Dê ao grupo `www-data` do contêiner acesso de escrita ao cache e ao storage. Copie as chaves OAuth existentes de `ecidade/storage` para `runtime-85/storage` com grupo `www-data` e modo `640`. Os runtimes precisam usar o mesmo par enquanto a validação cruzada de tokens for exigida. Mantenha as chaves fora do Git. Confirme a montagem de `/var/lib/php/sessions` antes de testar o logout.
+
+Alinhe a montagem com o PR #87 antes de integrar a alteração de infraestrutura. O diretório precisa conter as dependências de `composer-85.lock` para este cenário.
+
+## Validar antes de integrar
+
+1. Confirme Laravel 8 na referência e Laravel 13 no alvo com `php artisan --version` dentro de cada contêiner.
+2. Confira a presença de `POST /v4/oauth/token` e execute `POST /v4/login` em ambos os runtimes usando o banco descartável da equipe.
+3. Use o Bearer emitido para consultar favoritos e confirme a validação cruzada de tokens.
+4. Execute `PUT /v4/logout` e verifique a revogação. Confira também a rejeição de um segredo de cliente incorreto e pelo menos uma rota protegida por `clientCredential`.
+5. Compare status e estrutura de resposta. Registre no PR o commit, as versões e o resultado observado. Remova tokens e segredos dos exemplos.
+
+A reativação das rotas JSON descontinuadas do Passport, a atualização do esquema de clientes OAuth e a emissão de tokens pessoais precisam de validação específica. A compatibilidade das janelas do desktop pertence à frente PHP do núcleo V3.
