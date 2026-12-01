@@ -96,7 +96,7 @@ $escola = db_getsession("DB_coddepto");
 
           while( $row = pg_fetch_array( $sql_result ) ) {
 
-            $conta     = $conta + 1;
+            $conta     = (is_string($conta) && !preg_match('/^\s*[+-]?\.?\d/', $conta) ? 0 : $conta) + 1;
             $cod_micro = $row["sd34_i_codigo"];
 
             echo "new Array(\n";
@@ -117,7 +117,7 @@ $escola = db_getsession("DB_coddepto");
 
                 $codigo_fam = $rowx["sd35_i_codigo"];
                 $nome_fam   = $rowx["sd33_v_descricao"];
-                $conta_sub  = $conta_sub + 1;
+                $conta_sub  = (is_string($conta_sub) && !preg_match('/^\s*[+-]?\.?\d/', $conta_sub) ? 0 : $conta_sub) + 1;
 
                 if( $conta_sub == $num_sub ) {
 

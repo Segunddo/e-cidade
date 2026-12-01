@@ -482,8 +482,8 @@ for($l = 0; $l < count ( $arr_nometabfilho ); $l ++) {
 		}
 		foreach ($queryKeys as $queryKey) {
 			$queryIndex = var_export($queryKey, true);
-			fputs($fd2, "if (isset(\$queryString[{$queryIndex}])) {\n");
-			fputs($fd2, "  \${$queryKey} = \$queryString[{$queryIndex}];\n}\n");
+			($fd2 ? fputs($fd2, "if (isset(\$queryString[{$queryIndex}])) {\n") : false);
+			($fd2 ? fputs($fd2, "  \${$queryKey} = \$queryString[{$queryIndex}];\n}\n") : false);
 		}
 		($fd2 ? fputs ( $fd2, 'db_postmemory($HTTP_POST_VARS);' . "\n" ) : false);
 		($fd2 ? fputs ( $fd2, '$cl' . $nometabfilho . ' = new cl_' . $nometabfilho . ';' . "\n" ) : false);
