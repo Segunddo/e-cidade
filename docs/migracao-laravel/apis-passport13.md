@@ -59,3 +59,16 @@ Comparação no commit `2e3a1dbcf`, com o dump oficial restaurado no banco desca
 As requisições foram feitas diretamente a cada runtime, com sua própria sessão. Os códigos 500 para Bearer inválido ou revogado aparecem nos dois runtimes. A pasta de sessões dos contêineres de teste usou grupo `www-data` e modo `1770` para permitir a limpeza de sessões pelo PHP.
 
 O teste desta tabela cobre o fluxo de um usuário em cada runtime. A validação cruzada de tokens, o fluxo com `clientCredential` e a instalação padrão do lock continuam pendentes. No alvo, a listagem completa de rotas pelo Artisan também falhou ao carregar `ConfiguracaoRepository` da Matrícula Online.
+
+### Endpoint direto do Passport
+
+`POST /v4/login` chama o servidor de autorização de dentro da aplicação. A bateria Laravel também usa `POST /v4/oauth/token`, que passa pelo middleware CORS. No Laravel 13, esse endpoint devolve uma resposta Symfony, que não tem o método `header()` usado pelo middleware. A correção usa `headers->set()` nos dois runtimes, preservando os valores dos cinco cabeçalhos.
+
+Teste direto com o dump oficial, password grant, cliente de teste e cabeçalho `Origin`:
+
+| Caso | PHP 7.4 | PHP 8.5 |
+| --- | --- | --- |
+| Cliente válido | HTTP 200, Bearer, CORS presente | HTTP 200, Bearer, CORS presente |
+| Segredo incorreto | HTTP 500, sem token, CORS presente | HTTP 401, sem token, CORS presente |
+
+Antes da correção, o endpoint retornava HTTP 500 no PHP 8.5 com ou sem segredo válido. Após a alteração, a comparação de login, favoritos e logout também manteve o resultado das sete etapas. A bateria Laravel completa ainda precisa ser reexecutada.
