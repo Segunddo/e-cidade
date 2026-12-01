@@ -27,7 +27,9 @@ if RAIZ not in sys.path:
     sys.path.insert(0, RAIZ)
 from regressao.nucleo.ambiente import alvos_do_ambiente, containers_do_ambiente  # noqa: E402
 
-ARQ_BACKUP = "/tmp/_sess.bak"
+ARQ_BACKUP = os.environ.get("CMP_BACKUP") or "/tmp/_sess.bak"
+# Em paralelo cada worker tem a propria sessao: matar "todo apache em R" derrubaria requisicoes dos outros.
+SEM_KILL = bool(os.environ.get("CMP_SEM_KILL"))
 
 
 def sh(c):
@@ -135,7 +137,7 @@ def main(argv, diretorio=None):
                 code = '000'
         except ValueError:
             pass
-        if code == '000':
+        if code == '000' and not SEM_KILL:
             # O curl desistiu, mas o PHP CONTINUA rodando no servidor -- e segura o
             # flock do arquivo de sessao. Como a sessao e compartilhada, toda tela
             # seguinte trava nos DOIS runtimes e "timeout nos dois" parecia identico.

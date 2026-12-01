@@ -1,4 +1,5 @@
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 
 from regressao.nucleo.ambiente import containers_do_ambiente
 from regressao.nucleo.banco import ErroAmbienteBanco, _docker
@@ -6,6 +7,7 @@ from regressao.nucleo.veredito import Caso, Veredito
 
 AREA = "php-sintaxe"
 TIMEOUT_LINT = 60
+PARALELO_LINT = 8
 _OK = "No syntax errors detected"
 ROTULO_REF = "referencia (7.4)"
 ROTULO_NOVO = "php8.5"
@@ -28,22 +30,24 @@ def _lint(container: str, arquivo: str) -> tuple[bool, str]:
     return _OK in saida, saida
 
 
-def roda_lint(arquivos: list[str]) -> list[Caso]:
+def _caso_lint(ref: str, novo: str, arq: str) -> Caso:
+    try:
+        ok_ref, msg_ref = _lint(ref, arq)
+        ok85, msg85 = _lint(novo, arq)
+    except ErroAmbienteBanco as e:
+        return Caso(arq, AREA, Veredito.ERRO_AMBIENTE, str(e))
+    if ok_ref and ok85:
+        return Caso(arq, AREA, Veredito.IDENTICO)
+    if ok_ref != ok85:
+        falha = f"{ROTULO_NOVO}: {msg85}" if ok_ref else f"{ROTULO_REF}: {msg_ref}"
+        return Caso(arq, AREA, Veredito.DIVERGE, falha)
+    return Caso(arq, AREA, Veredito.INCONCLUSIVO,
+                f"nao compila em nenhum runtime. {ROTULO_REF}: {msg_ref} | {ROTULO_NOVO}: {msg85}")
+
+
+def roda_lint(arquivos: list[str], paralelo: int = PARALELO_LINT) -> list[Caso]:
+    """php -l de cada arquivo nos dois runtimes. Um processo por arquivo e sem estado compartilhado,
+    entao roda em paralelo; a ordem do resultado e a da entrada."""
     ref, novo = containers_php()
-    casos = []
-    for arq in arquivos:
-        try:
-            ok_ref, msg_ref = _lint(ref, arq)
-            ok85, msg85 = _lint(novo, arq)
-        except ErroAmbienteBanco as e:
-            casos.append(Caso(arq, AREA, Veredito.ERRO_AMBIENTE, str(e)))
-            continue
-        if ok_ref and ok85:
-            casos.append(Caso(arq, AREA, Veredito.IDENTICO))
-        elif ok_ref != ok85:
-            falha = f"{ROTULO_NOVO}: {msg85}" if ok_ref else f"{ROTULO_REF}: {msg_ref}"
-            casos.append(Caso(arq, AREA, Veredito.DIVERGE, falha))
-        else:
-            casos.append(Caso(arq, AREA, Veredito.INCONCLUSIVO,
-                              f"nao compila em nenhum runtime. {ROTULO_REF}: {msg_ref} | {ROTULO_NOVO}: {msg85}"))
-    return casos
+    with ThreadPoolExecutor(max_workers=max(1, paralelo)) as pool:
+        return list(pool.map(lambda a: _caso_lint(ref, novo, a), arquivos))
