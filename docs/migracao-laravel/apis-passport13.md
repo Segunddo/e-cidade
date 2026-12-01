@@ -41,3 +41,21 @@ Alinhe a montagem com o PR #87 antes de integrar a alteração de infraestrutura
 5. Compare status e estrutura de resposta. Registre no PR o commit, as versões e o resultado observado. Remova tokens e segredos dos exemplos.
 
 A reativação das rotas JSON descontinuadas do Passport, a atualização do esquema de clientes OAuth e a emissão de tokens pessoais precisam de validação específica. A compatibilidade das janelas do desktop pertence à frente PHP do núcleo V3.
+
+## Resultado do teste HTTP
+
+Comparação no commit `2e3a1dbcf`, com o dump oficial restaurado no banco descartável `ecidade74_database`. A referência usou PHP 7.4.33 com Laravel 8.73.2 em uma imagem local baseada em `php:7.4-apache`, em razão da falha de acesso ao Launchpad na imagem da equipe. O alvo usou PHP 8.5.13 com Laravel 13.43.0, Passport 13.12 e vendor instalado com `--ignore-platform-req=php` para o laboratório.
+
+| Etapa | PHP 7.4 | PHP 8.5 |
+| --- | --- | --- |
+| Página de login | 200 | 200 |
+| CAPTCHA | 200, PNG | 200, PNG |
+| `POST /v4/login` | 200, Bearer | 200, Bearer |
+| Consulta de favoritos com Bearer | 200 | 200 |
+| Consulta com Bearer inválido | 500 | 500 |
+| `PUT /v4/logout` | 200 | 200 |
+| Consulta com Bearer revogado | 500 | 500 |
+
+As requisições foram feitas diretamente a cada runtime, com sua própria sessão. Os códigos 500 para Bearer inválido ou revogado aparecem nos dois runtimes. A pasta de sessões dos contêineres de teste usou grupo `www-data` e modo `1770` para permitir a limpeza de sessões pelo PHP.
+
+O teste desta tabela cobre o fluxo de um usuário em cada runtime. A validação cruzada de tokens, o fluxo com `clientCredential` e a instalação padrão do lock continuam pendentes. No alvo, a listagem completa de rotas pelo Artisan também falhou ao carregar `ConfiguracaoRepository` da Matrícula Online.
