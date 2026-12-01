@@ -1115,6 +1115,18 @@
       "quando": "2026-11-20T19:25:01Z",
       "quem": "Gustavo"
     },
+    "ecidade/app/Auth/AccessTokenComDatasInteiras.php": {
+      "observacao": "Proposta CORS/Passport 13: controles dirigidos aprovados; MCP 20261201-132203-laravel-9efd com 420 IDENTICO, 473 DIVERGE, 99 INCONCLUSIVO e 0 ERRO_AMBIENTE. Sem aceite global; revisao do responsavel pendente.",
+      "padroes": [],
+      "quando": "2026-12-01T17:00:15Z",
+      "quem": "PedroMaxDEV"
+    },
+    "ecidade/app/Auth/SegredoClienteTextoPuro.php": {
+      "observacao": "Proposta CORS/Passport 13: controles dirigidos aprovados; MCP 20261201-132203-laravel-9efd com 420 IDENTICO, 473 DIVERGE, 99 INCONCLUSIVO e 0 ERRO_AMBIENTE. Sem aceite global; revisao do responsavel pendente.",
+      "padroes": [],
+      "quando": "2026-12-01T17:00:15Z",
+      "quem": "PedroMaxDEV"
+    },
     "ecidade/app/Domain/Configuracao/Departamento/Models/Departamento.php": {
       "observacao": "time Laravel",
       "padroes": [
@@ -2023,6 +2035,18 @@
       "quando": "2026-11-20T19:24:59Z",
       "quem": "Gustavo"
     },
+    "ecidade/app/Http/Middleware/CorsMiddleware.php": {
+      "observacao": "Proposta CORS/Passport 13: controles dirigidos aprovados; MCP 20261201-132203-laravel-9efd com 420 IDENTICO, 473 DIVERGE, 99 INCONCLUSIVO e 0 ERRO_AMBIENTE. Sem aceite global; revisao do responsavel pendente.",
+      "padroes": [],
+      "quando": "2026-12-01T17:00:15Z",
+      "quem": "PedroMaxDEV"
+    },
+    "ecidade/app/Http/Middleware/Passport13LegacyErrors.php": {
+      "observacao": "Proposta CORS/Passport 13: controles dirigidos aprovados; MCP 20261201-132203-laravel-9efd com 420 IDENTICO, 473 DIVERGE, 99 INCONCLUSIVO e 0 ERRO_AMBIENTE. Sem aceite global; revisao do responsavel pendente.",
+      "padroes": [],
+      "quando": "2026-12-01T17:00:15Z",
+      "quem": "PedroMaxDEV"
+    },
     "ecidade/app/Providers/AppServiceProvider.php": {
       "observacao": "time Laravel",
       "padroes": [
@@ -2066,6 +2090,12 @@
       ],
       "quando": "2026-11-20T19:25:01Z",
       "quem": "Gustavo"
+    },
+    "ecidade/app/Providers/Passport13CompatibilityServiceProvider.php": {
+      "observacao": "Proposta CORS/Passport 13: controles dirigidos aprovados; MCP 20261201-132203-laravel-9efd com 420 IDENTICO, 473 DIVERGE, 99 INCONCLUSIVO e 0 ERRO_AMBIENTE. Sem aceite global; revisao do responsavel pendente.",
+      "padroes": [],
+      "quando": "2026-12-01T17:00:15Z",
+      "quem": "PedroMaxDEV"
     },
     "ecidade/arr1_cadconveniogrupotaxa001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 2 (jur, div, arr; ver commits)",
@@ -22353,6 +22383,12 @@
       "quando": "2026-11-19T23:16:22Z",
       "quem": "Segundo"
     },
+    "ecidade/configuration/app.php": {
+      "observacao": "Proposta CORS/Passport 13: controles dirigidos aprovados; MCP 20261201-132203-laravel-9efd com 420 IDENTICO, 473 DIVERGE, 99 INCONCLUSIVO e 0 ERRO_AMBIENTE. Sem aceite global; revisao do responsavel pendente.",
+      "padroes": [],
+      "quando": "2026-12-01T17:00:15Z",
+      "quem": "PedroMaxDEV"
+    },
     "ecidade/configuration/passport.php": {
       "observacao": "time Laravel",
       "padroes": [
@@ -34470,37 +34506,6 @@
       "quem": "Thiago432544"
     }
   },
-  "reivindicacoes": {
-    "ecidade/app/Auth/AccessTokenComDatasInteiras.php": {
-      "desde": "2026-12-01T16:04:25Z",
-      "expira": "2026-12-01T20:04:25Z",
-      "motivo": "Proposta isolada CORS e Passport 13, complemento PHP8-38/39 para revisao; nao altera PR87",
-      "quem": "PedroMaxDEV"
-    },
-    "ecidade/app/Auth/SegredoClienteTextoPuro.php": {
-      "desde": "2026-12-01T16:04:24Z",
-      "expira": "2026-12-01T20:04:24Z",
-      "motivo": "Proposta isolada CORS e Passport 13, complemento PHP8-38/39 para revisao; nao altera PR87",
-      "quem": "PedroMaxDEV"
-    },
-    "ecidade/app/Http/Middleware/CorsMiddleware.php": {
-      "desde": "2026-12-01T16:04:24Z",
-      "expira": "2026-12-01T20:04:24Z",
-      "motivo": "Proposta isolada CORS e Passport 13, complemento PHP8-38/39 para revisao; nao altera PR87",
-      "quem": "PedroMaxDEV"
-    },
-    "ecidade/app/Providers/Passport13CompatibilityServiceProvider.php": {
-      "desde": "2026-12-01T16:04:24Z",
-      "expira": "2026-12-01T20:04:24Z",
-      "motivo": "Proposta isolada CORS e Passport 13, complemento PHP8-38/39 para revisao; nao altera PR87",
-      "quem": "PedroMaxDEV"
-    },
-    "ecidade/configuration/app.php": {
-      "desde": "2026-12-01T16:04:24Z",
-      "expira": "2026-12-01T20:04:24Z",
-      "motivo": "Proposta isolada CORS e Passport 13, complemento PHP8-38/39 para revisao; nao altera PR87",
-      "quem": "PedroMaxDEV"
-    }
-  },
+  "reivindicacoes": {},
   "versao": 1
 }
