@@ -50,6 +50,32 @@ def _texto(s: str) -> str:
     return _RE_NA_LINHA.sub("on line <N>", _RE_CAMINHO.sub("<caminho>", s))
 
 
+_RE_ORIGEM_LOCAL = re.compile(r"\bhttps?://(?:localhost|127\.0\.0\.1):\d+")
+_RE_CHARSET = re.compile(r"(charset=)([\w-]+)", re.I)
+
+
+def normaliza_origem(obj):
+    """Copia de `obj` com a origem local (`http://localhost:8074`, `...:8187`) trocada por `http://localhost:<PORTA>`.
+    So a porta do laboratorio: a referencia e o alvo respondem em portas diferentes e URLs absolutas (paginacao do
+    Laravel: `first_page_url`, `next_page_url`...) a carregam. Qualquer outro host ou caminho continua comparado."""
+    if isinstance(obj, str):
+        return _RE_ORIGEM_LOCAL.sub("http://localhost:<PORTA>", obj)
+    if isinstance(obj, list):
+        return [normaliza_origem(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: normaliza_origem(v) for k, v in obj.items()}
+    return obj
+
+
+def normaliza_cabecalhos(cab):
+    """Copia dos cabecalhos com o nome do charset em minusculas (`UTF-8` x `utf-8` e o mesmo charset; o Laravel 13/Symfony
+    escreve em minusculas). Nenhum outro cabecalho nem valor e tocado."""
+    if not isinstance(cab, dict):
+        return cab
+    return {k: (_RE_CHARSET.sub(lambda m: m.group(1) + m.group(2).lower(), v) if isinstance(v, str) else v)
+            for k, v in cab.items()}
+
+
 def e_resposta_de_erro(status: int, json_) -> bool:
     return status >= 400 or (isinstance(json_, dict) and "exception" in json_)
 
