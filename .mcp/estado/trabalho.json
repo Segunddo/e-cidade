@@ -12294,10 +12294,10 @@
       "quem": "Thiago432544"
     },
     "ecidade/classes/db_divida_classe.php": {
-      "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 2 (jur, div, arr; ver commits)",
+      "observacao": "PHP8-102: resumo da divida: paridade PHP 7.4 e 8.5 validada em Docker.",
       "padroes": [],
-      "quando": "2026-11-20T06:05:11Z",
-      "quem": "Thiago432544"
+      "quando": "2026-12-01T14:53:21Z",
+      "quem": "PedroMaxDEV"
     },
     "ecidade/classes/db_dividaprotprocesso_classe.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 2 (jur, div, arr; ver commits)",
@@ -22961,6 +22961,12 @@
       "padroes": [],
       "quando": "2026-11-20T06:05:31Z",
       "quem": "Thiago432544"
+    },
+    "ecidade/div2_resumogeraldivida002.php": {
+      "observacao": "PHP8-102: resumo da divida: paridade PHP 7.4 e 8.5 validada em Docker.",
+      "padroes": [],
+      "quando": "2026-12-01T14:53:21Z",
+      "quem": "PedroMaxDEV"
     },
     "ecidade/div2_termoparc_001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 2 (jur, div, arr; ver commits)",
