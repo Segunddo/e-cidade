@@ -928,6 +928,7 @@ function Cell($w,$h=0,$txt='',$border=0,$ln=0,$align='',$fill=0,$link='',$preenc
 //#99#//  -   $pdf->Cell(20,10,'Title',1,1,'C');
 {
   //Output a cell
+  if (is_string($w) && !is_numeric($w)) { $w = (float) $w; } if (is_string($h) && !is_numeric($h)) { $h = (float) $h; } // 8.x: texto nao numerico nao vira numero sozinho; o 7.4 convertia
   $k=$this->k;
   if($this->y+$h>$this->PageBreakTrigger and !$this->InFooter and $this->AcceptPageBreak())
   {
@@ -2439,7 +2440,7 @@ function TextWithRotation($x,$y,$txt,$txt_angle,$font_angle=0)
             $this->NbVal=count($data);
             foreach($data as $l=>$val)
             {
-                    $p=sprintf('%.f',$val/$this->sum*100.00).'%';
+                    $p=sprintf('%.6f',((float) $this->sum == 0 ? ((float) $val != 0 ? INF : NAN) : $val/$this->sum*100.00)).'%'; // 7.4: '%.f' = 6 casas e divisao por zero com aviso (+-INF impresso INF, 0/0 NaN)
                     $legend=str_replace(array('%l','%v','%p'),array($l,$val,$p),$format);
                     $this->legends[]=$legend;
                     $this->wLegend=max($this->GetStringWidth($legend),$this->wLegend);

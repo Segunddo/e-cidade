@@ -183,7 +183,7 @@ class PDF extends FPDF {
                       	    and modulo = ".db_getsession("DB_modulo");
 
     	$rsMenuAcess   = db_query($conn,$sSqlMenuAcess);
-    	$sMenuAcess    = substr(pg_result($rsMenuAcess, 0, "menu"), 0, 50);
+    	$sMenuAcess    = substr(($rsMenuAcess ? pg_result($rsMenuAcess, 0, "menu") : null), 0, 50);
 
 	    //Position at 1.5 cm from bottom
 	    $this->SetFont('Arial','',5);
