@@ -156,10 +156,10 @@ Registry::get('app.config')->merge(array(
     'db.client_encoding' => 'LATIN1',
 
     /**
-     * @var int
+     * @var string
      * @see https://laravel.com/docs/5.4/passport
      */
-    'api.client.id' => 9999999,
+    'api.client.id' => '555954e6-693a-5cc8-937a-ee8dd9734096',
 
     /**
      *

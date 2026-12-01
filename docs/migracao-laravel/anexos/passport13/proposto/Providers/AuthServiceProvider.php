@@ -30,7 +30,6 @@ class AuthServiceProvider extends ServiceProvider
 
         if (!method_exists(Passport::class, 'routes')) {
             config(['passport.path' => 'v4/oauth']);
-            Passport::$clientUuids = false;
 
             $this->app->when(\Laravel\Passport\Bridge\ClientRepository::class)
                 ->needs(\Illuminate\Contracts\Hashing\Hasher::class)
