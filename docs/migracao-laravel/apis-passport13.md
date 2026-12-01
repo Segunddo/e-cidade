@@ -91,14 +91,18 @@ Testes locais com o mesmo banco restaurado e o mesmo par de chaves dos dois runt
 
 A consulta `GET /v4/api/saude/ambulatorial/cid`, protegida pelo middleware `clientCredential`, retornou 200 com Bearer e 500 sem token nos dois runtimes. O Bearer foi emitido pelo password grant. A emissão pelo grant `client_credentials` e outras rotas desse grupo ainda precisam de validação própria.
 
-### Decisões de compatibilidade para a equipe
+### Critério de compatibilidade da migração
 
-| Mudança observada | Proposta para validação |
+O comportamento observável no PHP 7.4 com Laravel 8 é a referência. Para cada rota, compare método, caminho, autenticação, status HTTP, cabeçalhos usados pelos consumidores, campos e tipos do JSON e efeitos no banco. Valide fluxos de sucesso e de erro no mesmo dump. Qualquer mudança intencional de contrato exige uma decisão da equipe e uma entrega própria.
+
+| Diferença na bateria | Verificação de paridade |
 | --- | --- |
-| Mensagens de validação em português | Confirmar com os consumidores se dependem do texto em inglês. Se dependem, preservar a resposta antiga na API até ajustar as integrações. Documentar status, código e JSON esperados. |
-| Erros OAuth passam para 400/401 com `error` e `error_description` | Manter os retornos do Passport 13 se os consumidores conseguirem interpretar os novos status e campos. Conferir login e renovação nos clientes antes da troca. |
-| `page: null` passa a `page: 1` | Verificar como os consumidores distinguem paginação ausente de primeira página. Preservar `null` nas rotas afetadas caso essa distinção faça parte do contrato. |
-| Valores como `tx_banc: "0"` passam a números | Preservar o tipo histórico na serialização das rotas afetadas até confirmar a mudança com os consumidores. Conferir também os valores de saldo. |
-| Rotas JSON antigas do Passport perdem cobertura | Inventariar chamadas a `clients`, `scopes`, `tokens` e `personal-access-tokens` antes de decidir se precisam de compatibilidade. |
+| Mensagens de validação em português | Preserve a mensagem, os campos e o status que a mesma entrada recebia na API de referência. |
+| Erros OAuth passam para 400/401 com `error` e `error_description` | Compare status e JSON de cada erro com a referência. Preserve o contrato na fronteira HTTP e continue rejeitando credenciais e tokens inválidos. |
+| `page: null` passa a `page: 1` | Preserve `null` quando esse for o valor da referência. Teste a mesma rota com página omitida e com página explícita. |
+| Campos como `tx_banc: "0"` passam a números | Preserve o tipo e a representação dos valores na resposta. Confira também campos de saldo sem alterar o tipo usado internamente pelos cálculos. |
+| Rotas JSON antigas do Passport mudam de comportamento | Confira caminho, método, autenticação e resposta na referência. Identifique quais operações funcionavam e reproduza o contrato delas com as mesmas permissões. |
+
+Os 461 diffs são o ponto de partida da triagem. Diferenças de porta local, capitalização de charset e redação interna devem ser avaliadas conforme o que os consumidores observam. Os 96 casos com 5xx nos dois runtimes e o erro de ambiente continuam sem comprovação de paridade funcional.
 
 Os PRs #87 e #89 estão abertos. Para seguir diretamente com Laravel 13, a proposta é manter uma única implementação do verificador de segredo no #89 e alinhar a montagem do vendor com o `composer-85.lock`. Se o #87 for integrado primeiro como etapa com Laravel 8 e JWT 4, atualizar o #89 sobre essa base e reaproveitar o verificador já integrado. Em ambos os caminhos, o esquema de clientes e a migração dos segredos ficam para uma mudança coordenada com o desligamento do Passport 10.
