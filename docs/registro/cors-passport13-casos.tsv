@@ -1,0 +1,993 @@
+id	veredito	detalhe	conhecida
+auth-token-valido	IDENTICO		false
+auth-client-secret-errado	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+auth-senha-errada	DIVERGE	difere em: status, cabecalhos, json, tipos	false
+auth-usuario-inexistente	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+auth-sem-grant-type	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+auth-refresh-token	IDENTICO		false
+auth-sem-token	IDENTICO		false
+auth-token-invalido	IDENTICO		false
+auth-token-expirado	IDENTICO		false
+auth-token-expirado-so-no-banco	IDENTICO		false
+auth-token-revogado	IDENTICO		false
+auth-rota-protegida-com-token	IDENTICO		false
+escrita-jetom-funcao-incluir	IDENTICO		false
+escrita-jetom-funcao-duplicada	DIVERGE	difere em: json	false
+escrita-jetom-funcao-listar	IDENTICO		false
+arquivo-vacinacao-pdf-todos	IDENTICO		false
+arquivo-vacinacao-pdf-tipo2	IDENTICO		false
+arquivo-vacinacao-pdf-tipo3	IDENTICO		false
+arquivo-siconfi-csv	IDENTICO		false
+arquivo-pcasp-csv	IDENTICO		false
+console-list	DIVERGE	difere em: texto	false
+console-env	DIVERGE	difere em: texto	false
+console-migrate-status	DIVERGE	difere em: texto	false
+rota:POST:/v4/api/client/auth/usuario	IDENTICO		false
+rota:GET:/v4/api/configuracao/assinantes	IDENTICO		false
+rota:POST:/v4/api/configuracao/assinantes	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/configuracao/banco-pix/listar	IDENTICO		false
+rota:GET:/v4/api/configuracao/bancos	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/configuracao/consultas/postgres/views	IDENTICO		false
+rota:POST:/v4/api/configuracao/documento-assinado	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/configuracao/documentos-assinar/assinante	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/configuracao/documentos-assinar/atualizar-assinado-por	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/configuracao/documentos-assinar/atualizar-assinantes	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/configuracao/documentos-assinar/novo-documento	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/configuracao/gerador/executar-sql	DIVERGE	difere em: json	false
+rota:GET:/v4/api/configuracao/gerador/relatorios	IDENTICO		false
+rota:POST:/v4/api/configuracao/gerador/relatorios	DIVERGE	difere em: json	false
+rota:GET:/v4/api/configuracao/gerador/relatorios/create	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/configuracao/gerador/relatorios/grupos	IDENTICO		false
+rota:POST:/v4/api/configuracao/gerador/relatorios/imprimir	DIVERGE	difere em: json	false
+rota:POST:/v4/api/configuracao/gerador/relatorios/novo	DIVERGE	difere em: json	false
+rota:GET:/v4/api/configuracao/gerador/relatorios/tipos	IDENTICO		false
+rota:GET:/v4/api/configuracao/instituicao	DIVERGE	difere em: json	false
+rota:GET:/v4/api/configuracao/instituicao/search	DIVERGE	difere em: json	false
+rota:GET:/v4/api/configuracao/instituicao/usuarioLogado	DIVERGE	difere em: json	false
+rota:GET:/v4/api/configuracao/jobs	DIVERGE	difere em: json	false
+rota:POST:/v4/api/configuracao/jobs	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/configuracao/jobs/create	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/configuracao/jobs/failed	DIVERGE	difere em: json	false
+rota:POST:/v4/api/configuracao/jobs/failed	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/configuracao/jobs/failed/retry-many	DIVERGE	difere em: json	false
+rota:GET:/v4/api/configuracao/menu/buscar-favoritos	IDENTICO		false
+rota:GET:/v4/api/configuracao/menu/modulos	IDENTICO		false
+rota:POST:/v4/api/configuracao/menu/salvar-favorito	DIVERGE	difere em: json	false
+rota:POST:/v4/api/configuracao/organograma/filtrar	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/configuracao/organograma/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/configuracao/plugin/getconfig	IDENTICO		false
+rota:GET:/v4/api/configuracao/relatorios-legais/lrf	IDENTICO		false
+rota:POST:/v4/api/configuracao/relatorios-legais/upload/template	DIVERGE	difere em: json	false
+rota:GET:/v4/api/configuracao/usuario	IDENTICO		false
+rota:GET:/v4/api/configuracao/usuario/assinantes	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/configuracao/usuario/notificacoes	IDENTICO		false
+rota:GET:/v4/api/configuracao/usuario/search	DIVERGE	difere em: json	false
+rota:POST:/v4/api/dbpref/dbpref-pix/gerar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/dbpref/dbpref-pix/validar	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/educacao/censo/tabelas-censo/areas-pos-graduacao	IDENTICO		false
+rota:GET:/v4/api/educacao/censo/tabelas-censo/cursos-profissionalizantes	IDENTICO		false
+rota:GET:/v4/api/educacao/censo/tabelas-censo/tipos-pos-graduacao	IDENTICO		false
+rota:GET:/v4/api/educacao/censo/tabelas-censo/unidades-curriculares	IDENTICO		false
+rota:POST:/v4/api/educacao/censo/tabelas-censo/unidades-curriculares/salvar	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/central-de-matriculas/configuracoes/campos-opcionais	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/educacao/central-de-matriculas/configuracoes/configuracoes-gerais	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/central-de-matriculas/configuracoes/cores	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/educacao/central-de-matriculas/configuracoes/documentos	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/educacao/central-de-matriculas/configuracoes/duvidas-frequentes	IDENTICO		false
+rota:GET:/v4/api/educacao/central-de-matriculas/configuracoes/imagens	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/educacao/central-de-matriculas/configuracoes/mensagens	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/educacao/central-de-matriculas/configuracoes/noticias	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/educacao/central-de-matriculas/emissao-protocolo	IDENTICO		false
+rota:GET:/v4/api/educacao/central-de-matriculas/etapas-lista-espera	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/central-de-matriculas/listas-impedidas	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/bairros	IDENTICO		false
+rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/cor-raca	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/dados-prefeitura	IDENTICO		false
+rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/escolas-origem	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/escolas-por-bairro	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/estados	IDENTICO		false
+rota:POST:/v4/api/educacao/central-de-matriculas/processo-inscricao/inscricao	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/necessidades-especiais	IDENTICO		false
+rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/orgaos-emissores	IDENTICO		false
+rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/paises	IDENTICO		false
+rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/profissoes	IDENTICO		false
+rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/redes-origem	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/renda-familiar	IDENTICO		false
+rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/tem-fase-abeta	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/tipos-ruas	IDENTICO		false
+rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/zonas	IDENTICO		false
+rota:GET:/v4/api/educacao/central-de-matriculas/vagas-pcd	IDENTICO		false
+rota:POST:/v4/api/educacao/central-de-matriculas/vagas-pcd	IDENTICO		false
+rota:GET:/v4/api/educacao/escola	IDENTICO		false
+rota:POST:/v4/api/educacao/escola/alunoAtendimentosEspecial/atualizar	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/escola/alunoAtendimentosEspecial/busca-recursos	IDENTICO		false
+rota:POST:/v4/api/educacao/escola/alunoAtendimentosEspecial/edita-recursos	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/alunoAtendimentosEspecial/salva-recursos	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/alunoAtendimentosEspecial/save	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/educacao/escola/alunoAtendimentosespecial/atendimentos	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/alunos/historicos-alunos-transf-fora	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/alunos/historicos-por-escola	IDENTICO		false
+rota:POST:/v4/api/educacao/escola/atestado-frequencia/salvar-obs-rh	IDENTICO		false
+rota:POST:/v4/api/educacao/escola/avaliacaoparcial/salvar-formaobtencao	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/educacao/escola/bases-curriculares/disciplinas/salvar	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/educacao/escola/bases-curriculares/salvar	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/educacao/escola/bases-curriculares/salvarBaseContinuacao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/debug	IDENTICO		false
+rota:GET:/v4/api/educacao/escola/diario-classe/registro-aula/get-conteudos-regente-escola	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/escola/diario-classe/registro-aula/get-habilidades-bncc	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/escola/diario-classe/registro-aula/get-habilidades-desenvolvidas	IDENTICO		false
+rota:POST:/v4/api/educacao/escola/diario-classe/registro-aula/salvar-conteudo	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/diario-classe/registro-aula/salvar-habilidade-desenvolvida	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/diario-classe/registro-aula/update-conteudos-lote	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/etapas/etapas-intervalo	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/notas-parciais/periodo	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/escola/ocupacoes/ocupacao	IDENTICO		false
+rota:POST:/v4/api/educacao/escola/procedimento/troca-de-turma	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/escola/profissionais-geral	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/educacao/escola/recursos-humanos/buscar-documento-pos-graducao	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/educacao/escola/recursos-humanos/buscar-formacoes-superior-profissional	IDENTICO		false
+rota:GET:/v4/api/educacao/escola/recursos-humanos/profissional	IDENTICO		false
+rota:POST:/v4/api/educacao/escola/recursos-humanos/salvar-documento-pos-graducao	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/educacao/escola/regencia/adicionar-avaliacoes-periodo	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/educacao/escola/regencia/avaliacoes-periodo	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/relatorios/ata-resultados-finais-siga	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/educacao/escola/relatorios/diarioclasse/turmasEscolarizacao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/relatorios/diarioclasse/turmasEspeciais	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/relatorios/emitirRelatorioTurmasAee	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/relatorios/espelho-anual	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/relatorios/espelho-periodo	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/relatorios/vacinacao	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/educacao/escola/resultado-parcial/fechar-periodo	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/resultado-parcial/fechar-todos	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/resultado-parcial/reabrir-periodo	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/resultado-parcial/reabrir-todos	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/escola/tipoausencia/ausencia	IDENTICO		false
+rota:POST:/v4/api/educacao/escola/tipoausencia/ausencia	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/escola/tiposAtendimentos	IDENTICO		false
+rota:POST:/v4/api/educacao/escola/transposicao/aluno-designado	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/educacao/escola/transposicao/buscar-candidatos	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/transposicao/matriculas-designados	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/educacao/escola/transposicao/relatorio	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/transposicao/relatorio-inscritos	IDENTICO		false
+rota:POST:/v4/api/educacao/escola/transposicao/salvar-candidatos	DIVERGE	difere em: texto	false
+rota:POST:/v4/api/educacao/escola/transposicao/salvar-criterios-ordenacao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/transposicao/toggle	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/transposicao/vagas	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/escola/transposicao/vagas-etapa	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/educacao/escola/turmas	IDENTICO		false
+rota:POST:/v4/api/educacao/escola/turmas/usuario	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/educacao/escola/turmasEspeciais	IDENTICO		false
+rota:POST:/v4/api/educacao/escola/turmasEspeciaisaee	IDENTICO		false
+rota:GET:/v4/api/educacao/escola/vacinas	IDENTICO		false
+rota:GET:/v4/api/educacao/files/campos-opcionais	DIVERGE	difere em: cabecalhos	false
+rota:GET:/v4/api/educacao/files/cores	DIVERGE	difere em: cabecalhos	false
+rota:GET:/v4/api/educacao/files/duvidas	DIVERGE	difere em: cabecalhos	false
+rota:GET:/v4/api/educacao/files/imagens	DIVERGE	difere em: cabecalhos	false
+rota:GET:/v4/api/educacao/files/instituicao	DIVERGE	difere em: cabecalhos	false
+rota:GET:/v4/api/educacao/files/mensagens	DIVERGE	difere em: cabecalhos	false
+rota:GET:/v4/api/educacao/files/noticias	DIVERGE	difere em: cabecalhos	false
+rota:GET:/v4/api/educacao/files/orgaos	DIVERGE	difere em: cabecalhos	false
+rota:GET:/v4/api/educacao/files/parametros	DIVERGE	difere em: cabecalhos	false
+rota:GET:/v4/api/educacao/files/redes	DIVERGE	difere em: cabecalhos	false
+rota:GET:/v4/api/educacao/files/rendas	DIVERGE	difere em: cabecalhos	false
+rota:GET:/v4/api/educacao/files/zonas	DIVERGE	difere em: cabecalhos	false
+rota:GET:/v4/api/educacao/matricula-online/ciclos	IDENTICO		false
+rota:POST:/v4/api/educacao/matricula-online/ciclos/salvar	IDENTICO		false
+rota:GET:/v4/api/educacao/matricula-online/configuracoes/campos-opcionais	IDENTICO		false
+rota:POST:/v4/api/educacao/matricula-online/configuracoes/campos-opcionais/salvar	IDENTICO		false
+rota:GET:/v4/api/educacao/matricula-online/configuracoes/cores-personalizadas	IDENTICO		false
+rota:POST:/v4/api/educacao/matricula-online/configuracoes/cores-personalizadas/salvar	IDENTICO		false
+rota:GET:/v4/api/educacao/matricula-online/configuracoes/documentos	IDENTICO		false
+rota:POST:/v4/api/educacao/matricula-online/configuracoes/documentos/salvar	IDENTICO		false
+rota:GET:/v4/api/educacao/matricula-online/configuracoes/duvidas-frequentes	IDENTICO		false
+rota:POST:/v4/api/educacao/matricula-online/configuracoes/duvidas-frequentes/salvar	IDENTICO		false
+rota:GET:/v4/api/educacao/matricula-online/configuracoes/imagens-personalizadas	IDENTICO		false
+rota:POST:/v4/api/educacao/matricula-online/configuracoes/imagens-personalizadas/salvar	IDENTICO		false
+rota:GET:/v4/api/educacao/matricula-online/configuracoes/imagens-personalizadas/tipos	IDENTICO		false
+rota:GET:/v4/api/educacao/matricula-online/configuracoes/mensagens-personalizadas	IDENTICO		false
+rota:POST:/v4/api/educacao/matricula-online/configuracoes/mensagens-personalizadas/salvar	IDENTICO		false
+rota:GET:/v4/api/educacao/matricula-online/configuracoes/noticias	IDENTICO		false
+rota:POST:/v4/api/educacao/matricula-online/configuracoes/noticias/salvar	IDENTICO		false
+rota:GET:/v4/api/educacao/matricula-online/configuracoes/parametros	IDENTICO		false
+rota:GET:/v4/api/educacao/matricula-online/configuracoes/parametros-notificacoes/getParametros	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/matricula-online/configuracoes/parametros-notificacoes/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/matricula-online/configuracoes/parametros/salvar	IDENTICO		false
+rota:GET:/v4/api/educacao/matricula-online/configuracoes/zona-residencias	IDENTICO		false
+rota:POST:/v4/api/educacao/matricula-online/configuracoes/zona-residencias/salvar	IDENTICO		false
+rota:GET:/v4/api/educacao/matricula-online/fases	IDENTICO		false
+rota:POST:/v4/api/educacao/matricula-online/fases/salvar	IDENTICO		false
+rota:POST:/v4/api/educacao/matricula-online/relatorios/demanda-reprimida	IDENTICO		false
+rota:POST:/v4/api/educacao/matricula-online/relatorios/geral-inscricoes	IDENTICO		false
+rota:POST:/v4/api/educacao/matricula-online/vagas/escolas-fases-abertas	IDENTICO		false
+rota:POST:/v4/api/educacao/matricula-online/vagas/etapas-fases-abertas	IDENTICO		false
+rota:GET:/v4/api/educacao/matricula-online/vagas/fases-abertas	IDENTICO		false
+rota:POST:/v4/api/educacao/matricula-online/vagas/relatorio-vagas-parciais	IDENTICO		false
+rota:POST:/v4/api/educacao/matricula-online/vagas/turnos-fases-abertas	IDENTICO		false
+rota:GET:/v4/api/educacao/secretaria/bases-curriculares	IDENTICO		false
+rota:GET:/v4/api/educacao/secretaria/bloqueio-notas/listagem-excecoes	IDENTICO		false
+rota:POST:/v4/api/educacao/secretaria/bloqueio-notas/salvar-excecao	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/secretaria/cursos	IDENTICO		false
+rota:POST:/v4/api/educacao/secretaria/cursos/salvar	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/secretaria/disciplinas	IDENTICO		false
+rota:GET:/v4/api/educacao/secretaria/ensinos	IDENTICO		false
+rota:GET:/v4/api/educacao/secretaria/modelos-relatorio/getModelosHistorico	IDENTICO		false
+rota:GET:/v4/api/educacao/secretaria/parametros/bloqueio-notas/buscar	IDENTICO		false
+rota:POST:/v4/api/educacao/secretaria/parametros/bloqueio-notas/salvar	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/educacao/secretaria/parametros/notificacoes	IDENTICO		false
+rota:POST:/v4/api/educacao/secretaria/parametros/notificacoes	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/educacao/secretaria/relatorios/alunos/alunos-estrangeiros	DIVERGE	difere em: json	false
+rota:POST:/v4/api/educacao/secretaria/relatorios/funcionarios-ativos-escola	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/educacao/secretaria/relatorios/funcoes-atividades	DIVERGE	difere em: json	false
+rota:GET:/v4/api/educacao/secretaria/tabelas/funcoes-atividades	IDENTICO		false
+rota:GET:/v4/api/educacao/secretaria/tipo-base/buscarTodos	IDENTICO		false
+rota:GET:/v4/api/educacao/secretaria/tipo-base/composicoes-itinerario-inegrado	IDENTICO		false
+rota:GET:/v4/api/educacao/secretaria/tipo-base/estrutura-curricular	IDENTICO		false
+rota:GET:/v4/api/educacao/secretaria/tipo-base/tipos-curso-formacao-tec-prof	IDENTICO		false
+rota:GET:/v4/api/educacao/secretaria/tipo-base/tipos-itinerario	IDENTICO		false
+rota:GET:/v4/api/educacao/secretaria/tipos-insturmentos-avaliativos	IDENTICO		false
+rota:POST:/v4/api/educacao/secretaria/tipos-insturmentos-avaliativos/salvar	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/educacao/transporte-escolar/get-alunos-vinculados	IDENTICO		false
+rota:POST:/v4/api/financeiro/contabilidade/consulta/lancamento/conta-pcasp/documentos	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/consulta/lancamento/conta-pcasp/info	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/consulta/lancamento/conta-pcasp/recursos	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/conta-corrente/cadastro/configurarSaldoInicialPorRecurso	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/contabilidade/conta-corrente/cadastro/verificaExistenciaExeContaCorrente	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/conta-corrente/implantacao/ddr	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/contabilidade/conta-corrente/implantacao/ddr/template	IDENTICO		false
+rota:POST:/v4/api/financeiro/contabilidade/deliberacao/285/modelo-5	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/fix/ajuste-saldo-contas-msc	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/fix/gera-csv-ajuste-saldo-contas	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/fix/lancamento/conlancamrecurso	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/contabilidade/fix/lancamento/contas-bancarias	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/contabilidade/fix/lancamento/criar-recurso	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/fix/lancamento/documento-142	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/fix/lancamento/estoque-patrimonio	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/fix/lancamento/recurso-empenho	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/financeiro/contabilidade/historico	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/contabilidade/lancamento-manual	IDENTICO		false
+rota:POST:/v4/api/financeiro/contabilidade/lancamento-manual	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/contabilidade/lancamento-manual/nota-lancamento	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/contabilidade/lancamento-manual/proximo-lote	IDENTICO		false
+rota:POST:/v4/api/financeiro/contabilidade/lancamento-manual/retificar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/msc/emitir	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/obter-dados-conferencia-por-recurso	IDENTICO		false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/consulta/orcamentario/despesa/ecidade	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/consulta/orcamentario/despesa/padrao	IDENTICO		false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/consulta/orcamentario/receita/ecidade	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/consulta/orcamentario/receita/padrao	IDENTICO		false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/consulta/pcasp/ecidade	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/consulta/pcasp/padrao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/emitir/orcamentario/despesa/mapeamento	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/emitir/orcamentario/receita/mapeamento	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/emitir/pcasp/mapeamento	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/orcamentario/despesa/vincular	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/orcamentario/despesa/vinculo-geral	IDENTICO		false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/orcamentario/receita/vincular	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/orcamentario/receita/vinculo-geral	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/pcasp/conta-corrente/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/pcasp/editar-estruturais	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/pcasp/salvar-conta-bancaria	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/pcasp/salvar-conta-caixa	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/pcasp/salvar-conta-extra	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/pcasp/salvar-outras-contas	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/pcasp/vincular	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/plano-contas/pcasp/vincular-geral	IDENTICO		false
+rota:POST:/v4/api/financeiro/contabilidade/procedimento/apropriacao/decimo-ferias/apropriar/buscarValores	IDENTICO		false
+rota:GET:/v4/api/financeiro/contabilidade/procedimento/apropriacao/decimo-ferias/apropriar/competencia	IDENTICO		false
+rota:GET:/v4/api/financeiro/contabilidade/procedimento/apropriacao/decimo-ferias/estornar/competencia	IDENTICO		false
+rota:GET:/v4/api/financeiro/contabilidade/procedimento/escrituracao-contabil/virada-rp	IDENTICO		false
+rota:POST:/v4/api/financeiro/contabilidade/procedimento/manutencao/fonte-recurso/atualizarComplemento	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/procedimento/manutencao/fonte-recurso/despesa/lancamentos	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/procedimento/manutencao/fonte-recurso/receita/lancamentos	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/contabilidade/procedimento/mapeamento-empenho-rp-conta	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/procedimento/mapeamento-empenho-rp-conta	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/contabilidade/procedimento/mapeamento-empenho-rp-conta/contas	IDENTICO		false
+rota:GET:/v4/api/financeiro/contabilidade/procedimento/mapeamento-empenho-rp-conta/empenhos	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/contabilidade/procedimento/mapeamento-empenho-rp-conta/empenhos-conta	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/contabilidade/procedimento/mapeamento-empenho-rp-manual	IDENTICO		false
+rota:POST:/v4/api/financeiro/contabilidade/procedimento/mapeamento-empenho-rp-manual	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/contabilidade/reduzidos/pcasp	IDENTICO		false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio-conferencia-por-recurso	IDENTICO		false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio-legal/emissao/publicar	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/contabilidade/relatorio-legal/emissoes	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio-legal/emitir	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio-legal/emitir-agora	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/contabilidade/relatorio-legal/linha/valor-manual	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio-legal/linha/valor-manual	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/contabilidade/relatorio-legal/notas-explicativas	IDENTICO		false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio-legal/notas-explicativas	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio-tce/buscar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio-tce/exportar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/atributos-plano-conas	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/balancete-despena-plano-padrao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/balancete-despena-por-complemento	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/balancete-receita	IDENTICO		false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/balancete-receita-plano-padrao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/balancete-receita-por-complemento	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/balancete/verificacao/complemento	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/balancete/verificacao/informacao-complementar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/demonstrativo-evolucao-despesa	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/demonstrativo-evolucao-receita	IDENTICO		false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/rgf/anexo-1-in-rs	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/rgf/anexo-1-mdf	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/rgf/anexo-2	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/rgf/anexo-5	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/rreo/anexo-1	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/rreo/anexo-12	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/rreo/anexo-3-in-rs	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/rreo/anexo-3-mdf	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/rreo/anexo-4	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/rreo/anexo-6	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/rreo/anexo-8	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/relatorio/superavit-por-recurso	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/siai/anexo-1-rgf	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/siai/anexo-12-rreo	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/siai/anexo-13-rreo	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/siai/anexo-2-rgf	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/siai/anexo-3-rgf	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/siai/anexo-3-rreo	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/siai/anexo-4-rgf	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/siai/anexo-4-rreo	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/siai/anexo-6-rreo	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/siai/anexo-7-rreo	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/contabilidade/siai/anexo-8-rreo	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/contabilidade/sistema-conta	IDENTICO		false
+rota:GET:/v4/api/financeiro/contabilidade/sistemas	IDENTICO		false
+rota:GET:/v4/api/financeiro/contabilidade/tce/rj/sigfis/unidadegestora	IDENTICO		false
+rota:POST:/v4/api/financeiro/contabilidade/tce/rj/sigfis/unidadegestora	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/empenho/conferencia-extra-orcamentaria/exportar	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/empenho/empenhos/dialog-pesquisa	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/empenho/naturezarendimentos/grupo	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/empenho/naturezarendimentos/grupos	IDENTICO		false
+rota:GET:/v4/api/financeiro/empenho/naturezarendimentos/naturezas	IDENTICO		false
+rota:POST:/v4/api/financeiro/empenho/relatorio/relatorio-subcontratacao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/empenho/relatorio/retencoesEfdReinf	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/empenho/retencaosubcontratacao/update	IDENTICO		false
+rota:GET:/v4/api/financeiro/empenho/sigfis/tipodocliquidacao	IDENTICO		false
+rota:GET:/v4/api/financeiro/orcamento/acompanhamento/cronograma/bases-calculo-despesa	IDENTICO		false
+rota:GET:/v4/api/financeiro/orcamento/acompanhamento/cronograma/bases-calculo-receita	IDENTICO		false
+rota:POST:/v4/api/financeiro/orcamento/acompanhamento/cronograma/despesa/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/orcamento/acompanhamento/cronograma/receita/salvar	IDENTICO		false
+rota:GET:/v4/api/financeiro/orcamento/buscar-filtros-dotacoes	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/financeiro/orcamento/cadastro/complemento	IDENTICO		false
+rota:POST:/v4/api/financeiro/orcamento/cadastro/complemento/salvar	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/orcamento/cadastro/especificacao-recurso/salvar	IDENTICO		false
+rota:POST:/v4/api/financeiro/orcamento/cadastro/recurso/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/orcamento/cadastro/recurso/salvar-atualizado	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/orcamento/classificacao/com-siconfi	IDENTICO		false
+rota:GET:/v4/api/financeiro/orcamento/despesa/dotacoes	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/orcamento/despesa/naturezas-despesas	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/orcamento/receita/natureza-receita	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/orcamento/receita/receitas	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/orcamento/recursos/byFilters	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/orcamento/recursos/classificacoes	IDENTICO		false
+rota:GET:/v4/api/financeiro/orcamento/recursos/complementos	IDENTICO		false
+rota:GET:/v4/api/financeiro/orcamento/recursos/confere-vinculo	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/orcamento/relatorios/anexo-2-receita	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/orcamento/relatorios/anexo-3	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/orcamento/relatorios/cotas-despesa	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/orcamento/relatorios/meta-arrecadacao	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/orcamento/relatorios/meta-x-cotas	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/orcamento/relatorios/siconfi-recursos-2022	DIVERGE	difere em: texto	false
+rota:GET:/v4/api/financeiro/orcamento/tipos-detalhamento	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/abrangencia/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/area-resultado/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/areas-resultado/filtros	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/comissao	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/planejamento/configuracao	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/configuracao/salvar	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/planejamento/consulta/ods	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/criarPPA	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/criarVinculo	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/despesa/cronograma/buscar	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/planejamento/despesa/cronograma/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/despesa/detalhamento/buscar	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/despesa/detalhamento/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/fator-correcao/despesa	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/fator-correcao/index	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/fator-correcao/receita	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/identidade-organizacional	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/indicador-programa/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/iniciativa-vincular-objetivo/buscar	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/planejamento/iniciativa-vincular-objetivo/vincular	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/planejamento/iniciativa/filtros	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/iniciativa/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/ldo	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/loa	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/meta-objetivo/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/metas-iniciativa/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/objetivo-estrategico	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/objetivo-programa/filtros	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/objetivo-programa/saldo/iniciativas	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/objetivo-programa/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/objetivos-estrategicos/filtros	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/orcamento/gerar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/orgao-programa/filtros	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/orgao-programa/salvar	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/planejamento/origens	IDENTICO		false
+rota:GET:/v4/api/financeiro/planejamento/periodos	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/pib	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/planejamento/ppa	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/planejamento/programas-estrategico	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/programas-estrategico/filtros	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/programas-estrategico/saldo/iniciativas	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/programas-estrategico/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/programas-vincular-area/buscar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/programas-vincular-area/vincular	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/programas-vincular-objetivo/buscar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/programas-vincular-objetivo/vincular	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/projecao/despesa/atualizar/valor-base	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/projecao/despesa/atualizar/valor-exercicio	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/planejamento/projecao/despesa/buscar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/projecao/despesa/criar-detalhamento-novas-dotacoes	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/projecao/receita/atualizar/valor-base	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/projecao/receita/atualizar/valor-exercicio	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/planejamento/projecao/receita/buscar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/receita/cronograma/buscar	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/planejamento/receita/cronograma/salvar-metas	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/receita/previsao/buscar	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/receita/previsao/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/regionalizacao/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/acompanhamento-ppa-ldo	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/anexo-cinco	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/anexo-dois	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/anexo-oito	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/anexo-quatro	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/anexo-seis	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/anexo-sete	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/anexo-tres	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/anexo-um	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/anexos4320/anexo2	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/anexos4320/anexo3	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/anexos4320/orcamento	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/cotas-despesa	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/meta-arrecadacao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/meta-arrecadacao-plano-padrao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/meta-x-cotas	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/planejamento-por-recurso	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/por-elemento	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/previsao-rcl-outros-anexos	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/programa-estrategico	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/programa-gestao	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/projecao-despesa-agrupado	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/projecao-despesa-agrupado-sintetico	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/projecao-despesa-conferencia-recurso	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/projecao-receita	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/projecao-receita-recurso	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/relatorios/resumo-projecao-receita	IDENTICO		false
+rota:POST:/v4/api/financeiro/planejamento/status-planejamento/situacao	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/tesouraria/contas	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/tesouraria/contas-pendentes	IDENTICO		false
+rota:POST:/v4/api/financeiro/tesouraria/contatesouraria/alterar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/tesouraria/contatesouraria/buscar	IDENTICO		false
+rota:GET:/v4/api/financeiro/tesouraria/decendio/detalhamento	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/tesouraria/decendio/gerar-slips	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/tesouraria/decendio/lancamentos	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/tesouraria/decendio/receitas	IDENTICO		false
+rota:POST:/v4/api/financeiro/tesouraria/decendio/receitas	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/tesouraria/decendio/relatorio	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/financeiro/tesouraria/decendio/tipo-desdobramento	IDENTICO		false
+rota:POST:/v4/api/financeiro/tesouraria/decendio/tipo-desdobramento	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/tesouraria/processar	IDENTICO		false
+rota:POST:/v4/api/financeiro/tesouraria/relatorio/ExtratoContaBancaria	DIVERGE	difere em: json	false
+rota:POST:/v4/api/financeiro/tesouraria/slip/cobertura-recurso-extra/gerar	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/tesouraria/slip/cobertura-recurso-extra/preparados/empenho	DIVERGE	difere em: json	false
+rota:GET:/v4/api/financeiro/tesouraria/slip/cobertura-recurso-extra/preparados/planilhas	DIVERGE	difere em: json	false
+rota:POST:/v4/api/integracoes/efd-reinf/configuracao/get	IDENTICO		false
+rota:POST:/v4/api/integracoes/efd-reinf/configuracao/save	DIVERGE	difere em: json	false
+rota:GET:/v4/api/integracoes/efd-reinf/events/checkPeriodIsClosed	DIVERGE	difere em: json	false
+rota:GET:/v4/api/integracoes/efd-reinf/r4099responsavel/get	DIVERGE	difere em: json	false
+rota:GET:/v4/api/integracoes/efd-reinf/r4099responsavel/get-contribuinte	IDENTICO		false
+rota:POST:/v4/api/integracoes/efd-reinf/r4099responsavel/save	DIVERGE	difere em: json	false
+rota:GET:/v4/api/integracoes/efd-reinf/retencao/composicao-base-calculo	DIVERGE	difere em: json	false
+rota:GET:/v4/api/integracoes/efd-reinf/retencao/get-retencoes	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/integracoes/efd-reinf/retencao/save-retencao	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/integracoes/efd-reinf/retencao/tipo-servico-nota	IDENTICO		false
+rota:POST:/v4/api/integracoes/efd-reinf/unidaderesponsavel/get	IDENTICO		false
+rota:POST:/v4/api/integracoes/efd-reinf/unidaderesponsavel/save	DIVERGE	difere em: json	false
+rota:GET:/v4/api/patrimonial/contratos/acordo/buscar-configuracoes	IDENTICO		false
+rota:POST:/v4/api/patrimonial/contratos/consulta/acordos	IDENTICO		false
+rota:GET:/v4/api/patrimonial/contratos/consulta/buscar-descricao-origens	IDENTICO		false
+rota:POST:/v4/api/patrimonial/contratos/consulta/buscar-todos-acordos	IDENTICO		false
+rota:POST:/v4/api/patrimonial/contratos/enviar-evento-automatico	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/contratos/realizar-alteracoes	IDENTICO		false
+rota:POST:/v4/api/patrimonial/licitacoes/integracaocomprasbr/exportar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/licitacoes/itensBloqueados	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/patrimonial/licitacoes/licitacon/obras/detalhamento-caracteristicas	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/patrimonial/licitacoes/licitacon/obras/familias	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/patrimonial/licitacoes/licitacon/obras/sub-familias	DIVERGE	difere em: json	false
+rota:GET:/v4/api/patrimonial/licitacoes/registrosDePreco	IDENTICO		false
+rota:POST:/v4/api/patrimonial/material/cadastros/familias/alterar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/material/cadastros/familias/incluir	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/material/relatorios/controle-estoque	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/material/relatorios/rastreabilidade	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/material/relatorios/resumo-contabil-estoque	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/patrimonio/consulta/bem/buscar	IDENTICO		false
+rota:POST:/v4/api/patrimonial/patrimonio/etiquetas/imprimir	IDENTICO		false
+rota:POST:/v4/api/patrimonial/patrimonio/relatorio/transferencia-bens-aberto	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/patrimonial/pncp/ataRegistroPreco/buscar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/ataRegistroPreco/incluir	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/ataRegistroPreco/retificar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/alterarCompraEditalAviso	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/buscar-documentos	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/buscarAmparosLegais	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/buscarCompra	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/buscarCompras	IDENTICO		false
+rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/buscarEditais	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/buscarInstrumentoConvocatorio	IDENTICO		false
+rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/buscarLicitacao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/buscarModoDisputa	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/buscarSolicitacao	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/incluir-documento	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/incluirCompraEditalAviso	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/incluirRespostaItem	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/contratos/buscar-documentos	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/contratos/buscarContratos	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/contratos/incluirContrato	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/contratos/incluirDocumento	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/patrimonial/pncp/integracao/bloquear-unidade-requisitante	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/integracao/habilitar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/integracao/orgao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/integracao/verificaIntegracao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/buscar-elemento-despesa	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/buscar-itens	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/buscar-planos	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/buscar-unidades	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/buscarUnidades	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/editar-item	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/editar-plano	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/elaboracao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/incluir	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/incluir-item	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/relatorios/itens-plano	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/termos/buscar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/termos/documentos/buscar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/termos/documentos/incluir	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/termos/incluir	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/termos/retificar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/unidades/buscarEntidade	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/unidades/buscarUnidades	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/pncp/unidades/incluir	DIVERGE	difere em: json	false
+rota:GET:/v4/api/patrimonial/protocolo/atividades-execucao	IDENTICO		false
+rota:POST:/v4/api/patrimonial/protocolo/atividades-execucao/reordenar-vinculos	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/protocolo/atividades-execucao/vincular	DIVERGE	difere em: json	false
+rota:GET:/v4/api/patrimonial/protocolo/cgm	DIVERGE	difere em: json	false
+rota:GET:/v4/api/patrimonial/protocolo/cgm-cpf-cnpj	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/protocolo/documento	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/protocolo/documentos/atividades-executadas	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/protocolo/documentos/atribuir-permissao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/protocolo/documentos/buscar-por-identificador	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/patrimonial/protocolo/documentos/conferir	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/protocolo/documentos/conferir-em-lote	IDENTICO		false
+rota:POST:/v4/api/patrimonial/protocolo/documentos/substituir-permissao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/protocolo/documentos/usuario	IDENTICO		false
+rota:GET:/v4/api/patrimonial/protocolo/documentos/usuario/orgaos	IDENTICO		false
+rota:GET:/v4/api/patrimonial/protocolo/documentos/usuario/total	IDENTICO		false
+rota:GET:/v4/api/patrimonial/protocolo/endereco-localidade-cep	IDENTICO		false
+rota:POST:/v4/api/patrimonial/protocolo/pesquisa-geral-cgm	DIVERGE	difere em: json	false
+rota:GET:/v4/api/patrimonial/protocolo/processo/andamento-padrao/campos-dinamicos/resposta	DIVERGE	difere em: cabecalhos, json	false
+rota:POST:/v4/api/patrimonial/protocolo/processo/andamento-padrao/campos-dinamicos/resposta	DIVERGE	difere em: cabecalhos, json	false
+rota:POST:/v4/api/patrimonial/protocolo/processo/criarDespacho	DIVERGE	difere em: json	false
+rota:GET:/v4/api/patrimonial/protocolo/processo/departamentos-instituicao	IDENTICO		false
+rota:POST:/v4/api/patrimonial/protocolo/processo/getCgmByCpfCnpj	IDENTICO		false
+rota:POST:/v4/api/patrimonial/protocolo/processo/getMensagem	IDENTICO		false
+rota:POST:/v4/api/patrimonial/protocolo/processo/getprocesso	DIVERGE	difere em: json	false
+rota:GET:/v4/api/patrimonial/protocolo/processo/processo	IDENTICO		false
+rota:GET:/v4/api/patrimonial/protocolo/processo/processodocumento	IDENTICO		false
+rota:POST:/v4/api/patrimonial/protocolo/processo/processodocumento/documentosPorProcAndamInt	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/protocolo/processo/processodocumento/documentosPorProcesso	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/protocolo/processo/processodocumento/download	DIVERGE	difere em: json	false
+rota:GET:/v4/api/patrimonial/protocolo/processo/rotulos	IDENTICO		false
+rota:GET:/v4/api/patrimonial/protocolo/processo/search	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/protocolo/processo/sendMensagem	IDENTICO		false
+rota:POST:/v4/api/patrimonial/protocolo/processo/transferir	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/protocolo/processo/vincularDespachoMensagem	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/patrimonial/protocolo/rotulos-pesquisa-geral-cgm	IDENTICO		false
+rota:GET:/v4/api/patrimonial/protocolo/rua-cep	DIVERGE	difere em: json	false
+rota:GET:/v4/api/patrimonial/protocolo/rua-cep-municipio	DIVERGE	difere em: json	false
+rota:POST:/v4/api/patrimonial/protocolo/salvar-cgm	DIVERGE	difere em: json	false
+rota:GET:/v4/api/patrimonial/protocolo/verifica-cgm	IDENTICO		false
+rota:GET:/v4/api/recursos-humanos/e-social/exame-toxicologico/index	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/e-social/exame-toxicologico/store	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/e-social/index	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/ajudacusto/config-salvar	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/pessoal/ajudacusto/lancamento	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/ajudacusto/lancamento	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/pessoal/ajudacusto/lancamento/create	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/recursos-humanos/pessoal/ajudacusto/relatorio	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/contra-cheques/emitidos	IDENTICO		false
+rota:GET:/v4/api/recursos-humanos/pessoal/contra-cheques/liberacaoonline/getConfig	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/contra-cheques/liberacaoonline/saveConfig	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/fundeb/rhcalculofundeb/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/fundeb/rhcargosfundeb/find	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/fundeb/rhcargosfundeb/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/fundeb/rhparametrosfundeb/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/fundeb/rhparametrosfundeb/showAssentamentos	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/fundeb/rhparametrosfundeb/showCargos	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/fundeb/rhparametrosfundeb/showFuncoes	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/fundeb/rhparametrosfundeb/showLocais	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/fundeb/rhparametrosfundeb/showRubricaAbatimento	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/fundeb/rhprocessamentofundeb/salvar	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/comissao	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/comissao/config	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/jetom/comissao/config	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/comissao/config/show	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/jetom/comissao/config/update	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/comissao/funcao	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/jetom/comissao/funcao	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/comissao/funcao/show	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/jetom/comissao/funcao/update	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/comissao/getComissao	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/comissao/permissao	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/jetom/comissao/permissao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/jetom/comissao/permissao/update	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/jetom/comissao/save	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/comissao/servidor	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/jetom/comissao/servidor	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/comissao/servidor/show	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/recursos-humanos/pessoal/jetom/comissao/servidor/update	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/comissao/show	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/comissao/tiposessao	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/jetom/comissao/tiposessao	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/comissao/tiposessao/show	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/jetom/comissao/tiposessao/update	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/jetom/comissao/update	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/funcao	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/jetom/funcao	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/funcao/all	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/recursos-humanos/pessoal/jetom/funcao/alterar	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/funcao/find	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/funcao/show	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/sessao	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/jetom/sessao	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/tiposessao	IDENTICO		false
+rota:GET:/v4/api/recursos-humanos/pessoal/jetom/tiposessao/all	IDENTICO		false
+rota:GET:/v4/api/recursos-humanos/pessoal/lotacao/list	IDENTICO		false
+rota:GET:/v4/api/recursos-humanos/pessoal/lotacao/list-active	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/previdenciacomplementar/busca	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/previdenciacomplementar/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/relatorios/previdenciaencargostributarios/emitir	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/relatorios/tipoguiaprevidencia/emitir	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/rhcargo/list	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/rhdepend/list	IDENTICO		false
+rota:GET:/v4/api/recursos-humanos/pessoal/rhfuncao/list	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/rhfuncao/list	IDENTICO		false
+rota:GET:/v4/api/recursos-humanos/pessoal/rhfuncao/list-regime	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/rhlocaltrab/list	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/rhlota/list	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/rhpessoal/list	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/pessoal/rhrubricas/gerar-observacoes	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/pessoal/rhrubricas/list	IDENTICO		false
+rota:GET:/v4/api/recursos-humanos/pessoal/selecao/list	IDENTICO		false
+rota:GET:/v4/api/recursos-humanos/pessoal/tabelaprevidencia/list	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/assentamentos	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/assentconcedeconfig	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/assentform	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/assentperc	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/concessaocalculo	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/concessaocalculolog	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/rh/concessaodireitos/configuracao	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/configuracao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/getprocessamento	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/gravaconcessaoassent	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/gravarassentconcedeconfig	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/gravarassentform	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/gravarassentperc	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/gravarconfiguracao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/stopsprocessamento	DIVERGE	difere em: json	false
+rota:POST:/v4/api/recursos-humanos/rh/relatorios/certidaotempocontribuicao/gerar	DIVERGE	difere em: json	false
+rota:GET:/v4/api/recursos-humanos/rh/relatorios/configassentperiodo/getAssentamentos	IDENTICO		false
+rota:GET:/v4/api/recursos-humanos/rh/relatorios/configassentperiodo/getConfig	IDENTICO		false
+rota:POST:/v4/api/recursos-humanos/rh/relatorios/configassentperiodo/saveConfig	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/recursos-humanos/rh/tipoasse/list	IDENTICO		false
+rota:POST:/v4/api/saude/ambulatorial/cadastro/unidades-encaminhadoras/save	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/ambulatorial/cadastro/unidades-origem/save	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/ambulatorial/cgs/find-or-create	DIVERGE	difere em: json	false
+rota:GET:/v4/api/saude/ambulatorial/cid	IDENTICO		false
+rota:GET:/v4/api/saude/ambulatorial/consulta/classificacoesderisco	IDENTICO		false
+rota:GET:/v4/api/saude/ambulatorial/consulta/especialidadeprofissionais/ativas	DIVERGE	difere em: json	false
+rota:GET:/v4/api/saude/ambulatorial/consulta/microarea	IDENTICO		false
+rota:GET:/v4/api/saude/ambulatorial/consulta/motivosdeatendimento	IDENTICO		false
+rota:GET:/v4/api/saude/ambulatorial/consulta/problemas	IDENTICO		false
+rota:GET:/v4/api/saude/ambulatorial/consulta/setoresambulatoriais	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/ambulatorial/consulta/statuspaciente	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/ambulatorial/consulta/statuspaciente/buscapacienteprontuario	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/ambulatorial/consulta/unidades-encaminhadoras	IDENTICO		false
+rota:POST:/v4/api/saude/ambulatorial/consulta/unidades-encaminhadoras/unidade	IDENTICO		false
+rota:POST:/v4/api/saude/ambulatorial/consulta/unidades-origem	IDENTICO		false
+rota:POST:/v4/api/saude/ambulatorial/consulta/unidades-origem/unidade	IDENTICO		false
+rota:GET:/v4/api/saude/ambulatorial/parametros	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/saude/ambulatorial/procedimento/acompanhamento-acs/save	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/ambulatorial/procedimento/problemaspaciente/salvar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/ambulatorial/procedimento/unificacao-cgs/detalhar	IDENTICO		false
+rota:POST:/v4/api/saude/ambulatorial/procedimento/unificacao-cgs/listar-cgs	IDENTICO		false
+rota:POST:/v4/api/saude/ambulatorial/procedimento/unificacao-cgs/listar-unificacoes	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/ambulatorial/procedimento/unificacao-cgs/salvar	IDENTICO		false
+rota:POST:/v4/api/saude/ambulatorial/relatorio/acompanhamento-acs	IDENTICO		false
+rota:GET:/v4/api/saude/esf/controle-vacinas/imunobiologicos	IDENTICO		false
+rota:POST:/v4/api/saude/esf/equipes/unidades-com-equipe	IDENTICO		false
+rota:POST:/v4/api/saude/esf/relatorio/condicoes-saude	IDENTICO		false
+rota:POST:/v4/api/saude/esf/relatorio/controle-vacinas	IDENTICO		false
+rota:POST:/v4/api/saude/esf/relatorio/indicador-desempenho	IDENTICO		false
+rota:POST:/v4/api/saude/farmacia/cadastro/demanda-reprimida/save	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/farmacia/consulta/bnafar/inconsistencias	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/saude/farmacia/consulta/bnafar/protocolo	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/farmacia/consulta/medicamento/estoque	IDENTICO		false
+rota:POST:/v4/api/saude/farmacia/procedimento/atualizar/paciente/cgs-cpf	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/farmacia/procedimento/bnafar/consistir	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/farmacia/procedimento/bnafar/exportar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/farmacia/procedimento/bnafar/salvar-movimentacao	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/saude/farmacia/procedimento/bnafar/validar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/farmacia/relatorio/bnafar/protocolo	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/farmacia/relatorio/demanda-reprimida	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/laboratorio/cadastro/grupos-liberacao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/laboratorio/cadastro/grupos-liberacao/novo-exame	DIVERGE	difere em: json	false
+rota:POST:/v4/api/saude/laboratorio/triagem-laboratorial/buscar	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/saude/laboratorio/triagem-laboratorial/buscar-requisicoes	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/saude/laboratorio/triagem-laboratorial/exportar-pendencias	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/saude/tfd/relatorio/viagens-por-motorista	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/arrecadacao/controle-parcelamentos-vencidos/acoes	IDENTICO		false
+rota:GET:/v4/api/tributario/arrecadacao/controle-parcelamentos-vencidos/agendamento	IDENTICO		false
+rota:GET:/v4/api/tributario/arrecadacao/data-lancamento-debito/busca-cgm	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/arrecadacao/data-lancamento-debito/busca-inscricao-municipal	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/arrecadacao/data-lancamento-debito/busca-matricula	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/arrecadacao/data-lancamento-debito/incluir-registro	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/arrecadacao/data-lancamento-debito/labels	IDENTICO		false
+rota:GET:/v4/api/tributario/arrecadacao/grupos-debito/buscar	IDENTICO		false
+rota:GET:/v4/api/tributario/arrecadacao/grupos-debito/rotulos	IDENTICO		false
+rota:POST:/v4/api/tributario/arrecadacao/grupotaxas/adicionar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/arrecadacao/grupotaxas/buscar	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/arrecadacao/grupotaxas/rotulos	IDENTICO		false
+rota:POST:/v4/api/tributario/arrecadacao/ordenacoes-cgf/adicionar	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/arrecadacao/ordenacoes-cgf/buscar	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/arrecadacao/pix/gerar	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/tributario/arrecadacao/procedimentos/getprocessamentocancelamentoparcel	IDENTICO		false
+rota:POST:/v4/api/tributario/arrecadacao/regra-emissao/salvar	IDENTICO		false
+rota:POST:/v4/api/tributario/arrecadacao/tef/alterar-operacao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/arrecadacao/tef/confirmar-operacao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/arrecadacao/tef/incluir-operacao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/arrecadacao/tef/operacoes-pendentes	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/arrecadacao/tef/relatorio-pendentes	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/arrecadacao/tipo-debito/salvar	IDENTICO		false
+rota:GET:/v4/api/tributario/arrecadacao/tipos-ordenacao-cgf/buscar	IDENTICO		false
+rota:GET:/v4/api/tributario/arrecadacao/tipos-ordenacao-cgf/rotulos	IDENTICO		false
+rota:GET:/v4/api/tributario/cadastro/atividade	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/cadastro/bairro-base-cliente	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/cadastro/bairros	IDENTICO		false
+rota:GET:/v4/api/tributario/cadastro/buscar-condominios	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/tributario/cadastro/buscar-imoveis	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/cadastro/buscar-labels-imoveis	IDENTICO		false
+rota:GET:/v4/api/tributario/cadastro/buscar-logradouro	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/tributario/cadastro/buscar-loteamento	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/tributario/cadastro/cidades	IDENTICO		false
+rota:GET:/v4/api/tributario/cadastro/configuracao/listar	IDENTICO		false
+rota:POST:/v4/api/tributario/cadastro/configuracao/salvar	DIVERGE	difere em: status, json	false
+rota:POST:/v4/api/tributario/cadastro/construcao/lista-principal	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/cadastro/dados-matricula	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/cadastro/endereco-base-cliente	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/cadastro/endereco-por-cep	IDENTICO		false
+rota:GET:/v4/api/tributario/cadastro/escritorios-contabeis	IDENTICO		false
+rota:GET:/v4/api/tributario/cadastro/estados	IDENTICO		false
+rota:POST:/v4/api/tributario/cadastro/get-macrozonas	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/cadastro/get-macrozonas-by-id	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/cadastro/get-zonas	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/cadastro/localidade-rural	IDENTICO		false
+rota:GET:/v4/api/tributario/cadastro/logradouros	IDENTICO		false
+rota:POST:/v4/api/tributario/cadastro/next-id-macrozona	DIVERGE	difere em: cabecalhos	false
+rota:POST:/v4/api/tributario/cadastro/next-id-zona	DIVERGE	difere em: cabecalhos	false
+rota:GET:/v4/api/tributario/cadastro/paises	IDENTICO		false
+rota:POST:/v4/api/tributario/cadastro/save-macrozona	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/cadastro/save-zona	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/cadastro/setor-registro-imoveis	IDENTICO		false
+rota:POST:/v4/api/tributario/cadastro/update-macrozona	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/cadastro/update-zona	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/cadastro/zonas	IDENTICO		false
+rota:GET:/v4/api/tributario/caixa/vinculoreceitaprocedencia	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/caixa/vinculoreceitaprocedencia	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/cemiterio/parametros/busca-parametros	IDENTICO		false
+rota:POST:/v4/api/tributario/diversos/pesquisa-procedencias	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/diversos/rotulos-procedencia	IDENTICO		false
+rota:GET:/v4/api/tributario/divida-ativa/lancamento-historico/dividas	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/divida-ativa/lancamento-historico/dividas	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/divida-ativa/lancamento-historico/dividas-exercicios	IDENTICO		false
+rota:GET:/v4/api/tributario/divida-ativa/lancamento-historico/selecionar-todas-dividas	IDENTICO		false
+rota:GET:/v4/api/tributario/fiscalizacao/vistoria/demostraivo-calculo	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/fiscalizacao/vistoria/exercicios-calculados	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/fiscalizacao/vistoria/tipos-vistorias-calculados	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/issqn/alvaraeventos/alvaraevento	IDENTICO		false
+rota:POST:/v4/api/tributario/issqn/alvaraeventos/alvaraevento	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/issqn/alvaraeventos/alvaraevento/getAlvaraEvento	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/issqn/alvaraeventos/alvaraevento/show	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/issqn/alvaraeventos/alvaraevento/update	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/issqn/alvaraeventos/mensagempadrao	IDENTICO		false
+rota:GET:/v4/api/tributario/issqn/alvaraeventos/ordemservico	IDENTICO		false
+rota:POST:/v4/api/tributario/issqn/alvaraeventos/ordemservico	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/issqn/alvaraeventos/ordemservico/getOrdemServico	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/issqn/alvaraeventos/ordemservico/show	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/issqn/alvaraeventos/ordemservico/update	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/issqn/buscar-historico-inscricoes	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/issqn/buscar-inscricoes	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/issqn/buscar-iscr-salao-parceiro	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/issqn/buscar-labels-inscricoes	IDENTICO		false
+rota:POST:/v4/api/tributario/issqn/buscar-parceiro	IDENTICO		false
+rota:GET:/v4/api/tributario/issqn/buscar-setor-fiscal	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/tributario/issqn/get-all	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/issqn/get-atividades-salao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/issqn/get-inscr-dialog	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/issqn/get-parceiro	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/issqn/get-salao-parceiro	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/issqn/redesim/dados-estabelecimento	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/tributario/issqn/redesim/enviar-resposta	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/tributario/issqn/redesim/eventos	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/tributario/issqn/redesim/inclusao-inscricao	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/tributario/issqn/redesim/inscricoes-cgm	IDENTICO		false
+rota:POST:/v4/api/tributario/issqn/redesim/relatorio-inscricoes	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/api/tributario/issqn/save-atividades-salao	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/issqn/save-salao-parceiro	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/issqn/simples-nacional/busca-arquivo	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/issqn/simples-nacional/busca-arquivos	IDENTICO		false
+rota:GET:/v4/api/tributario/issqn/simples-nacional/buscar-parametros-atualizacoes	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/issqn/simples-nacional/definir-parametros-atualizacoes	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/issqn/update-parceiro	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/issqn/update-salao	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/issqn/veiculos/condutorauxiliar	IDENTICO		false
+rota:POST:/v4/api/tributario/issqn/veiculos/condutorauxiliar	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/issqn/veiculos/condutorauxiliar/show	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/issqn/veiculos/condutorauxiliar/update	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/issqn/veiculos/veiculo	IDENTICO		false
+rota:POST:/v4/api/tributario/issqn/veiculos/veiculo	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/issqn/veiculos/veiculo/getVeiculo	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/issqn/veiculos/veiculo/show	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/issqn/veiculos/veiculo/update	DIVERGE	difere em: json	false
+rota:POST:/v4/api/tributario/itbi/autenticacao	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/itbi/benfeitoria/especie	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/itbi/benfeitoria/padrao-construtivo	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/api/tributario/itbi/benfeitoria/tipo	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/itbi/benfeitorias	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/itbi/cartorios	IDENTICO		false
+rota:POST:/v4/api/tributario/itbi/emissao	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/itbi/forma-pagamento-tipo-transacao	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/itbi/rural/caracter	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/itbi/situacao	IDENTICO		false
+rota:GET:/v4/api/tributario/itbi/taxas-itbi	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/itbi/tipo-transacao	IDENTICO		false
+rota:GET:/v4/api/tributario/itbi/tipos	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/itbi/transmitente-principal	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/juridico/anulacaocda/getprocessamento	IDENTICO		false
+rota:POST:/v4/api/tributario/juridico/anulacaocda/pesquisar	IDENTICO		false
+rota:POST:/v4/api/tributario/juridico/inclusaoiniciallista/gethistorico	IDENTICO		false
+rota:GET:/v4/api/tributario/juridico/inclusaoiniciallista/getprocessamento	IDENTICO		false
+rota:POST:/v4/api/tributario/juridico/inclusaoiniciallista/pesquisar	IDENTICO		false
+rota:POST:/v4/api/tributario/notificacoes/lista/getlista	DIVERGE	difere em: json	false
+rota:GET:/v4/api/tributario/notificacoes/lista/rotulos	IDENTICO		false
+rota:POST:/v4/api/tributario/notificacoes/lista/verificalista	IDENTICO		false
+rota:POST:/v4/api/tributario/notificacoes/lista/verificapacelamento	IDENTICO		false
+rota:POST:/v4/api/tributario/notificacoes/lista/verificatipocda	IDENTICO		false
+rota:POST:/v4/api/tributario/notificacoes/lista/verificatodoscda	IDENTICO		false
+rota:POST:/v4/api/tributario/notificacoes/lista/verificatodosparcelamentos	IDENTICO		false
+rota:GET:/v4/broadcasting/auth	DIVERGE	difere em: cabecalhos	false
+rota:POST:/v4/login	DIVERGE	difere em: json	false
+rota:GET:/v4/oauth/authorize	DIVERGE	difere em: cabecalhos, json	false
+rota:POST:/v4/oauth/authorize	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/oauth/clients	DIVERGE	difere em: status, json	false
+rota:POST:/v4/oauth/clients	DIVERGE	difere em: status, json	false
+rota:GET:/v4/oauth/personal-access-tokens	DIVERGE	difere em: status, json	false
+rota:POST:/v4/oauth/personal-access-tokens	DIVERGE	difere em: status, json	false
+rota:GET:/v4/oauth/scopes	DIVERGE	difere em: status, json	false
+rota:POST:/v4/oauth/token	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:POST:/v4/oauth/token/refresh	INCONCLUSIVO	HTTP 500 nos dois lados: o caso nao foi exercitado	false
+rota:GET:/v4/oauth/tokens	DIVERGE	difere em: status, json	false
+rota:POST:/v4/unblock	DIVERGE	difere em: json	false
+rota:GET:/web/configuracao/favoritos	IDENTICO		false
+rota:GET:/web/configuracao/jobs	IDENTICO		false
+rota:GET:/web/configuracao/relatorios/gerador	IDENTICO		false
+rota:GET:/web/educacao/escola/cadastros/bases-curriculares	IDENTICO		false
+rota:GET:/web/educacao/escola/procedimentos/diario-classe/acompanhamento-alunos-pcd	IDENTICO		false
+rota:GET:/web/educacao/escola/procedimentos/diario-classe/atualizador-aulas-dadas	IDENTICO		false
+rota:GET:/web/educacao/escola/procedimentos/diario-classe/registro-aula	IDENTICO		false
+rota:GET:/web/educacao/escola/relatorios/alunos/atestado-frequencia	IDENTICO		false
+rota:GET:/web/educacao/escola/relatorios/alunos/ficha-individual-aluno	IDENTICO		false
+rota:GET:/web/educacao/escola/relatorios/alunos/ficha-matricula	IDENTICO		false
+rota:GET:/web/educacao/escola/relatorios/alunos/historico-escolar	IDENTICO		false
+rota:GET:/web/educacao/escola/relatorios/recursos-humanos/atividades	IDENTICO		false
+rota:GET:/web/educacao/matricula-online/cadastros/ciclos	IDENTICO		false
+rota:GET:/web/educacao/matricula-online/cadastros/fases	IDENTICO		false
+rota:GET:/web/educacao/matricula-online/cadastros/inscricao	IDENTICO		false
+rota:GET:/web/educacao/matricula-online/configuracao/campos-opcionais	IDENTICO		false
+rota:GET:/web/educacao/matricula-online/configuracao/cores-personalizadas	IDENTICO		false
+rota:GET:/web/educacao/matricula-online/configuracao/documentos	IDENTICO		false
+rota:GET:/web/educacao/matricula-online/configuracao/duvidas-frequentes	IDENTICO		false
+rota:GET:/web/educacao/matricula-online/configuracao/imagens-personalizadas	IDENTICO		false
+rota:GET:/web/educacao/matricula-online/configuracao/mensagens-personalizadas	IDENTICO		false
+rota:GET:/web/educacao/matricula-online/configuracao/noticias	IDENTICO		false
+rota:GET:/web/educacao/matricula-online/configuracao/parametros	IDENTICO		false
+rota:GET:/web/educacao/matricula-online/configuracao/parametros-envio-notificacoes	IDENTICO		false
+rota:GET:/web/educacao/matricula-online/relatorios/demanda-reprimida	IDENTICO		false
+rota:GET:/web/educacao/matricula-online/relatorios/geral-inscricoes	IDENTICO		false
+rota:GET:/web/educacao/matricula-online/relatorios/previsao-vagas-parciais	IDENTICO		false
+rota:GET:/web/educacao/secretaria/cadastros/composicao-curricular/crud	IDENTICO		false
+rota:GET:/web/educacao/secretaria/cadastros/cursos/crud	IDENTICO		false
+rota:GET:/web/educacao/secretaria/cadastros/tabelas/recursos-utilizados-aee	IDENTICO		false
+rota:GET:/web/educacao/secretaria/cadastros/tipos-instrumentos-avaliativos/crud	IDENTICO		false
+rota:GET:/web/educacao/secretaria/procedimentos/acompanhamento-alunos-pcd	IDENTICO		false
+rota:GET:/web/educacao/secretaria/relatorios/alunos/alunos-estrangeiros	IDENTICO		false
+rota:GET:/web/educacao/secretaria/relatorios/turmas/boletim-desempenho-pcd	IDENTICO		false
+rota:GET:/web/educacao/secretaria/relatorios/turmas/emissao-atas	IDENTICO		false
+rota:GET:/web/educacao/transporte-escolar/relatorios/emissao-carteira	IDENTICO		false
+rota:GET:/web/financeiro/contabilidade/conta-corrente/cadastro/por-recurso	IDENTICO		false
+rota:GET:/web/financeiro/contabilidade/conta-corrente/implantacao/ddr	IDENTICO		false
+rota:GET:/web/financeiro/contabilidade/deliberacao/285/modelo-5	IDENTICO		false
+rota:GET:/web/financeiro/contabilidade/msc/emissao	IDENTICO		false
+rota:GET:/web/financeiro/contabilidade/plano-contas/mapeamento/vinculo-automatico	IDENTICO		false
+rota:GET:/web/financeiro/contabilidade/procedimento/lancamento/manual	IDENTICO		false
+rota:GET:/web/financeiro/contabilidade/procedimento/mapeamento-empenho-rp-conta	IDENTICO		false
+rota:GET:/web/financeiro/contabilidade/procedimento/mapeamento-empenho-rp-manual	IDENTICO		false
+rota:GET:/web/financeiro/contabilidade/procedimento/rotinas-mensais/apropriacao/decimo-ferias/apropriar	IDENTICO		false
+rota:GET:/web/financeiro/contabilidade/procedimento/rotinas-mensais/apropriacao/decimo-ferias/estornar	IDENTICO		false
+rota:GET:/web/financeiro/contabilidade/relatorios/balancetes/informacao-complementar	IDENTICO		false
+rota:GET:/web/financeiro/contabilidade/relatorios/balancetes/receita/recurso	IDENTICO		false
+rota:GET:/web/financeiro/contabilidade/relatorios/balancetes/verificacao	IDENTICO		false
+rota:GET:/web/financeiro/contabilidade/relatorios/conferencia/superavit-por-recurso	IDENTICO		false
+rota:GET:/web/financeiro/contabilidade/tce/rj/sigfis/unidadegestora	IDENTICO		false
+rota:GET:/web/financeiro/orcamento/relatorios/recursos/confere-vinculo	IDENTICO		false
+rota:GET:/web/financeiro/tesouraria/decendio/gerar-slips	IDENTICO		false
+rota:GET:/web/financeiro/tesouraria/decendio/percentuais	IDENTICO		false
+rota:GET:/web/financeiro/tesouraria/decendio/receita	IDENTICO		false
+rota:GET:/web/financeiro/tesouraria/decendio/receita-por-desdobramento	IDENTICO		false
+rota:GET:/web/financeiro/tesouraria/decendio/relatorio	IDENTICO		false
+rota:GET:/web/financeiro/tesouraria/slip/gerar/cobertura-recurso-extra	IDENTICO		false
+rota:GET:/web/integracoes/efd-reinf/retencao/dadosrespR4099	IDENTICO		false
+rota:GET:/web/integracoes/efd-reinf/retencao/manutencaoR4010	IDENTICO		false
+rota:GET:/web/integracoes/efd-reinf/retencao/manutencaoR4020	IDENTICO		false
+rota:GET:/web/integracoes/efd-reinf/retencao/manutencaoR4040	IDENTICO		false
+rota:GET:/web/patrimonial/contratos/alterar-dotacao	IDENTICO		false
+rota:GET:/web/patrimonial/contratos/mensageria-acordos-config	IDENTICO		false
+rota:GET:/web/patrimonial/licitacoes/licitacon/obras/incluir	IDENTICO		false
+rota:GET:/web/patrimonial/licitacoes/licitacon/parametros	IDENTICO		false
+rota:GET:/web/patrimonial/material/procedimentos/implantacao-saldo-planilha	IDENTICO		false
+rota:GET:/web/patrimonial/pncp/cadastros/documento-licitacao	IDENTICO		false
+rota:GET:/web/patrimonial/pncp/cadastros/orgao	IDENTICO		false
+rota:GET:/web/patrimonial/pncp/procedimentos/contratacao-edital-aviso/exclusao-documento	IDENTICO		false
+rota:GET:/web/patrimonial/pncp/procedimentos/contrato/exclusao-contrato	IDENTICO		false
+rota:GET:/web/patrimonial/protocolo/capa-preview	IDENTICO		false
+rota:GET:/web/recursos-humanos/esocial/exame-toxicologico-motorista-profissional	IDENTICO		false
+rota:GET:/web/recursos-humanos/esocial/informacoes/complementares/eventos-periodicos	IDENTICO		false
+rota:GET:/web/recursos-humanos/pessoal/ajuda-custo/configuracao	IDENTICO		false
+rota:GET:/web/recursos-humanos/pessoal/ajuda-custo/lancamento	IDENTICO		false
+rota:GET:/web/recursos-humanos/pessoal/ajuda-custo/relatorio	IDENTICO		false
+rota:GET:/web/recursos-humanos/pessoal/financeiro/previdencia	IDENTICO		false
+rota:GET:/web/recursos-humanos/pessoal/historico-rubrica	IDENTICO		false
+rota:GET:/web/recursos-humanos/pessoal/previdencia_complementar_servidor	IDENTICO		false
+rota:GET:/web/recursos-humanos/pessoal/procedimentos/fundeb	IDENTICO		false
+rota:GET:/web/recursos-humanos/pessoal/procedimentos/fundeb-processamento	IDENTICO		false
+rota:GET:/web/recursos-humanos/pessoal/relatorios/tipo_guia_previdencia	IDENTICO		false
+rota:GET:/web/recursos-humanos/pessoal/rotinas_mensais/liberacao_contracheque_online	IDENTICO		false
+rota:GET:/web/recursos-humanos/rh/relatorios/assentamento-por-periodo/configuracao	IDENTICO		false
+rota:GET:/web/recursos-humanos/rh/relatorios/certidao_tempo_contribuicao	IDENTICO		false
+rota:GET:/web/saude/ambulatorial/cadastros/unidade-encaminhadora	IDENTICO		false
+rota:GET:/web/saude/ambulatorial/cadastros/unidade-origem	IDENTICO		false
+rota:GET:/web/saude/ambulatorial/consultas/consulta-cgs-unificado	IDENTICO		false
+rota:GET:/web/saude/ambulatorial/consultas/status-paciente	IDENTICO		false
+rota:GET:/web/saude/ambulatorial/procedimentos/unificacao-cgs	IDENTICO		false
+rota:GET:/web/saude/laboratorio/cadastros/grupos-liberacao	IDENTICO		false
+rota:GET:/web/tributario/arrecadacao/cadastros/grupo-de-taxas	IDENTICO		false
+rota:GET:/web/tributario/arrecadacao/data-de-lancamento	IDENTICO		false
+rota:GET:/web/tributario/arrecadacao/parametros/config-ordenacao-cgf	IDENTICO		false
+rota:GET:/web/tributario/arrecadacao/procedimentos/cancelparcelista	IDENTICO		false
+rota:GET:/web/tributario/cadastro/procedimentos/zoneamento/alteracao_macrozonas	IDENTICO		false
+rota:GET:/web/tributario/cadastro/procedimentos/zoneamento/alteracao_zonas	IDENTICO		false
+rota:GET:/web/tributario/cadastro/procedimentos/zoneamento/cadastro_macrozonas	IDENTICO		false
+rota:GET:/web/tributario/cadastro/procedimentos/zoneamento/cadastro_zonas	IDENTICO		false
+rota:GET:/web/tributario/cemiterio/procedimentos/parametros	IDENTICO		false
+rota:GET:/web/tributario/divida-ativa/lancamento-historico	IDENTICO		false
+rota:GET:/web/tributario/issqn/cadastros/salao-parceiro/alterar-salao-parceiro	IDENTICO		false
+rota:GET:/web/tributario/issqn/cadastros/salao-parceiro/inclusao-deducao-salao	IDENTICO		false
+rota:GET:/web/tributario/issqn/cadastros/salao-parceiro/inclusao-salao-parceiro	IDENTICO		false
+rota:GET:/web/tributario/issqn/procedimentos/empresas-optantes-do-simples/atualizacao-de-cadastros	IDENTICO		false
+rota:GET:/web/tributario/issqn/procedimentos/simples-nacional/novos-estabelecimentos	IDENTICO		false
+rota:GET:/web/tributario/notificacoes/lista	IDENTICO		false
+rota:POST:/api/v1/auth/login	IDENTICO		false
+rota:GET:/api/v1/matriculaonline/emissaoProtocolo	IDENTICO		false
+rota:POST:/api/v1/matriculaonline/inscricao	IDENTICO		false
+rota:GET:/api/v1/protocolo/cgm	IDENTICO		false
+rota:POST:/api/v1/tributario/recibo	IDENTICO		false
