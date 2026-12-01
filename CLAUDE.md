@@ -235,6 +235,7 @@ Registro (o que antes ficava todo aqui), em `docs/registro/`:
 | `area-saude.md` | Saúde (**concluída**, branch `6saude-migrado`): módulos, prefixos, divisão em 7 lotes e as decisões do usuário |
 | `area-configuracao.md` | Configuração (**concluída**, branch `7configuracao-migrado`): prefixos, divisão em 3 lotes e as decisões do usuário |
 | `dbagata.md` | biblioteca Agata (issue #31): o que o núcleo já tinha portado, as 8 correções com a forma do 7.4, prova com dados cobrindo o motor (`.agt`, modelo OpenOffice, conversão para PDF; `scratchpad/agata_pdf.py`), 75/75 telas idênticas e roteadas, o que ficou de fora |
+| `issue84-phpexcel-rh.md` | issue #84: `PHPExcel.phar` portado sobre esta base (19 `{}`→`[]`, `implode`, construtor `PclZip`; o `break` do `Functions.php` mantido porque o 7.4 também o recusa), defeito do 7.4 (o Excel5 nunca salva), as 2 telas que variam sozinhas (sf-dump, `$_SERVER`) e o roteamento das 3 |
 | `dimensionamento.md` | dimensionamento das áreas restantes (13/10, 18/10, 22/10, 29/10, 30/10, 01/11 e 03/11) |
 | `trabalho-relacionado.md` | monografia do TCC de referência, análise dos commits e a comparação medida sobre o mesmo universo |
 | `catalogo-e-metodo.md` | `while read`, `modification()`, LSP e `=& new`, `php -l` na base inteira, experimento do Rector, cobertura dos caminhos de escrita (níveis 1–3), decisões de porte, bugs latentes |

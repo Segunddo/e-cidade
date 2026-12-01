@@ -3416,3 +3416,6 @@ cad2_loteam002.php
 con2_contasrecdesp002.php
 div2_resumogeraldivida002.php
 orc2_desppessoal002.php
+pes4_geracaoarquivorefeisul.rpc.php
+lic1_trocpcorcamtroca001.php
+pes2_osocontramatricial002.php
