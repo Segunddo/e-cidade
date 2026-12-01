@@ -34470,6 +34470,37 @@
       "quem": "Thiago432544"
     }
   },
-  "reivindicacoes": {},
+  "reivindicacoes": {
+    "ecidade/app/Auth/AccessTokenComDatasInteiras.php": {
+      "desde": "2026-12-01T16:04:25Z",
+      "expira": "2026-12-01T20:04:25Z",
+      "motivo": "Proposta isolada CORS e Passport 13, complemento PHP8-38/39 para revisao; nao altera PR87",
+      "quem": "PedroMaxDEV"
+    },
+    "ecidade/app/Auth/SegredoClienteTextoPuro.php": {
+      "desde": "2026-12-01T16:04:24Z",
+      "expira": "2026-12-01T20:04:24Z",
+      "motivo": "Proposta isolada CORS e Passport 13, complemento PHP8-38/39 para revisao; nao altera PR87",
+      "quem": "PedroMaxDEV"
+    },
+    "ecidade/app/Http/Middleware/CorsMiddleware.php": {
+      "desde": "2026-12-01T16:04:24Z",
+      "expira": "2026-12-01T20:04:24Z",
+      "motivo": "Proposta isolada CORS e Passport 13, complemento PHP8-38/39 para revisao; nao altera PR87",
+      "quem": "PedroMaxDEV"
+    },
+    "ecidade/app/Providers/Passport13CompatibilityServiceProvider.php": {
+      "desde": "2026-12-01T16:04:24Z",
+      "expira": "2026-12-01T20:04:24Z",
+      "motivo": "Proposta isolada CORS e Passport 13, complemento PHP8-38/39 para revisao; nao altera PR87",
+      "quem": "PedroMaxDEV"
+    },
+    "ecidade/configuration/app.php": {
+      "desde": "2026-12-01T16:04:24Z",
+      "expira": "2026-12-01T20:04:24Z",
+      "motivo": "Proposta isolada CORS e Passport 13, complemento PHP8-38/39 para revisao; nao altera PR87",
+      "quem": "PedroMaxDEV"
+    }
+  },
   "versao": 1
 }
