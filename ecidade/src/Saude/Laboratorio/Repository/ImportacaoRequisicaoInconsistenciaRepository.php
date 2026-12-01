@@ -39,11 +39,11 @@ class ImportacaoRequisicaoInconsistenciaRepository
         $sql = $this->dao->sql_query_file($id, implode(', ', $columns));
         $postgresObject = db_query($sql);
 
-        if (pg_num_rows($postgresObject) === 0) {
+        if (($postgresObject ? pg_num_rows($postgresObject) : null) === 0) {
             throw new Exception('Não foi possível encontrar as Inconsistências.');
         }
 
-        $rs = pg_fetch_assoc($postgresObject);
+        $rs = ($postgresObject ? pg_fetch_assoc($postgresObject) : null);
 
         return ImportacaoRequisicaoInconsistencia::fromState($rs);
     }
@@ -114,12 +114,12 @@ class ImportacaoRequisicaoInconsistenciaRepository
         $sql = $this->dao->sql_query(null, '*', null, implode(' AND ', $this->scopes));
         $postgresObject = db_query($sql);
 
-        if (pg_num_rows($postgresObject) === 0) {
+        if (($postgresObject ? pg_num_rows($postgresObject) : null) === 0) {
             throw new Exception('Não foi possível buscar as Inconsistências.');
         }
 
         $inconsistencias = array();
-        while ($inconsistencia = pg_fetch_assoc($postgresObject)) {
+        while ($inconsistencia = ($postgresObject ? pg_fetch_assoc($postgresObject) : null)) {
             $inconsistencias[] = $inconsistencia;
         }
 
@@ -137,7 +137,7 @@ class ImportacaoRequisicaoInconsistenciaRepository
         $sql = $this->dao->sql_query_file_inconsistencia_laboratorio_setor($idLaboratorio, $idSetor);
         $postgresObject = db_query($sql);
 
-        if (pg_num_rows($postgresObject) === 0) {
+        if (($postgresObject ? pg_num_rows($postgresObject) : null) === 0) {
             $messageSetor = '';
             if (!empty($idSetor)) {
                 $messageSetor = ' Setor '. $idSetor;
@@ -150,7 +150,7 @@ class ImportacaoRequisicaoInconsistenciaRepository
         }
 
         $inconsistencias = array();
-        while ($inconsistencia = pg_fetch_assoc($postgresObject)) {
+        while ($inconsistencia = ($postgresObject ? pg_fetch_assoc($postgresObject) : null)) {
             $inconsistencias[] = $inconsistencia;
         }
 

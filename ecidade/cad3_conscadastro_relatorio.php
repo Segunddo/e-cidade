@@ -40,7 +40,7 @@ $pdf = new PDF();
 $pdf->Open();
 $pdf->AliasNbPages();
 $pdf->AddPage();
-for ($totalRegistos=0;$totalRegistos<sizeof($parametro);$totalRegistos++){
+for ($totalRegistos=0;$totalRegistos<(is_array($parametro) || $parametro instanceof \Countable ? sizeof($parametro) : ($parametro === null ? 0 : 1));$totalRegistos++){
   if($parametro[$totalRegistos]!=""){
   // $parametro recebe cod_matricula
 $sql = "

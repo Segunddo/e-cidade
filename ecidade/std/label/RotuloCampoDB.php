@@ -34,6 +34,7 @@ class RotuloCampoDB {
     //#99#//"LS"+ nome do campo -> Variavel para colocar como label de campo sem as tags STRONG
 
     $sCampoTrim = trim($campo);
+    try {
     $result = pg_exec("select c.descricao,
                               c.rotulo,
                               c.nomecam,
@@ -47,7 +48,14 @@ class RotuloCampoDB {
                               c.rotulorel
                          from db_syscampo c
                         where c.nomecam = '${sCampoTrim}'");
-    $numrows = pg_numrows($result);
+    } catch (\Error $e) {
+        // 8.x: sem conexao aberta, pg_exec() lanca Error; o 7.4 avisava e devolvia false
+        if (get_class($e) != 'Error') {
+            throw $e;
+        }
+        $result = false;
+    }
+    $numrows = ($result ? pg_numrows($result) : null);
     for ($i = 0; $i < $numrows; $i ++) {
 
       /// variavel com o tipo de campo

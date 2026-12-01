@@ -81,10 +81,10 @@ if($clatendimento->numrows>0) {
 $sql4   = "select distinct at10_codcli, at10_nome, at10_usuario from db_usuclientes
            where at10_codcli = $clientes order by at10_nome";
 $result_usucliente = db_query($sql4);
-$numlinha = pg_numrows($result_usucliente);
+$numlinha = ($result_usucliente ? pg_numrows($result_usucliente) : null);
 for ($z = 0; $z < $numlinha; $z ++) {
 	if(isset($at10_usuario)||$at10_usuario!="") {
-		if($at10_usuario == Pg_result($result_usucliente, $z, "at10_usuario")) {
+		if($at10_usuario == ($result_usucliente ? Pg_result($result_usucliente, $z, "at10_usuario") : null)) {
 			$selected = "SELECTED";
 		}
 		else {
@@ -94,9 +94,9 @@ for ($z = 0; $z < $numlinha; $z ++) {
 	else {
 		$selected = "";
 	}
-	$usucliente_codigo = pg_result($result_usucliente, $z, "at10_codcli");
-	$usucliente_nome = pg_result($result_usucliente, $z, "at10_nome");
-	$usucliente_usuario = Pg_result($result_usucliente, $z, "at10_usuario");
+	$usucliente_codigo = ($result_usucliente ? pg_result($result_usucliente, $z, "at10_codcli") : null);
+	$usucliente_nome = ($result_usucliente ? pg_result($result_usucliente, $z, "at10_nome") : null);
+	$usucliente_usuario = ($result_usucliente ? Pg_result($result_usucliente, $z, "at10_usuario") : null);
 	echo "<option value=$usucliente_usuario $selected>$usucliente_nome</option>";
 }
 ?>
@@ -156,11 +156,11 @@ echo $at08_modulo;
 $sqlmod = "select id_item, nome_modulo from db_modulos order by nome_modulo";
 echo "<option value=''>Selecione o modulo</option>";
 $result_modulo = db_query($sqlmod);
-$numlinha = pg_numrows($result_modulo);
+$numlinha = ($result_modulo ? pg_numrows($result_modulo) : null);
 echo ($sqlmod);
 for ($a = 0; $a < $numlinha; $a ++) {
-	$modulo_iditem = pg_result($result_modulo, $a, "id_item");
-	$modulo_nome = pg_result($result_modulo, $a, "nome_modulo");
+	$modulo_iditem = ($result_modulo ? pg_result($result_modulo, $a, "id_item") : null);
+	$modulo_nome = ($result_modulo ? pg_result($result_modulo, $a, "nome_modulo") : null);
 	
 	if(isset($at08_modulo)&&$at08_modulo!="") {
 		if($modulo_iditem == $at08_modulo) {

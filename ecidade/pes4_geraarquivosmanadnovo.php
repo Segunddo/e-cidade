@@ -60,7 +60,7 @@ try {
   $sSqlAnoEmpenho .= " where e91_anousu = {$aDataFim[2]}";
   $rsAnoEmpenho    = db_query($sSqlAnoEmpenho);
   if ($rsAnoEmpenho) {
-    if (pg_num_rows($rsAnoEmpenho) > 0) {
+    if (($rsAnoEmpenho ? pg_num_rows($rsAnoEmpenho) : null) > 0) {
       $iAnoInicio = db_utils::fieldsMemory($rsAnoEmpenho, 0)->ano;
     }
   }
@@ -136,7 +136,7 @@ try {
   	$sIdent     = $aValor['ident'];
   	$iTipoLinha = $aValor['tipolinha'];
   	$rsTMP      = db_query($sSqlTMP);
-  	$iTMP       = pg_num_rows($rsTMP);
+  	$iTMP       = ($rsTMP ? pg_num_rows($rsTMP) : null);
   	if (! $rsTMP){
   		
   		throw new Exception("Não conseguiu processar os dados".pg_last_error(), 1);

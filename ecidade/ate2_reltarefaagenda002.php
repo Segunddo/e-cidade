@@ -38,7 +38,7 @@ $head2 = "";
 $sql = "select * from tarefa_agenda where at13_tarefa = 6";
 $result = db_query($sql);
 
-$numlinha = pg_numrows($result);
+$numlinha = ($result ? pg_numrows($result) : null);
 
 $pdf->open();
 $total_geral = 0;

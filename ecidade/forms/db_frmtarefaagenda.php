@@ -150,7 +150,7 @@ db_input('at13_horafim',5, @$at13_horafim, true, 'text', $db_opcao,"onchange='js
           where at77_tarefa = $at13_tarefa
           order by at77_dataagenda";
   $result = db_query($sql);
-  if ( pg_numrows($result) > 0 ){
+  if ( ($result ? pg_numrows($result) : null) > 0 ){
     ?>
     <table border="1">
     <tr>
@@ -165,13 +165,13 @@ db_input('at13_horafim',5, @$at13_horafim, true, 'text', $db_opcao,"onchange='js
     <td ><strong> Validade  </strong></td>
     </tr>
     <?php
-    for($i=0;$i< pg_numrows($result);$i++){
-      echo "<tr><td>".pg_result($result,$i,'at77_id_usuario')."</td>";
-      echo "<td>".pg_result($result,$i,'nome')."</td>";
-      echo "<td>".pg_result($result,$i,'at77_dataagenda')."</td>";
-      echo "<td>".pg_result($result,$i,'at77_hora')."</td>";
-      echo "<td>".pg_result($result,$i,'at77_observacao')." &nbsp</td>";
-      echo "<td>".pg_result($result,$i,'at77_datavalidade')." &nbsp</td><tr>";
+    for($i=0;$i< ($result ? pg_numrows($result) : null);$i++){
+      echo "<tr><td>".($result ? pg_result($result,$i,'at77_id_usuario') : null)."</td>";
+      echo "<td>".($result ? pg_result($result,$i,'nome') : null)."</td>";
+      echo "<td>".($result ? pg_result($result,$i,'at77_dataagenda') : null)."</td>";
+      echo "<td>".($result ? pg_result($result,$i,'at77_hora') : null)."</td>";
+      echo "<td>".($result ? pg_result($result,$i,'at77_observacao') : null)." &nbsp</td>";
+      echo "<td>".($result ? pg_result($result,$i,'at77_datavalidade') : null)." &nbsp</td><tr>";
     }
     ?>
     </table>

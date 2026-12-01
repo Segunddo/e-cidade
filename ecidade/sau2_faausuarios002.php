@@ -96,9 +96,9 @@ if( !empty($unidade) ){
 
 }
 $query_pront = db_query($sql_pront);
-$linhas_pront = pg_num_rows($query_pront);
+$linhas_pront = ($query_pront ? pg_num_rows($query_pront) : null);
 $query_agenda = db_query($sql_agenda);
-$linhas_agenda = pg_num_rows($query_agenda);
+$linhas_agenda = ($query_agenda ? pg_num_rows($query_agenda) : null);
 
 if($linhas_pront == 0 and $linhas_agenda == 0){
  echo "<table width='100%'>
@@ -113,8 +113,8 @@ $pdf->Open();
 $pdf->AliasNbPages(); 
 $head1 = "Relatório de FAA por usuários";
 $head2 = "Periodo:".substr($data1,8,2)."/".substr($data1,5,2)."/".substr($data1,0,4)." A ".substr($data2,8,2)."/".substr($data2,5,2)."/".substr($data2,0,4);
-if( !empty($unidade) && pg_num_rows( $query_pront ) > 0){
-    $head3 = "Unidade: $unidade - ".pg_result($query_pront,0,'descrdepto');
+if( !empty($unidade) && ($query_pront ? pg_num_rows( $query_pront ) : null) > 0){
+    $head3 = "Unidade: $unidade - ".($query_pront ? pg_result($query_pront,0,'descrdepto') : null);
 }
 $pdf->addpage();
 $pdf->setfillcolor(195);
@@ -196,5 +196,5 @@ $pdf->cell(185,5,"TOTAL GERAL DE ATENDIMENTOS :  ".(number_format($total_geral, 
 $pdf->cell(5,5,"",0,1,"R",1);
 
 $pdf->Output();
-@pg_free_result($query);
+@($query ? pg_free_result($query) : null);
 ?>

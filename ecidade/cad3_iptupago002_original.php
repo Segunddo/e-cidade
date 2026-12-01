@@ -61,7 +61,7 @@ group by k00_receit,k02_drecei
 //$exercicio = db_getsession("DB_anousu");
 $sql = "select count(*) from iptucalc where j23_anousu = $exercicio";
 $result = db_query($sql);
-$totcontrib = pg_result($result,0);
+$totcontrib = ($result ? pg_result($result,0) : null);
 $sql = "
 select * from
 	(select k00_receit as rec_pago,
@@ -230,7 +230,7 @@ select * from
 	on kk.rec_parc5 = x.rec_pago
        "; 
 $result = db_query($sql);
-$num = pg_numrows($result);
+$num = ($result ? pg_numrows($result) : null);
 // j23_matric, z01_nome, percentual, valordb, valorsap, diferenca
 $linha = 60;
 //$pdf->MultiCell(0,4,"teste",0,"J",0,0);
@@ -313,19 +313,19 @@ $pdf->Cell(20,6,db_formatar($tot_par3,'f'),"T",0,"R",0);
 $pdf->Cell(20,6,db_formatar($tot_par4,'f'),"T",0,"R",0);
 $pdf->Cell(20,6,db_formatar($tot_par5,'f'),"T",0,"R",0);
 if ( ($total_pago != 0 ) && ($total_calc != 0)) {
-   $pdf->Cell(20,6,number_format($total_pago/$total_calc*100,6,',','.'),"T",1,"R",$pre);
+   $pdf->Cell(20,6,number_format(((float) $total_calc == 0 ? ((float) $total_pago > 0 ? INF : ((float) $total_pago < 0 ? -INF : NAN)) : $total_pago/$total_calc)*100,6,',','.'),"T",1,"R",$pre);
 }
 //$pdf->Ln(5);
 $pdf->Cell(75,6,"Percentuais: ","T",0,"L",0);
 $pdf->Cell(20,6,"","T",0,"R",0);
-$pdf->Cell(20,6,db_formatar($total_pago/$total_calc*100,'f'),"T",0,"R",0);
-$pdf->Cell(20,6,db_formatar($totuni20/$total_calc*100,'f'),"T",0,"R",0);
+$pdf->Cell(20,6,db_formatar(((float) $total_calc == 0 ? ((float) $total_pago > 0 ? INF : ((float) $total_pago < 0 ? -INF : NAN)) : $total_pago/$total_calc)*100,'f'),"T",0,"R",0);
+$pdf->Cell(20,6,db_formatar(((float) $total_calc == 0 ? ((float) $totuni20 > 0 ? INF : ((float) $totuni20 < 0 ? -INF : NAN)) : $totuni20/$total_calc)*100,'f'),"T",0,"R",0);
 //$pdf->Cell(20,6,db_formatar($totuni10/$total_calc*100,'f'),"T",0,"R",0);
-$pdf->Cell(20,6,db_formatar($tot_par1/$total_calc*100,'f'),"T",0,"R",0);
-$pdf->Cell(20,6,db_formatar($tot_par2/$total_calc*100,'f'),"T",0,"R",0);
-$pdf->Cell(20,6,db_formatar($tot_par3/$total_calc*100,'f'),"T",0,"R",0);
-$pdf->Cell(20,6,db_formatar($tot_par4/$total_calc*100,'f'),"T",0,"R",0);
-$pdf->Cell(20,6,db_formatar($tot_par5/$total_calc*100,'f'),"T",0,"R",0);
+$pdf->Cell(20,6,db_formatar(((float) $total_calc == 0 ? ((float) $tot_par1 > 0 ? INF : ((float) $tot_par1 < 0 ? -INF : NAN)) : $tot_par1/$total_calc)*100,'f'),"T",0,"R",0);
+$pdf->Cell(20,6,db_formatar(((float) $total_calc == 0 ? ((float) $tot_par2 > 0 ? INF : ((float) $tot_par2 < 0 ? -INF : NAN)) : $tot_par2/$total_calc)*100,'f'),"T",0,"R",0);
+$pdf->Cell(20,6,db_formatar(((float) $total_calc == 0 ? ((float) $tot_par3 > 0 ? INF : ((float) $tot_par3 < 0 ? -INF : NAN)) : $tot_par3/$total_calc)*100,'f'),"T",0,"R",0);
+$pdf->Cell(20,6,db_formatar(((float) $total_calc == 0 ? ((float) $tot_par4 > 0 ? INF : ((float) $tot_par4 < 0 ? -INF : NAN)) : $tot_par4/$total_calc)*100,'f'),"T",0,"R",0);
+$pdf->Cell(20,6,db_formatar(((float) $total_calc == 0 ? ((float) $tot_par5 > 0 ? INF : ((float) $tot_par5 < 0 ? -INF : NAN)) : $tot_par5/$total_calc)*100,'f'),"T",0,"R",0);
 //if ( ($total_pago != 0 ) && ($total_calc != 0)) {
    $pdf->cell(20,6,"","T",0,"R",$pre);
 //}
@@ -335,10 +335,10 @@ $pdf->Cell(275,6,"","T",1,"L",0);
 
 $pdf->Cell(95,4,"Total pago parcela única: ",0,0,"L",0);
 $pdf->Cell(20,4,db_formatar($totuni20+$totuni10,'f'),0,0,"R",0);
-$pdf->Cell(20,4,db_formatar(($totuni20+$totuni10)/$total_calc*100,'f')."%",0,1,"R",0);
+$pdf->Cell(20,4,db_formatar(((float) $total_calc == 0 ? ((float) ($totuni20+$totuni10) > 0 ? INF : ((float) ($totuni20+$totuni10) < 0 ? -INF : NAN)) : ($totuni20+$totuni10)/$total_calc)*100,'f')."%",0,1,"R",0);
 $pdf->Cell(95,4,"Total pago parcelado: ",0,0,"L",0);
 $pdf->Cell(20,4,db_formatar($tot_par1+$tot_par2+$tot_par3+$tot_par4+$tot_par5,'f'),0,0,"R",0);
-$pdf->Cell(20,4,db_formatar(($tot_par1+$tot_par2+$tot_par3+$tot_par4+$tot_par5)/$total_calc*100,'f')."%",0,1,"R",0);
+$pdf->Cell(20,4,db_formatar(((float) $total_calc == 0 ? ((float) ($tot_par1+$tot_par2+$tot_par3+$tot_par4+$tot_par5) > 0 ? INF : ((float) ($tot_par1+$tot_par2+$tot_par3+$tot_par4+$tot_par5) < 0 ? -INF : NAN)) : ($tot_par1+$tot_par2+$tot_par3+$tot_par4+$tot_par5)/$total_calc)*100,'f')."%",0,1,"R",0);
 
 $sql = "select count(*) as quant_calculada from (select distinct j20_matric from iptunump where j20_anousu = $exercicio) as x";
 $result = db_query($sql);

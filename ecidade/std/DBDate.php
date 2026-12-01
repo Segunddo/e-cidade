@@ -200,7 +200,7 @@ class DBDate
             throw new ParameterException($sMsgErro);
         }
 
-        if (!checkdate($mes, $dia, $ano)) {
+        if (!checkdate((is_string($mes) && !is_numeric($mes) ? (int) $mes : $mes), (is_string($dia) && !is_numeric($dia) ? (int) $dia : $dia), (is_string($ano) && !is_numeric($ano) ? (int) $ano : $ano))) {
             $sMsgErro = "Data {$sData} inexistente. Favor verificar";
             throw new ParameterException($sMsgErro);
         }

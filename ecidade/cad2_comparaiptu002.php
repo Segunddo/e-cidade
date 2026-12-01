@@ -151,7 +151,7 @@ $sql =  "
     WHERE $dbwhere ";
 
 $result = db_query($sql);
-$numrows = pg_numrows($result); 
+$numrows = ($result ? pg_numrows($result) : null); 
 $alt="5";
 $pdf = new PDF(); 
 $pdf->Open(); 

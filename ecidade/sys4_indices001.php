@@ -138,8 +138,8 @@ $nomearq = pg_fetch_result($nomearq, 0, 0);
                                            value="unico"
                                         <?php
 
-                                        echo @pg_fetch_result($result, 0, "campounico") == "0" ||
-                                        @pg_fetch_result($result, 0, "campounico") == ""
+                                        echo ($result ? (pg_field_num($result, "campounico") >= 0 ? @pg_fetch_result($result, 0, "campounico") : false) : null) == "0" ||
+                                        ($result ? (pg_field_num($result, "campounico") >= 0 ? @pg_fetch_result($result, 0, "campounico") : false) : null) == ""
                                             ? ""
                                             : "checked"; ?>
                                     >

@@ -2375,7 +2375,7 @@ class cl_divida
         $aDataDebitos = explode("-", $dDataDebitos);
 
         for ($iInd=1; $iInd < 4; $iInd++) {
-            $aExercicioPago[] = ($aDataDebitos[0] - $iInd);
+            $aExercicioPago[] = ((float) $aDataDebitos[0] - $iInd);
         }
 
         $aExercicioPago = array_unique($aExercicioPago);

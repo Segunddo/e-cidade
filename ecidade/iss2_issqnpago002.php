@@ -64,7 +64,7 @@ $sql .= "         k02_drecei  ";
 $sql .= "order by k00_receit  ";
 
 $result = db_query($sql);
-$num = pg_numrows($result);
+$num = ($result ? pg_numrows($result) : null);
 $linha = 0;
 $pdf->ln(2);
 $pre = 0;
@@ -147,7 +147,7 @@ $sql .= "order by k00_receit  ";
 
 
 $result = db_query($sql);
-$num = pg_numrows($result);
+$num = ($result ? pg_numrows($result) : null);
 $pdf->SetFont('Arial','B',9);
 $imposto = "ISSQN VARIÁVEL";
 $borda   = "LRT";
@@ -209,7 +209,7 @@ $sql .= "         k02_drecei  ";
 $sql .= "order by k00_receit  ";
 
 $result = db_query($sql);
-$num = pg_numrows($result);
+$num = ($result ? pg_numrows($result) : null);
 $pdf->SetFont('Arial','B',9);
 $imposto = "ALVARÁ";
 $borda = "LRT";
@@ -273,7 +273,7 @@ $sql .= "         k02_drecei  ";
 $sql .= "order by k00_receit  ";
 
 $result = db_query($sql);
-$num = pg_numrows($result);
+$num = ($result ? pg_numrows($result) : null);
 $pdf->SetFont('Arial','B',9);
 $imposto = "VISTORIAS";
 $borda = "LRT";

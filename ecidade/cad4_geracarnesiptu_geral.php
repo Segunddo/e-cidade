@@ -57,7 +57,7 @@ $sqlTaxa  = " SELECT j08_iptucadtaxaexe FROM cadastro.iptucadtaxaexe INNER JOIN 
 $sqlTaxa .= "     ON j07_iptucadtaxa = j08_iptucadtaxa where j08_anousu = {$anousu};";
 
 $rsTaxa = db_query($sqlTaxa);
-$linhasTaxa = pg_num_rows($rsTaxa);
+$linhasTaxa = ($rsTaxa ? pg_num_rows($rsTaxa) : null);
 
 if ($linhasTaxa > 0) {
     db_fieldsmemory($rsTaxa, 0);
@@ -124,7 +124,7 @@ $sqlTipo .= "  where j18_anousu = {$anousu} 					  ";
 $gera_parcelado = 1;
 
 $rsTipo = db_query($sqlTipo);
-$linhasTipo = pg_num_rows($rsTipo);
+$linhasTipo = ($rsTipo ? pg_num_rows($rsTipo) : null);
 
 if ($linhasTipo > 0) {
     db_fieldsmemory($rsTipo, 0);
@@ -384,7 +384,7 @@ if ($debugar == true) {
     echo "<br>SQL1 - Principal:<br> $sqlIptunump <br>";
 }
 
-$linhasIptunump = pg_num_rows($rsIptunump);
+$linhasIptunump = ($rsIptunump ? pg_num_rows($rsIptunump) : null);
 
 try {
     $oRegraEmissao = new regraEmissao(
@@ -413,7 +413,7 @@ if ($linhasIptunump > 0) {
              where j20_anousu = $anousu limit 1";
 
     $rsTipo = db_query($sqlTipo);
-    $linhasTipo = pg_num_rows($rsTipo);
+    $linhasTipo = ($rsTipo ? pg_num_rows($rsTipo) : null);
     if ($linhasTipo > 0) {
         db_fieldsmemory($rsTipo, 0);
         $tipo_debito = $k00_tipo;
@@ -538,7 +538,7 @@ if ($linhasIptunump > 0) {
         $sqlArrecad .= "  	      k00_numpar  				  ";
 
         $rsArrecad = db_query($sqlArrecad);
-        $linhasArrecad = pg_num_rows($rsArrecad);
+        $linhasArrecad = ($rsArrecad ? pg_num_rows($rsArrecad) : null);
 
         if ($linhasArrecad > 0) {
             db_fieldsmemory($rsArrecad, 0);
@@ -590,7 +590,7 @@ if ($linhasIptunump > 0) {
         }
 
         $resultmat = $cliptubase->proprietario_record($cliptubase->proprietario_query($j23_matric));
-        if (pg_num_rows($resultmat) == 0) {
+        if (($resultmat ? pg_num_rows($resultmat) : null) == 0) {
             continue;
         }
         db_fieldsmemory($resultmat, 0);
@@ -611,7 +611,7 @@ if ($linhasIptunump > 0) {
         limit 1";
             $resultfinparcobrig = db_query($sqlparcobrig) or die($sqlparcobrig);
 
-            if (pg_num_rows($resultfinparcobrig) == 0) {
+            if (($resultfinparcobrig ? pg_num_rows($resultfinparcobrig) : null) == 0) {
                 $passar = false;
             }
         }
@@ -624,7 +624,7 @@ if ($linhasIptunump > 0) {
         a.k00_dtvenc < '" . date("Y-m-d", db_getsession("DB_datausu")) . "'";
             $resultfinpripaga = db_query($sqlfinpripaga) or die($sqlfinpripaga);
 
-            if (pg_num_rows($resultfinpripaga) > 0) {
+            if (($resultfinpripaga ? pg_num_rows($resultfinpripaga) : null) > 0) {
                 $passar = false;
             }
         } elseif ($filtroprinc == "sempgto") {
@@ -636,7 +636,7 @@ if ($linhasIptunump > 0) {
         limit 1";
             $resultfinpripaga = db_query($sqlfinpripaga) or die($sqlfinpripaga);
 
-            if (pg_num_rows($resultfinpripaga) == 1) {
+            if (($resultfinpripaga ? pg_num_rows($resultfinpripaga) : null) == 1) {
                 $passar = false;
             }
         }
@@ -670,7 +670,7 @@ if ($linhasIptunump > 0) {
 				inner join db_uf on db12_uf=uf
 				where db_config.codigo = " . db_getsession("DB_instit");
         $resul = db_query($sqlpref);
-        $linhas = pg_num_rows($resul);
+        $linhas = ($resul ? pg_num_rows($resul) : null);
 
         if ($linhas > 0) {
             db_fieldsmemory($resul, 0); // pega o dados da prefa
@@ -704,7 +704,7 @@ if ($linhasIptunump > 0) {
         $pdf1->prefeitura = $nomeinst;
 
         // coloquei esse sql la em cima fora do for
-        if (pg_num_rows($resparag) == 0) {
+        if (($resparag ? pg_num_rows($resparag) : null) == 0) {
             $pdf1->secretaria = 'SECRETARIA DE FINANÇAS';
         } else {
             db_fieldsmemory($resparag, 0);
@@ -882,7 +882,7 @@ if ($linhasIptunump > 0) {
                 echo "<br>SQL6 - ORIGEM <br>$sqlorigem <br>";
             }
 
-            if (pg_num_rows($rsOrigem) > 0) {
+            if (($rsOrigem ? pg_num_rows($rsOrigem) : null) > 0) {
                 db_fieldsmemory($rsOrigem, 0);
             } else {
                 db_msgbox("Nao encontrou registros do numpre: $k00_numpre!");
@@ -894,7 +894,7 @@ if ($linhasIptunump > 0) {
                 }
                 $Identificacao = db_query("select * from proprietario where j01_matric = $origem limit 1");
 
-                if (pg_num_rows($Identificacao) == 0) {
+                if (($Identificacao ? pg_num_rows($Identificacao) : null) == 0) {
                     db_msgbox("Problemas no Cadastro da Matricula  $origem");
                     echo "<script>  parent.db_iframe_carne.hide(); </script> ";
                     exit;
@@ -939,7 +939,7 @@ if ($linhasIptunump > 0) {
             from cgm
             where z01_numcgm = $origem");
 
-                if (pg_num_rows($Identificacao) == 0) {
+                if (($Identificacao ? pg_num_rows($Identificacao) : null) == 0) {
                     db_msgbox("Problemas no Cadastro do CGM $origem");
                     echo "<script>  parent.db_iframe_carne.hide(); </script> ";
                     exit;
@@ -955,7 +955,7 @@ if ($linhasIptunump > 0) {
                         where j39_dtdemo is null and
                         j39_matric = $j23_matric";
             $resultsqlareaconstr = db_query($sqlareaconstr);
-            $linhasareaconstr = pg_num_rows($resultsqlareaconstr);
+            $linhasareaconstr = ($resultsqlareaconstr ? pg_num_rows($resultsqlareaconstr) : null);
             if ($linhasareaconstr > 0) {
                 db_fieldsmemory($resultsqlareaconstr, 0);
             }
@@ -966,7 +966,7 @@ if ($linhasIptunump > 0) {
 						where k00_numpre = $k00_numpre
 						group by k00_receit,k02_descr";
             $resultReceitaCapa = db_query($sqlReceitaCapa);
-            $linhasReceitaCapa = pg_num_rows($resultReceitaCapa);
+            $linhasReceitaCapa = ($resultReceitaCapa ? pg_num_rows($resultReceitaCapa) : null);
 
 // *************************** CAPA DO CARNE *****************************
             if ($auxiliar != $j23_matric && $capa == "s") {
@@ -1064,7 +1064,7 @@ if ($linhasIptunump > 0) {
                 $resultfin = db_query($sql) or die($sql);
 
                 if ($resultfin != false) {
-                    for ($unicont = 0; $unicont < pg_num_rows($resultfin); $unicont++) {
+                    for ($unicont = 0; $unicont < ($resultfin ? pg_num_rows($resultfin) : null); $unicont++) {
                         db_fieldsmemory($resultfin, $unicont);
 
                         $vlrhis = db_formatar($uvlrhis, 'f');
@@ -1308,7 +1308,7 @@ if ($linhasIptunump > 0) {
                         }
 
                         $rsReceitas = db_query($sqlReceitas);
-                        $intnumrows = pg_num_rows($rsReceitas);
+                        $intnumrows = ($rsReceitas ? pg_num_rows($rsReceitas) : null);
                         for ($x = 0; $x < $intnumrows; $x++) {
                             db_fieldsmemory($rsReceitas, $x);
                             $pdf1->arraycodreceitas[$x] = $codreceita;
@@ -1351,13 +1351,13 @@ if ($linhasIptunump > 0) {
 
                         ///////// PEGA A MSG DE PAGAMENTO E AS INSTRUÇÕES DA TABELA NUMPREF
                         $rsmsgcarne = db_query("select k03_msgcarne, k03_msgbanco from numpref where k03_anousu = " . db_getsession("DB_anousu"));
-                        if (pg_num_rows($rsmsgcarne) > 0) {
+                        if (($rsmsgcarne ? pg_num_rows($rsmsgcarne) : null) > 0) {
                             db_fieldsmemory($rsmsgcarne, 0);
                         }
                         /* busca as mensagens da arretipo */
                         $sqlMsgCarne = " select k00_msguni2 from arretipo where k00_tipo = $k00_tipo ";
                         $rsMsgCarneUnica = db_query($sqlMsgCarne);
-                        $intNumrowsMsgCarne = pg_num_rows($rsMsgCarneUnica);
+                        $intNumrowsMsgCarne = ($rsMsgCarneUnica ? pg_num_rows($rsMsgCarneUnica) : null);
                         if ($intNumrowsMsgCarne > 0) {
                             db_fieldsmemory($rsMsgCarneUnica, 0);
                         }
@@ -1373,7 +1373,7 @@ if ($linhasIptunump > 0) {
                             if ($k03_tipo == 3) {
                                 $sqlaliq = "select q05_aliq,q05_ano from issvar where q05_numpre = $k00_numpre and q05_numpar = $k00_numpar";
                                 $rsIssvarano = db_query($sqlaliq);
-                                $intNumrows = pg_num_rows($rsIssvarano);
+                                $intNumrows = ($rsIssvarano ? pg_num_rows($rsIssvarano) : null);
                                 if ($intNumrows == 0) {
                                     db_msgbox("Ano não encontrado na tabela issvar. Contate o suporte");
                                     echo "<script>  parent.db_iframe_carne.hide(); </script> ";
@@ -1427,7 +1427,7 @@ if ($linhasIptunump > 0) {
 
                         $sqlmsg = "select k00_tipo,k00_msguni,k00_msguni2 from arretipo where k00_tipo=" . $k00_tipo;
                         $resultmsg = db_query($sqlmsg);
-                        $linhasmsg = pg_num_rows($resultmsg);
+                        $linhasmsg = ($resultmsg ? pg_num_rows($resultmsg) : null);
                         db_fieldsmemory($resultmsg, 0);
                         $desconto = $k00_percdes;
                         $texto = db_geratexto($k00_msguni);
@@ -1772,7 +1772,7 @@ if ($linhasIptunump > 0) {
                     $sqlReceitas = " select k00_tipo as codtipo
             from arrecad where k00_numpre = $k00_numpre";
                     $rsReceitas = db_query($sqlReceitas);
-                    if (pg_num_rows($rsReceitas) == 0) {
+                    if (($rsReceitas ? pg_num_rows($rsReceitas) : null) == 0) {
                         db_msgbox("Não encontrado arrecad ($k00_numpre).");
                         exit;
                     }
@@ -1795,7 +1795,7 @@ if ($linhasIptunump > 0) {
                 }
 
                 $rsReceitas = db_query($sqlReceitas);
-                $intnumrows = pg_num_rows($rsReceitas);
+                $intnumrows = ($rsReceitas ? pg_num_rows($rsReceitas) : null);
                 for ($x = 0; $x < $intnumrows; $x++) {
                     db_fieldsmemory($rsReceitas, $x);
                     $pdf1->arraycodreceitas[$x] = $codreceita;
@@ -1930,7 +1930,7 @@ if ($linhasIptunump > 0) {
 
                 $sqlmsg = "select k00_tipo,k00_msgparc,k00_msgparc2 from arretipo where k00_tipo=" . $k00_tipo;
                 $resultmsg = db_query($sqlmsg);
-                $linhasmsg = pg_num_rows($resultmsg);
+                $linhasmsg = ($resultmsg ? pg_num_rows($resultmsg) : null);
                 db_fieldsmemory($resultmsg, 0);
 
                 if ($total == 0) {
@@ -1938,7 +1938,7 @@ if ($linhasIptunump > 0) {
                     if ($k03_tipo == 3) {
                         $sqlaliq = "select q05_aliq,q05_ano from issvar where q05_numpre = $k00_numpre and q05_numpar = $k00_numpar";
                         $rsIssvarano = db_query($sqlaliq);
-                        $intNumrows = pg_num_rows($rsIssvarano);
+                        $intNumrows = ($rsIssvarano ? pg_num_rows($rsIssvarano) : null);
                         if ($intNumrows == 0) {
                             db_msgbox("Ano não encontrado na tabela issvar. Contate o suporte");
                             echo "<script>  parent.db_iframe_carne.hide(); </script> ";
@@ -1992,7 +1992,7 @@ if ($linhasIptunump > 0) {
                 }
 
                 $rsmsgcarne = db_query("select k03_msgcarne, k03_msgbanco from numpref where k03_anousu = " . db_getsession("DB_anousu"));
-                if (pg_num_rows($rsmsgcarne) > 0) {
+                if (($rsmsgcarne ? pg_num_rows($rsmsgcarne) : null) > 0) {
                     db_fieldsmemory($rsmsgcarne, 0);
                 }
 
@@ -2091,7 +2091,7 @@ if ($linhasIptunump > 0) {
                         $pdf1->predescr16_2 = substr($k03_msgcarne, 50, 50);
                         $pdf1->predescr16_3 = substr($k03_msgcarne, 100, 50);
                     } else {
-                        if (pg_num_rows($resparag) == 0) {
+                        if (($resparag ? pg_num_rows($resparag) : null) == 0) {
                             $db02_texto = "";
                         } else {
                             db_fieldsmemory($resparag, 0);
@@ -2108,14 +2108,14 @@ if ($linhasIptunump > 0) {
                 $sql = 'select nome from db_usuarios where login = \''.db_getsession('DB_login').'\'';
                 $rSql = db_query($sql);
 
-                $pdf1->texto = substr(pg_fetch_all($rSql)[0]['nome'], 0, 30) . ' - ' . date("d-m-Y - H-i") . '   ' . db_base_ativa();
+                $pdf1->texto = substr(($rSql ? pg_fetch_all($rSql) : null)[0]['nome'], 0, 30) . ' - ' . date("d-m-Y - H-i") . '   ' . db_base_ativa();
                 $imprimircodbar = true;
                 $sqltermo = "select k40_forma
                              from termo
                                   join cadtipoparc on k40_codigo = v07_desconto
                              where v07_numpre = $k00_numpre";
                 $resulttermo = db_query($sqltermo) or die($sqltermo);
-                if (pg_num_rows($resulttermo) > 0) {
+                if (($resulttermo ? pg_num_rows($resulttermo) : null) > 0) {
                     db_fieldsmemory($resulttermo, 0);
                     if ($k40_forma == 2 and $k00_numpar == $k00_numtot) {
                         $imprimircodbar = false;
@@ -2145,7 +2145,7 @@ if ($linhasIptunump > 0) {
           where k00_numpre = $k00_numpre and k00_numpar = $k00_numpar  ";
                 //echo "<br> $sqlVerParcel <br>";
                 $resultVerParcel = db_query($sqlVerParcel);
-                $linhasVerParcel = pg_num_rows($resultVerParcel);
+                $linhasVerParcel = ($resultVerParcel ? pg_num_rows($resultVerParcel) : null);
                 if ($linhasVerParcel > 0) {
                     db_fieldsmemory($resultVerParcel, 0);
                     //calcula o desconto.
@@ -2153,7 +2153,7 @@ if ($linhasIptunump > 0) {
                     if ($k00_dtvenc > $datahoje) {
                         $sqlDesconto = "select npercretprinc as percento from fc_recibodesconto($k00_numpre,$k00_numpar,$v07_totpar,$k00_receit,$k00_tipo,'$k00_dtvenc','$k00_dtvenc')";
                         $resultDesconto = db_query($sqlDesconto);
-                        $linhasDesconto = pg_num_rows($resultDesconto);
+                        $linhasDesconto = ($resultDesconto ? pg_num_rows($resultDesconto) : null);
                         $pdf1->descr4_2 = "";
 
                         if ($linhasDesconto > 0) {

@@ -73,7 +73,7 @@ $oDaoDivida         = new cl_divida();
 
 $sSqlDebitosPagos   = $oDaoDivida->sql_queryDebitosAnteriores($aDataDebitos[0]);
 $rsDebitosPagos     = $oDaoDivida->sql_record($sSqlDebitosPagos);
-$iNroDebitosPagos   = pg_num_rows($rsDebitosPagos);
+$iNroDebitosPagos   = ($rsDebitosPagos ? pg_num_rows($rsDebitosPagos) : null);
 
 for ($iInd = 0; $iInd < $iNroDebitosPagos; $iInd++) {
     $oDebitosPagos = db_utils::fieldsMemory($rsDebitosPagos, $iInd);

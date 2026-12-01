@@ -36,6 +36,6 @@ header("Content-type: application/xml; charset=ISO-8859-1");
 $oJson             = new services_json();
 $oParam            = db_utils::postMemory($_POST);
 $oParam->sUrl      = $oParam->sUrl;
-echo $sXml = str_replace("\\n","",file_get_contents($oParam->sUrl));
+echo $sXml = str_replace("\\n","",((string) $oParam->sUrl === '' ? false : file_get_contents($oParam->sUrl)));
 
 ?>
