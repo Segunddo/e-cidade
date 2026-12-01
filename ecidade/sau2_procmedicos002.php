@@ -62,7 +62,7 @@ $sql = "SELECT  count(*) as quantidade,
         ORDER BY z01_nome
         ";
 $result = db_query($sql);
-$linhas = pg_num_rows($result);
+$linhas = ($result ? pg_num_rows($result) : null);
 //db_criatabela($result);
 //exit;
 if($linhas == 0){
@@ -79,7 +79,7 @@ $pdf->AliasNbPages();
 $head1 = "Relatório dos Procedimentos Por Médico";
 $head2 = "Periodo: ".substr($data1,8,2)."/".substr($data1,5,2)."/".substr($data1,0,4)." A ".substr($data2,8,2)."/".substr($data2,5,2)."/".substr($data2,0,4);
 if($medico!=""){
- $h_med = $medico." - ".pg_result($result,0,'z01_nome');
+ $h_med = $medico." - ".($result ? pg_result($result,0,'z01_nome') : null);
 }else{
  $h_med = "TODOS";
 }
@@ -88,7 +88,7 @@ if($procedimento!=""){
 }else{
  $h_proc = "TODOS";
 }
-$head3 = "Unidade: - ".pg_result($result,0,'descrdepto');;
+$head3 = "Unidade: - ".($result ? pg_result($result,0,'descrdepto') : null);;
 $head4 = "Médico: $h_med";
 $head5 = "Procedimento: $h_proc";
 $pdf->addpage();
@@ -149,7 +149,7 @@ for ($i=0;$i<$linhas;$i++){
           ORDER BY sd09_c_descr
         ";
  $result1 = db_query($sql1);
- $linhas1 = pg_num_rows($result1);
+ $linhas1 = ($result1 ? pg_num_rows($result1) : null);
  $cont = 0;
  $cor1 = "1";
  $cor2 = "0";

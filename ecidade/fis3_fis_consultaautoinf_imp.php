@@ -54,7 +54,7 @@ $sql .= "WHERE y50_codauto = $codauto and y50_instit = ".db_getsession('DB_insti
 $sql .= " ";
 
 $result = db_query($sql);
-$num = pg_num_rows($result);
+$num = ($result ? pg_num_rows($result) : null);
 
 $sql2 = "select data_ciencia from fiscalizacao.fis_autoandam
 LEFT JOIN fiscalizacao.fis_fandam ON y58_codandam = y39_codandam
@@ -69,7 +69,7 @@ if ($clautolocal->numrows>0){
 }else{
   $rs2EndPecas = db_query( "select end01_rua as j14_nome, end01_numero as y14_numero,end01_compl as  y14_compl,end01_bairro as j13_descr
                               from fiscalizacao.fis_enderecopecas where end01_codpeca = {$codauto} and end01_tipopeca = 'A' " );
- if( pg_num_rows( $rs2EndPecas ) > 0 ){
+ if( ($rs2EndPecas ? pg_num_rows( $rs2EndPecas ) : null) > 0 ){
     db_fieldsmemory( $rs2EndPecas,0 );
  }
 }
@@ -89,7 +89,7 @@ $sqlauto = "SELECT distinct y50_codauto,
                 LEFT JOIN fiscalizacao.fis_paragrafo on pl10_paragrafo = pl09_paragrafo and y50_setor = pl09_coddepto 
                 WHERE pl10_auto = {$codauto} and pl09_status = true order by 3;";
 $resultauto = db_query($sqlauto);
-$ln = pg_fetch_all($resultauto);
+$ln = ($resultauto ? pg_fetch_all($resultauto) : null);
 
 db_fieldsmemory($result,0,true);
 db_fieldsmemory($result2,0,true);

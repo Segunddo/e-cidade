@@ -103,7 +103,7 @@ class  Cad4RecadastramentoRelatorio
       $somaAntes = 0;
       $somaDepois = 0;
 
-      foreach (array_chunk($data,3) as $values) {
+      foreach ((is_array($data) ? array_chunk($data,3) : null) as $values) {
           $this->oPdf->addpage();
           $this->oPdf->ln();
 

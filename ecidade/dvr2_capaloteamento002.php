@@ -58,7 +58,7 @@ $sql = "select * from proprietario_nome where j01_matric in (   select distinct 
 //echo $sql;exit;
 $result = db_query($sql);
 //db_criatabela($result);exit;
-if (pg_numrows($result) == 0){
+if (($result ? pg_numrows($result) : null) == 0){
   
    $oParms = new stdClass();
    $oParms->sLista = $lista;
@@ -73,7 +73,7 @@ $preenc = 1;
 $pdf->SetFont('Arial','',8);
 $linha = 0;
 //for($x=0;$x < 8;$x++){
-for($x=0;$x < pg_numrows($result);$x++){
+for($x=0;$x < ($result ? pg_numrows($result) : null);$x++){
    db_fieldsmemory($result,$x);
    if ($x%4==0){
       $pdf->addpage();

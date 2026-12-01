@@ -71,7 +71,7 @@ for($k = 148;$k < 298;$k++) {
    $matric = $j01_matric;
    $ver_matric = $j01_matric;
    $totpar = db_query("select k00_numpre,k00_numpar,k00_numtot from arrecad where k00_numpre = $k00_numpre ");
-for($volta = 0;$volta < pg_numrows($totpar);$volta++) {
+for($volta = 0;$volta < ($totpar ? pg_numrows($totpar) : null);$volta++) {
    db_fieldsmemory($totpar,$volta);
   //gera um nuvo numpre. "numnov"
   $result = db_query("select k00_descr,k00_codbco,k00_codage,k00_txban,k00_rectx,k00_hist1,k00_hist2,
@@ -99,17 +99,17 @@ for($volta = 0;$volta < pg_numrows($totpar);$volta++) {
   $DadosPagamento = db_query($sql);
 
   $k00_valor = 0;
-  for($i=0;$i<pg_numrows($DadosPagamento);$i++){
-    $k00_valor  += pg_result($DadosPagamento,$i,"valor");
+  for($i=0;$i<($DadosPagamento ? pg_numrows($DadosPagamento) : null);$i++){
+    $k00_valor  += ($DadosPagamento ? pg_result($DadosPagamento,$i,"valor") : null);
   } 
   //faz um somatorio do valor
- $k00_receit = trim(pg_result($DadosPagamento,0,"k00_receit"));
- $k00_numpre = trim(pg_result($DadosPagamento,0,"k00_numpre"));
- $k00_numpar = trim(pg_result($DadosPagamento,0,"k00_numpar"));
- $k00_numtot = trim(pg_result($DadosPagamento,0,"k00_numtot"));
- $k00_dtvenc = pg_result($DadosPagamento,0,"k00_dtoper");
-  if($k00_dtvenc < pg_result($DadosPagamento,0,"k00_dtvenc")){
-     $k00_dtvenc = pg_result($DadosPagamento,0,"k00_dtvenc");
+ $k00_receit = trim(($DadosPagamento ? pg_result($DadosPagamento,0,"k00_receit") : null));
+ $k00_numpre = trim(($DadosPagamento ? pg_result($DadosPagamento,0,"k00_numpre") : null));
+ $k00_numpar = trim(($DadosPagamento ? pg_result($DadosPagamento,0,"k00_numpar") : null));
+ $k00_numtot = trim(($DadosPagamento ? pg_result($DadosPagamento,0,"k00_numtot") : null));
+ $k00_dtvenc = ($DadosPagamento ? pg_result($DadosPagamento,0,"k00_dtoper") : null);
+  if($k00_dtvenc < ($DadosPagamento ? pg_result($DadosPagamento,0,"k00_dtvenc") : null)){
+     $k00_dtvenc = ($DadosPagamento ? pg_result($DadosPagamento,0,"k00_dtvenc") : null);
   }
   
   $k00_dtvenc = db_formatar($k00_dtvenc,'d');
@@ -191,7 +191,7 @@ for($volta = 0;$volta < pg_numrows($totpar);$volta++) {
 			     inner join arrecad r on a.k00_numpre = r.k00_numpre 
 			where k00_matric = $j01_matric and k00_dtvenc < '".date('Y-m-d',db_getsession("DB_datausu"))."'::date limit 1";
 	$result = db_query($sql);
-    if(pg_numrows($result)!=0){
+    if(($result ? pg_numrows($result) : null)!=0){
 	   $temdivida = "Existem Débitos Pendente. Verifique sua Situação.";
 	}else{    
 	   $temdivida = "";
@@ -208,7 +208,7 @@ for($volta = 0;$volta < pg_numrows($totpar);$volta++) {
   		                j22_matric = $j01_matric) e
 			where j23_matric = $j01_matric and j23_anousu = ".db_getsession("DB_anousu");
 	$result = db_query($sql);
-    if(pg_numrows($result)==0){
+    if(($result ? pg_numrows($result) : null)==0){
 	   echo "Carne nao gerado para este Imóvel.";
 	   exit;
 	}
@@ -223,12 +223,12 @@ for($volta = 0;$volta < pg_numrows($totpar);$volta++) {
 				   from cadban
                    where k15_codbco = $k00_codbco and
 				   k15_codage = '$k00_codage'");
-  if(pg_numrows($result) > 0) {	
-    $k15_local=pg_result($result,0,0);
-    $k15_aceite=pg_result($result,0,1);
-    $k15_carte=pg_result($result,0,2);
-    $k15_espec=pg_result($result,0,3);
-    $k15_ageced=pg_result($result,0,4);
+  if(($result ? pg_numrows($result) : null) > 0) {	
+    $k15_local=($result ? pg_result($result,0,0) : null);
+    $k15_aceite=($result ? pg_result($result,0,1) : null);
+    $k15_carte=($result ? pg_result($result,0,2) : null);
+    $k15_espec=($result ? pg_result($result,0,3) : null);
+    $k15_ageced=($result ? pg_result($result,0,4) : null);
     $fc_numbco=$fc_numbco;
     $dt_hoje = date('Y-m-d',db_getsession("DB_datausu"));
   }

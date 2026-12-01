@@ -77,23 +77,23 @@ if($tipototal==1){
     order by menusequencia
     ");			  
 
-    $numrows = pg_numrows($sub);
+    $numrows = ($sub ? pg_numrows($sub) : null);
     if($numrows > 0) {
       for($x = 0;$x < $numrows;$x++) {
-        $libcliente = pg_result($sub,$x,"libcliente");
-        $valor = pg_result($sub,$x,"id_item_filho");
-        $funcao= pg_result($sub,$x,"funcao");
+        $libcliente = ($sub ? pg_result($sub,$x,"libcliente") : null);
+        $valor = ($sub ? pg_result($sub,$x,"id_item_filho") : null);
+        $funcao= ($sub ? pg_result($sub,$x,"funcao") : null);
         
         echo "<img src=\"imagens/alinha.gif\" height=\"5\" id=\"Img".$conta."\" width=\"".$wid."\" >";
         if($funcao != "" && isset($matcli[$valor]) ){
           echo "<input size=\"1\" onClick=\"js_pesquisaitemcad($codcli,$mod,$valor)\" type=\"button\" id=\"ID$valor\" name=\"CHECK$valor\" ".($libcliente=="f"?"style=\"background-color:blue\" title=\"Bloqueado Cliente\"":"")." value=\"".(isset($matcli[$valor])?$matcli[$valor]:0)."\" >";
         }
-        echo "<label for=\"ID$valor\">".pg_result($sub,$x,"descricao")."</label>";			
+        echo "<label for=\"ID$valor\">".($sub ? pg_result($sub,$x,"descricao") : null)."</label>";			
 
 		echo "<br>\n";
         $wid += 15;
         $conta++;
-        submenus(pg_result($sub,$x,"id_item_filho"),$id,$mod);
+        submenus(($sub ? pg_result($sub,$x,"id_item_filho") : null),$id,$mod);
         $wid -= 15;
       }
     }
@@ -126,15 +126,15 @@ if($tipototal==1){
   }
 $result_cli = db_query($sql);
   
-for($i=0;$i<pg_numrows($result_cli);$i++){
+for($i=0;$i<($result_cli ? pg_numrows($result_cli) : null);$i++){
   db_fieldsmemory($result_cli,$i);
   $matcli[$at99_itensacesso] = $at99_acessos;
 }
   
   if($codcli==0){
-    echo "<strong>Módulo:</strong> ".pg_result($result_cli,0,'nome_modulo');
+    echo "<strong>Módulo:</strong> ".($result_cli ? pg_result($result_cli,0,'nome_modulo') : null);
   }else{
-    echo "<strong>Cliente:</strong> ".pg_result($result_cli,0,'at01_nomecli')." <strong>Módulo:</strong> ".pg_result($result_cli,0,'nome_modulo');
+    echo "<strong>Cliente:</strong> ".($result_cli ? pg_result($result_cli,0,'at01_nomecli') : null)." <strong>Módulo:</strong> ".($result_cli ? pg_result($result_cli,0,'nome_modulo') : null);
   }
   
 ?>
@@ -156,11 +156,11 @@ $SQL = "select i.id_item as pai,m.id_item,m.id_item_filho,m.modulo,i.descricao,i
   $wid = 15;
   
   $result = db_query($SQL);			
-  for($i = 0;$i < pg_numrows($result);$i++) {
-    $valor = pg_result($result,$i,"id_item_filho");
+  for($i = 0;$i < ($result ? pg_numrows($result) : null);$i++) {
+    $valor = ($result ? pg_result($result,$i,"id_item_filho") : null);
     echo "<td id=\"col$i\" valign=\"top\" nowrap>\n
-    <label for=\"ID$valor\">".pg_result($result,$i,"descricao")."</label><br>\n";
-    submenus(pg_result($result,$i,"pai"),"col".$i,db_strpos($codmod,"##"));
+    <label for=\"ID$valor\">".($result ? pg_result($result,$i,"descricao") : null)."</label><br>\n";
+    submenus(($result ? pg_result($result,$i,"pai") : null),"col".$i,db_strpos($codmod,"##"));
     echo "</td>\n";
   }	   
 
@@ -176,13 +176,13 @@ echo "</table>";
           where at01_codcli = $codcli";
   $result_cli = db_query($sql);
 
-  echo "<strong>Cliente:</strong> ".pg_result($result_cli,0,'at01_nomecli');
+  echo "<strong>Cliente:</strong> ".($result_cli ? pg_result($result_cli,0,'at01_nomecli') : null);
   
   $sql = "select at25_descr as nome_modulo 
           from atendcadarea 
           where at26_sequencial = $codmod";
   $result_cli = db_query($sql);
-  echo "<strong> Área:</strong> ".pg_result($result_cli,0,'nome_modulo');
+  echo "<strong> Área:</strong> ".($result_cli ? pg_result($result_cli,0,'nome_modulo') : null);
 
   $sql = "select at99_itemcodmod,nome_modulo,count(*) as dl_acessos
           from acesso_clientes 

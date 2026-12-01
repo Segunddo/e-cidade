@@ -45,7 +45,7 @@ $head6 = '';
 
 $sql        = "select * from procdiver where dv09_procdiver = ".$procdiver;
 $result     = db_query($sql);
-$intNumrows = pg_numrows($result);
+$intNumrows = ($result ? pg_numrows($result) : null);
 if( $intNumrows == 0 ){
   
   $sMsg = _M('tributario.diversos.dv02_loteamentos002.nao_existem_registros');
@@ -198,7 +198,7 @@ $matricula = $j01_matric;
 //echo pg_numrows($totvalor);
 //db_fieldsmemory($totvalor,0,true,true);exit;
 
-for ($x = 0 ; $x < pg_numrows($result);$x++){
+for ($x = 0 ; $x < ($result ? pg_numrows($result) : null);$x++){
 //for ($x = 0 ; $x < 20;$x++){
   db_fieldsmemory($result,$x);
   if (($pdf->gety() > $pdf->h - 30) || $pag == 1){

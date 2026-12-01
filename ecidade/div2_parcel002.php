@@ -148,7 +148,7 @@ $sql .= " where v07_instit = ".db_getsession('DB_instit')." $where $order_by ";
 
 $result = db_query($sql);
 
-if (pg_numrows($result) == 0){
+if (($result ? pg_numrows($result) : null) == 0){
   db_redireciona('db_erros.php?fechar=true&db_erro=Não existem parcelamentos.');
 }
 
@@ -224,7 +224,7 @@ $totValorContribAtivo          = 0;
 
 $corcab      = '210';
 
-for($x = 0; $x < pg_numrows($result);$x++){
+for($x = 0; $x < ($result ? pg_numrows($result) : null);$x++){
   db_fieldsmemory($result,$x);
   
   if ($pdf->gety() > $pdf->h - 30 || $troca != 0 ){
@@ -298,7 +298,7 @@ for($x = 0; $x < pg_numrows($result);$x++){
 		$sqlOutrosNomes .= "  where k00_numpre = $v07_numpre ";
 		$sqlOutrosNomes .= "    and k00_numcgm <> $v07_numcgm ";
 		$rsOutrosNomes   = db_query($sqlOutrosNomes);
-		$intNumrows      = pg_numrows($rsOutrosNomes);
+		$intNumrows      = ($rsOutrosNomes ? pg_numrows($rsOutrosNomes) : null);
 	
 		if($intNumrows > 1){
 	    $pdf->cell(60,$alt,'',0,0,"L",1);

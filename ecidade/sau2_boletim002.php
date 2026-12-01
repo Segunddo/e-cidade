@@ -85,7 +85,7 @@ $sql_rel = " SELECT    prontproced.sd29_i_procedimento,
                                         procfaixaetaria.sd16_i_faixaetaria";
 
 $query = @db_query($sql_rel);
-$linhas = @pg_num_rows($query);
+$linhas = @($query ? pg_num_rows($query) : null);
 
 if($linhas == 0){
  echo "<table width='100%'>
@@ -96,7 +96,7 @@ if($linhas == 0){
  exit;
 }
 $query_und = @db_query($sql_und);
-$linhas_und = @pg_num_rows($query_und);
+$linhas_und = @($query_und ? pg_num_rows($query_und) : null);
 
 
 $pdf = new PDF();

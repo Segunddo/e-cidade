@@ -57,7 +57,7 @@ $sSqlReceitas .= "union ";
 $sSqlReceitas .= "select distinct j23_recorg as j18_receit, j23_recdst as oneracao from iptucalcconfrec where j23_anousu = $anousu and j23_tipo = 1";
 
 $rsReceitas = db_query($sSqlReceitas);
-$iLinhasRec = pg_numrows($rsReceitas);
+$iLinhasRec = ($rsReceitas ? pg_numrows($rsReceitas) : null);
 $aRecIptu   = array();
 $aRecOnera  = array();
 $sRecIptu   = "";
@@ -150,7 +150,7 @@ $sql = "
 ";
 
 $result = db_query($sql) or die($sql);
-$linhas = pg_num_rows($result);
+$linhas = ($result ? pg_num_rows($result) : null);
 
 $sqlemdia = "
   select
@@ -381,7 +381,7 @@ order by
 ";
 //die($sqlemdia);
 $resultemdia = db_query($sqlemdia) or die($sqlemdia);
-$linhasemdia = pg_num_rows($resultemdia);
+$linhasemdia = ($resultemdia ? pg_num_rows($resultemdia) : null);
 
 $sqlporparcela = "
 select
@@ -468,7 +468,7 @@ if ($zona != 0 || $zona != "") {
 }
 $sqlzona    = " select * from zonas " . $where_zona;
 $resultzona = db_query($sqlzona);
-$linhaszona = pg_num_rows($resultzona);
+$linhaszona = ($resultzona ? pg_num_rows($resultzona) : null);
 
 $head1 = "ESTATÍSTICAS DO IPTU CALCULADO E PAGO ";
 $head2 = "Exercício:" . $anousu;
@@ -667,7 +667,7 @@ for ($x = 0; $x < $linhasemdia; $x++) {
 
 $array_parcs = array();
 
-for ($reg = 0; $reg < pg_num_rows($resultporparcela); $reg++) {
+for ($reg = 0; $reg < ($resultporparcela ? pg_num_rows($resultporparcela) : null); $reg++) {
   db_fieldsmemory($resultporparcela, $reg);
 
   // arrecad

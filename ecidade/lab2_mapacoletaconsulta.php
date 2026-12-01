@@ -19,8 +19,8 @@ try {
     $data1 = explode('/', $oGet->dataInicial);
     $data2 = explode('/', $oGet->dataFinal);
 
-    $dataInicial = date("Y-m-d", mktime(0, 0, 0, $data1[1], $data1[0], $data1[2]));
-    $dataFinal = date("Y-m-d", mktime(0, 0, 0, $data2[1], $data2[0], $data2[2]));
+    $dataInicial = date("Y-m-d", (!(is_string($data1[1]) && !is_numeric($data1[1]) && !preg_match('/^\s*[+-]?\d/', $data1[1])) && !(is_string($data1[0]) && !is_numeric($data1[0]) && !preg_match('/^\s*[+-]?\d/', $data1[0])) && !(is_string($data1[2]) && !is_numeric($data1[2]) && !preg_match('/^\s*[+-]?\d/', $data1[2])) ? mktime(0, 0, 0, (is_string($data1[1]) && !is_numeric($data1[1]) ? (int) $data1[1] : $data1[1]), (is_string($data1[0]) && !is_numeric($data1[0]) ? (int) $data1[0] : $data1[0]), (is_string($data1[2]) && !is_numeric($data1[2]) ? (int) $data1[2] : $data1[2])) : false));
+    $dataFinal = date("Y-m-d", (!(is_string($data2[1]) && !is_numeric($data2[1]) && !preg_match('/^\s*[+-]?\d/', $data2[1])) && !(is_string($data2[0]) && !is_numeric($data2[0]) && !preg_match('/^\s*[+-]?\d/', $data2[0])) && !(is_string($data2[2]) && !is_numeric($data2[2]) && !preg_match('/^\s*[+-]?\d/', $data2[2])) ? mktime(0, 0, 0, (is_string($data2[1]) && !is_numeric($data2[1]) ? (int) $data2[1] : $data2[1]), (is_string($data2[0]) && !is_numeric($data2[0]) ? (int) $data2[0] : $data2[0]), (is_string($data2[2]) && !is_numeric($data2[2]) ? (int) $data2[2] : $data2[2])) : false));
 
     $codigoLaboratorio = $oGet->laboratorio;
     $codigoSetor = $oGet->setor;

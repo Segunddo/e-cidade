@@ -43,7 +43,7 @@ $head4 = "ORDEM: " . ($order == "e"?"ENDERECO":($order == "z01_nome"?"NOME":"MAT
 
 function getRows($sql) {
     $result = db_query($sql);
-    while($row = pg_fetch_assoc($result)) {
+    while($row = ($result ? pg_fetch_assoc($result) : null)) {
         yield $row;
     }
 }

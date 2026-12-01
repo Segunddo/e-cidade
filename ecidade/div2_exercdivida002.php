@@ -389,7 +389,7 @@ if ($proced != "" or $agproced == "S") {
 }
 //die($sql_exe);
 $result = db_query($sql_exe);
-if(pg_numrows($result)==0){
+if(($result ? pg_numrows($result) : null)==0){
   db_redireciona('db_erros.php?fechar=true&db_erro=Não existem dividas em aberto. ($exercicios).');
 }
 //die ($sql);
@@ -407,7 +407,7 @@ $totalcor = 0;
 $totaljur = 0;
 $totalmul = 0;
 $totalval = 0;
-for ($x = 0 ; $x < pg_numrows($result);$x++){
+for ($x = 0 ; $x < ($result ? pg_numrows($result) : null);$x++){
   db_fieldsmemory($result,$x);
   if (($pdf->gety() > $pdf->h - 30) || $pag == 1){
     if($agproced == "S"){

@@ -49,7 +49,7 @@ $SQL= "  SELECT sd02_i_codigo,
       ";
 
 $Query = @db_query($SQL);
-$Linhas = @pg_num_rows($Query);
+$Linhas = @($Query ? pg_num_rows($Query) : null);
 if($Linhas == 0){
  echo "<table width='100%'>
         <tr>
@@ -67,7 +67,7 @@ $pri=true;
 $int_atendido  = 0;
 $int_cancelado = 0;
 $int_naocomp   = 0;
- $Array = pg_fetch_row($Query,0);
+ $Array = ($Query ? pg_fetch_row($Query,0) : null);
  $int_unidade = 0;
  $int_medico  = $Array[2];
  $str_unidade = $Array[1];
@@ -76,7 +76,7 @@ $int_naocomp   = 0;
  $pdf->setfillcolor(235);
  $pdf->setfont('arial','b',7);
  for ($i = 0;$i < $Linhas; $i++){
-  $Array = pg_fetch_row($Query,$i);
+  $Array = ($Query ? pg_fetch_row($Query,$i) : null);
   if( $int_unidade != $Array[0] ){
       $int_atendido  = '0';
       $int_naocomp   = '0';
