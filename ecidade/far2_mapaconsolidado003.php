@@ -55,11 +55,11 @@ $qr = db_query($sql) ;
 
 
 
-if(pg_num_rows($qr) == 0){
+if(($qr ? pg_num_rows($qr) : null) == 0){
    echo  '<option value="0">Não</option>';
    
 }else{
-while($ln = pg_fetch_assoc($qr)){
+while($ln = ($qr ? pg_fetch_assoc($qr) : null)){
     if($ln['fa16_i_periodo']==1){ //dia
       for($x=1;$x<=31;$x++){
        echo '<option value="1D">'.$x.'</option>';

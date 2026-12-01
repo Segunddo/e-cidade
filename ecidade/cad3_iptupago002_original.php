@@ -61,7 +61,7 @@ group by k00_receit,k02_drecei
 //$exercicio = db_getsession("DB_anousu");
 $sql = "select count(*) from iptucalc where j23_anousu = $exercicio";
 $result = db_query($sql);
-$totcontrib = pg_result($result,0);
+$totcontrib = ($result ? pg_result($result,0) : null);
 $sql = "
 select * from
 	(select k00_receit as rec_pago,
@@ -230,7 +230,7 @@ select * from
 	on kk.rec_parc5 = x.rec_pago
        "; 
 $result = db_query($sql);
-$num = pg_numrows($result);
+$num = ($result ? pg_numrows($result) : null);
 // j23_matric, z01_nome, percentual, valordb, valorsap, diferenca
 $linha = 60;
 //$pdf->MultiCell(0,4,"teste",0,"J",0,0);

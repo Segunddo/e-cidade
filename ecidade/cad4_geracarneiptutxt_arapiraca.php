@@ -167,13 +167,13 @@ $sSqlReceitas .= "union ";
 $sSqlReceitas .= "select distinct j23_recdst as j18_receit from iptucalcconfrec where j23_anousu = $anousu and j23_tipo = 1";
 
 $rsReceitas = db_query($sSqlReceitas);
-$iLinhasRec = pg_numrows($rsReceitas);
+$iLinhasRec = ($rsReceitas ? pg_numrows($rsReceitas) : null);
 
 if($iLinhasRec>0) {
   //
   $aRec = array();
   for($indx=0; $indx<$iLinhasRec; $indx++) {
-    $aRec[] = pg_result($rsReceitas, $indx, "j18_receit");
+    $aRec[] = ($rsReceitas ? pg_result($rsReceitas, $indx, "j18_receit") : null);
   }
   $iRecMin = min($aRec);
   $sListaReceitas = implode(",", $aRec);
@@ -321,7 +321,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
       $quantos = 0;
       $cliptubase = new cl_iptubase;
 
-      $total_reg = pg_numrows($resultprinc);
+      $total_reg = ($resultprinc ? pg_numrows($resultprinc) : null);
 
       if ($quantescolhida == "") {
         $quantidade = $total_reg;
@@ -360,7 +360,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
         }
 
         $resultmat = $cliptubase->proprietario_record($cliptubase->proprietario_query($j23_matric));
-        if (pg_numrows($resultmat) == 0) {
+        if (($resultmat ? pg_numrows($resultmat) : null) == 0) {
           continue;
         }
         db_fieldsmemory($resultmat, 0);
@@ -375,7 +375,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
         inner join iptunaogeracarnesetqua on j66_sequencial = j67_naogeracarne
         where j67_setor = '$j34_setor' and j67_quadra = '$j34_quadra' ";
         $resultgera = db_query($sqlnaogera) or die($sqlnaogera);
-        if (pg_numrows($resultgera) > 0) {
+        if (($resultgera ? pg_numrows($resultgera) : null) > 0) {
           continue;
         }
 
@@ -384,7 +384,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
         where j68_numcgm = $z01_cgmpri
         ";
         $resultgeracgm = db_query($sqlnaogeracgm) or die($sqlnaogeracgm);
-        if (pg_numrows($resultgeracgm) > 0) {
+        if (($resultgeracgm ? pg_numrows($resultgeracgm) : null) > 0) {
           continue;
         }
 
@@ -400,7 +400,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
 				$sqvalorMax  = "select sum(k00_valor) as viptu from arrecad where k00_numpre = $j20_numpre ";
 
 				$rsValorMax = db_query($sqvalorMax) or die($sqvalorMax);
-				$intNumrowsValorMax = pg_numrows($rsValorMax);
+				$intNumrowsValorMax = ($rsValorMax ? pg_numrows($rsValorMax) : null);
 				if($intNumrowsValorMax > 0){
 					db_fieldsmemory($rsValorMax,0);
 				}
@@ -447,12 +447,12 @@ for ($vez = 0; $vez <= 1; $vez++) {
 
         $sqlfin = "select * from iptunump where j20_anousu = $anousu and j20_matric = $j23_matric";
         $resultfin = db_query($sqlfin) or die($sqlfin);
-        if (pg_numrows($resultfin) > 0) {
+        if (($resultfin ? pg_numrows($resultfin) : null) > 0) {
           db_fieldsmemory($resultfin, 0);
 
           $sqlsetfisc = "select * from lotesetorfiscal inner join iptubase on j01_idbql = j91_idbql where j01_matric = $j23_matric";
           $resultsetfisc = db_query($sqlsetfisc);
-          if (pg_numrows($resultsetfisc) == 0) {
+          if (($resultsetfisc ? pg_numrows($resultsetfisc) : null) == 0) {
             $j91_codigo = 0;
           } else {
             db_fieldsmemory($resultsetfisc,0);
@@ -472,7 +472,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
                         limit 1";
 
           $resultjuros = db_query($sqljuros);
-          if (pg_numrows($resultjuros) == 0) {
+          if (($resultjuros ? pg_numrows($resultjuros) : null) == 0) {
             $k02_juros  = 0;
             $k140_faixa = 0;
           } else {
@@ -481,7 +481,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
 
           $sqlisen = "select j46_codigo, j45_descr, j46_dtinc, j46_tipo from iptuisen inner join isenexe on j46_codigo = j47_codigo and j47_anousu = $anousu inner join tipoisen on j46_tipo = j45_tipo where j46_matric = $j23_matric";
           $resultisen = db_query($sqlisen);
-          if (pg_numrows($resultisen) == 0) {
+          if (($resultisen ? pg_numrows($resultisen) : null) == 0) {
             $j46_tipo = 0;
             $j46_codigo = 0;
             $j45_descr = "";
@@ -508,7 +508,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
 									        order by k00_numpar ";
           $resultfinarrecad = db_query($sqlarrecad) or die($sqlarrecad);
           $aParecelasArrecad = db_utils::getCollectionByRecord($resultfinarrecad);
-          if (pg_numrows($resultfinarrecad) == 0) {
+          if (($resultfinarrecad ? pg_numrows($resultfinarrecad) : null) == 0) {
             continue;
           }
 
@@ -528,7 +528,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
             limit 1";
             $resultfinparcobrig = db_query($sqlparcobrig) or die($sqlparcobrig);
 
-            if (pg_numrows($resultfinparcobrig) == 0) {
+            if (($resultfinparcobrig ? pg_numrows($resultfinparcobrig) : null) == 0) {
               $passar = false;
             }
 
@@ -543,7 +543,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
             a.k00_dtvenc < '" . date("Y-m-d", db_getsession("DB_datausu")) . "'";
             $resultfinpripaga = db_query($sqlfinpripaga) or die($sqlfinpripaga);
 
-            if (pg_numrows($resultfinpripaga) > 0) {
+            if (($resultfinpripaga ? pg_numrows($resultfinpripaga) : null) > 0) {
               $passar = false;
             }
 
@@ -557,7 +557,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
             limit 1";
             $resultfinpripaga = db_query($sqlfinpripaga) or die($sqlfinpripaga);
 
-            if (pg_numrows($resultfinpripaga) == 1) {
+            if (($resultfinpripaga ? pg_numrows($resultfinpripaga) : null) == 1) {
               $passar = false;
             }
 
@@ -719,7 +719,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
             from iptucalv
             where j21_anousu = $anousu and j21_matric = $j23_matric";
             $resultcalc = db_query($sqlcalc) or die($sqlcalc);
-            if (pg_numrows($resultcalc) == 0) {
+            if (($resultcalc ? pg_numrows($resultcalc) : null) == 0) {
               $total_j21_valor = 0;
               $quant_taxas = 0;
             } else {
@@ -741,7 +741,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
             j21_receit in (select j19_receit from iptutaxa where j19_anousu = $anousu)
             ";
             $resultcalc = db_query($sqlcalc) or die($sqlcalc);
-            if (pg_numrows($resultcalc) == 0) {
+            if (($resultcalc ? pg_numrows($resultcalc) : null) == 0) {
               $total_j21_valor = 0;
               $quant_taxas = 0;
             } else {
@@ -774,8 +774,8 @@ for ($vez = 0; $vez <= 1; $vez++) {
             $iptudesconto  = 0;
             $iptutotal 	   = 0;
 
-            if (pg_numrows($resultiptu) > 0) {
-              for ($iptu = 0; $iptu < pg_numrows($resultiptu); $iptu++) {
+            if (($resultiptu ? pg_numrows($resultiptu) : null) > 0) {
+              for ($iptu = 0; $iptu < ($resultiptu ? pg_numrows($resultiptu) : null); $iptu++) {
                 db_fieldsmemory($resultiptu, $iptu);
                 $iptucor 	 	  += (float) substr($fc_calcula,14,13);
                 $iptujuros 	  += (float) substr($fc_calcula,27,13);
@@ -816,7 +816,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
             inner join iptubase on j01_matric = j39_matric
             where j39_matric = $j23_matric and j39_dtdemo is null and j01_baixa is null limit 1";
             $resultvalorm2 = db_query($sqlvalorm2);
-            if (pg_numrows($resultvalorm2) == 0) {
+            if (($resultvalorm2 ? pg_numrows($resultvalorm2) : null) == 0) {
 
               $sqlvalorm2 = "	select 	j49_face as j37_face,
               j81_valorterreno as j37_valor, j37_outros,
@@ -828,7 +828,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
               inner join testada on j49_face = j36_face and j49_idbql = j36_idbql
               where j49_idbql = $j01_idbql";
               $resultvalorm2 = db_query($sqlvalorm2);
-              if (pg_numrows($resultvalorm2) == 0) {
+              if (($resultvalorm2 ? pg_numrows($resultvalorm2) : null) == 0) {
 
                 if ($gerar == "dados") {
                   fputs($clabre_arquivo->arquivo, str_pad($j37_face, 10));
@@ -855,7 +855,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
 
             $resultcalc = db_query("select sum(j22_valor) as j22_valor from iptucale where	j22_anousu = $anousu and j22_matric = $j23_matric");
 
-            if (pg_numrows($resultcalc) > 0) {
+            if (($resultcalc ? pg_numrows($resultcalc) : null) > 0) {
               db_fieldsmemory($resultcalc, 0);
             } else {
               $j22_valor = 0;
@@ -901,11 +901,11 @@ for ($vez = 0; $vez <= 1; $vez++) {
                               and k00_percdes  = $percunica ";
 								$resultfin = db_query($sqlfin) or die($sqlfin);
 
-								if (pg_num_rows($resultfin) > 0) {
+								if (($resultfin ? pg_num_rows($resultfin) : null) > 0) {
 
 
 
-									for ($unicont = 0; $unicont < pg_numrows($resultfin); $unicont ++) {
+									for ($unicont = 0; $unicont < ($resultfin ? pg_numrows($resultfin) : null); $unicont ++) {
 										db_fieldsmemory($resultfin, $unicont);
 
 										$uvlrhis      = substr($fc_calcula,1,13);
@@ -947,7 +947,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
 					$sqltipo = " select k00_tipo from arrecad where k00_numpre = $k00_numpre limit 1 ";
 					$rsTipo  = db_query($sqltipo);
 
-					if (pg_numrows($rsTipo) == 0) {
+					if (($rsTipo ? pg_numrows($rsTipo) : null) == 0) {
 						echo "Erro ao processar tipos de debito! Contate suporte!";
 						exit;
 					}
@@ -989,7 +989,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
                                    where k00_tipo = {$k00_tipo}";
                           $result = db_query($sql);
 
-                         if (pg_numrows($result)==0){
+                         if (($result ? pg_numrows($result) : null)==0){
                             echo "O código do banco não esta cadastrado no arquivo arretipo para este tipo!";
                             exit;
                          }
@@ -1112,10 +1112,10 @@ for ($vez = 0; $vez <= 1; $vez++) {
             // inicio parceladas
             if ($resultfinarrecad != false) {
 
-              if (pg_numrows($resultfinarrecad) > 0) {
+              if (($resultfinarrecad ? pg_numrows($resultfinarrecad) : null) > 0) {
 
                 if ($gerar == "dados") {
-                  fputs($clabre_arquivo->arquivo, str_pad(pg_numrows($resultfinarrecad),3,"0",STR_PAD_LEFT));
+                  fputs($clabre_arquivo->arquivo, str_pad(($resultfinarrecad ? pg_numrows($resultfinarrecad) : null),3,"0",STR_PAD_LEFT));
                   fputs($clabre_arquivo->arquivo, "PARCELADOS");
                   fputs($clabre_arquivo->arquivo, db_formatar($k02_juros, 'f', ' ', 15));
                   fputs($clabre_arquivo->arquivo, db_formatar($k140_faixa, 'f', ' ', 15));
@@ -1130,8 +1130,8 @@ for ($vez = 0; $vez <= 1; $vez++) {
                 $iMaxParc = 0;
                 for ($unicont = 1; $unicont <= 12; $unicont ++) {
 
-                  for ($a=0;$a<pg_numrows($resultfinarrecad);$a++) {
-                    if (pg_result($resultfinarrecad,$a,"k00_numpar") == $unicont ) {
+                  for ($a=0;$a<($resultfinarrecad ? pg_numrows($resultfinarrecad) : null);$a++) {
+                    if (($resultfinarrecad ? pg_result($resultfinarrecad,$a,"k00_numpar") : null) == $unicont ) {
                       db_fieldsmemory($resultfinarrecad, $a);
                       $achoua=true;
                       $iMaxParc = $unicont;
@@ -1152,7 +1152,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
                     $data_calc   = date("Y-m-d",db_getsession("DB_datausu"));
                     $sql_calcula = "select fc_calcula({$k00_numpre}, {$k00_numpar}, 0, '{$data_calc}', '{$data_calc}', $anousu)";
                     $rsCalcula = db_query($sql_calcula);
-                    if(pg_numrows($rsCalcula)>0) {
+                    if(($rsCalcula ? pg_numrows($rsCalcula) : null)>0) {
 
                       db_fieldsmemory($rsCalcula, 0);
                       $k00_valor = (float) substr($fc_calcula,14,13) +
@@ -1221,7 +1221,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
                                 where k00_tipo = {$k00_tipo}";
                        $result = db_query($sql);
 
-                      if (pg_numrows($result)==0){
+                      if (($result ? pg_numrows($result) : null)==0){
                          echo "O código do banco não esta cadastrado no arquivo arretipo para este tipo!";
                          exit;
                       }
@@ -1378,7 +1378,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
               $resultpagas = db_query($sqlpagas) or die($sqlpagas);
 
               if ($gerar == "dados") {
-                if (pg_numrows($resultpagas) == 0) {
+                if (($resultpagas ? pg_numrows($resultpagas) : null) == 0) {
                   $dtpago 		= "          ";
                   $k00_valor 	= 0;
                 } else {
@@ -1414,7 +1414,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
             inner join arrepaga on arrepaga.k00_numpre = j20_numpre
             where j20_numpre = $j20_numpre) as x";
             $resultpagas = db_query($sqlpagas) or die($sqlpagas);
-            if (pg_numrows($resultpagas) == 0) {
+            if (($resultpagas ? pg_numrows($resultpagas) : null) == 0) {
               $valorpago = 0;
             } else {
               db_fieldsmemory($resultpagas, 0);
@@ -1512,9 +1512,9 @@ for ($vez = 0; $vez <= 1; $vez++) {
             }
 
             $resultcalc = db_query($sqlcalc) or die($sqlcalc);
-            if (pg_numrows($resultcalc) > 0) {
+            if (($resultcalc ? pg_numrows($resultcalc) : null) > 0) {
 
-              for ($vlr = 0; $vlr < pg_numrows($resultcalc); $vlr ++) {
+              for ($vlr = 0; $vlr < ($resultcalc ? pg_numrows($resultcalc) : null); $vlr ++) {
                 db_fieldsmemory($resultcalc, $vlr);
                 if ($gerar == "dados") {
 
@@ -1546,7 +1546,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
                     fputs($clabre_arquivo->arquivo, str_pad(db_formatar($j21_quant, 'f', ' ', 10),"0",STR_PAD_LEFT));
 
                     fputs($clabre_arquivo->arquivo, str_pad(db_formatar($j21_valor, 'f', ' ', 18), 18, ' ', STR_PAD_LEFT));
-                    fputs($clabre_arquivo->arquivo, str_pad(db_formatar($j21_valor / pg_numrows($resultfin2), 'f', ' ', 18), 18, ' ', STR_PAD_LEFT));
+                    fputs($clabre_arquivo->arquivo, str_pad(db_formatar($j21_valor / ($resultfin2 ? pg_numrows($resultfin2) : null), 'f', ' ', 18), 18, ' ', STR_PAD_LEFT));
 
                   }
                 } else {
@@ -1584,7 +1584,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
             inner join testpri on j49_idbql = testada.j36_idbql
             where j01_matric = $j23_matric";
             $resulttestada = db_query($sqltestada) or die($sqltestada);
-            if (pg_numrows($resulttestada) > 0) {
+            if (($resulttestada ? pg_numrows($resulttestada) : null) > 0) {
               db_fieldsmemory($resulttestada, 0);
             } else {
               $j36_testad = 0;
@@ -1595,7 +1595,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
             where j39_dtdemo is null and
             j39_matric = $j23_matric";
             $resultsqlareaconstr = db_query($sqlareaconstr) or die($sqlareaconstr);
-            if (pg_numrows($resulttestada) > 0) {
+            if (($resulttestada ? pg_numrows($resulttestada) : null) > 0) {
               db_fieldsmemory($resultsqlareaconstr, 0);
             } else {
               $j39_area = 0;
@@ -1605,7 +1605,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
             from iptuant
             where j40_matric = $j23_matric";
             $resultiptuant = db_query($sqliptuant) or die($sqliptuant);
-            if (pg_numrows($resultiptuant) > 0) {
+            if (($resultiptuant ? pg_numrows($resultiptuant) : null) > 0) {
               db_fieldsmemory($resultiptuant, 0);
             } else {
               $j40_refant = "";
@@ -1632,7 +1632,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
               $sqltipo = "select q92_tipo as tipodeb from cfiptu inner join cadvencdesc on q92_codigo = j18_vencim where j18_anousu = $anousu";
               $resulttipo = db_query($sqltipo) or die($sqltipo);
 
-              if (pg_numrows($resulttipo) == 0) {
+              if (($resulttipo ? pg_numrows($resulttipo) : null) == 0) {
                 $tipodeb = 1;
               } else {
                 db_fieldsmemory($resulttipo,0);
@@ -1640,7 +1640,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
 
               $result = db_query("select k00_tipo,k00_codbco,k00_codage,k00_descr,k00_hist1,k00_hist2,k00_hist3,k00_hist4,k00_hist5,k00_hist6,k00_hist7,k00_hist8,k03_tipo from arretipo where k00_tipo = $tipodeb");
 
-              if(pg_numrows($result)==0){
+              if(($result ? pg_numrows($result) : null)==0){
                 echo "O código do banco não esta cadastrado no arquivo arretipo para este tipo!";
                 exit;
               }
@@ -1664,7 +1664,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
               where m.k00_numpre = $j20_numpre and a.k00_dtvenc > current_date";
               $resultfinvcto = db_query($sqlfinvcto);
 
-              if (pg_numrows($resultfinvcto) == 0) {
+              if (($resultfinvcto ? pg_numrows($resultfinvcto) : null) == 0) {
                 db_msgbox("Problema ao definir vcto do recibo! Contate suporte!");
                 exit;
               }
@@ -1684,7 +1684,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
                 exit;
               }
 
-              for ($recibo=0; $recibo < pg_numrows($resultfinrecibo); $recibo++) {
+              for ($recibo=0; $recibo < ($resultfinrecibo ? pg_numrows($resultfinrecibo) : null); $recibo++) {
 
                 db_fieldsmemory($resultfinrecibo, $recibo);
                 try {
@@ -1796,9 +1796,9 @@ for ($vez = 0; $vez <= 1; $vez++) {
               order by k00_receit	";
               $resultfinarrecadrecgeral = db_query($sqlarrecadrecgeral) or die($sqlarrecadrecgeral);
 
-              if (pg_numrows($resultfinarrecadrecgeral) > 0) {
+              if (($resultfinarrecadrecgeral ? pg_numrows($resultfinarrecadrecgeral) : null) > 0) {
                 for ($unicont = 1; $unicont <= 12; $unicont ++) {
-                  for ($rec=0; $rec < pg_numrows($resultfinarrecadrecgeral); $rec++) {
+                  for ($rec=0; $rec < ($resultfinarrecadrecgeral ? pg_numrows($resultfinarrecadrecgeral) : null); $rec++) {
                     db_fieldsmemory($resultfinarrecadrecgeral, $rec);
                     fputs($clabre_arquivo->arquivo, db_contador("PARC" . str_pad($unicont,3,"0", STR_PAD_LEFT) . str_pad($k00_receit,3,"0", STR_PAD_LEFT),"PARCELA $unicont - RECEITA $k00_receit",$contador,3));
                     fputs($clabre_arquivo->arquivo, db_contador("REC" . str_pad($unicont,3,"0", STR_PAD_LEFT) . str_pad($k00_receit,3,"0", STR_PAD_LEFT),"RECEITA $k00_receit - PARCELA $unicont",$contador,3));
@@ -1811,7 +1811,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
               // inicio parcelas com receitas
               for ($unicont = 1; $unicont <= 12; $unicont ++) {
 
-                for ($rec=0; $rec < pg_numrows($resultfinarrecadrecgeral); $rec++) {
+                for ($rec=0; $rec < ($resultfinarrecadrecgeral ? pg_numrows($resultfinarrecadrecgeral) : null); $rec++) {
                   db_fieldsmemory($resultfinarrecadrecgeral, $rec);
 
                   $achoua=false;
@@ -1826,7 +1826,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
                   case when $k00_receit in ($sListaReceitas) then k00_receit in ($sListaReceitas) else k00_receit = $k00_receit end";
                   $resultfinarrecadrec = db_query($sqlarrecadrec) or die($sqlarrecadrec);
 
-                  if (pg_numrows($resultfinarrecadrec) == 0) {
+                  if (($resultfinarrecadrec ? pg_numrows($resultfinarrecadrec) : null) == 0) {
                     $k00_valor  = 0;
                   } else {
                     db_fieldsmemory($resultfinarrecadrec, 0);
@@ -1858,7 +1858,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
                   }
                   $resultisencao = db_query($sqlisencao) or die($sqlisencao);
 
-                  if (pg_numrows($resultisencao) == 0 or $k00_valor > 0) {
+                  if (($resultisencao ? pg_numrows($resultisencao) : null) == 0 or $k00_valor > 0) {
                     fputs($clabre_arquivo->arquivo, db_formatar($k00_valor, 'f', ' ', 15));
                   } else {
                     fputs($clabre_arquivo->arquivo, str_pad("", 15, ' ', STR_PAD_LEFT));
@@ -1941,20 +1941,20 @@ include(modification("cad4_geracarneiptutxtParcelasOpcionais.php"));
           $sqlnaogeracgm = "select j68_numcgm, z01_nome from iptunaogeracarnecgm inner join cgm on z01_numcgm = j68_numcgm order by j68_numcgm";
           $resultnaogeracgm = db_query($sqlnaogeracgm) or die($sqlnaogeracgm);
 
-          if (pg_numrows($resultnaogeracgm) > 0) {
+          if (($resultnaogeracgm ? pg_numrows($resultnaogeracgm) : null) > 0) {
             fputs($clabre_arquivo->arquivo, "{$sQuebraLinha}{$sQuebraLinha}{$sQuebraLinha}");
             fputs($clabre_arquivo->arquivo, "LISTA DE CGM NAO GERADOS: {$sQuebraLinha}");
             fputs($clabre_arquivo->arquivo, "{$sQuebraLinha}");
           }
 
-          for ($naogeracgm = 0; $naogeracgm < pg_numrows($resultnaogeracgm); $naogeracgm++) {
+          for ($naogeracgm = 0; $naogeracgm < ($resultnaogeracgm ? pg_numrows($resultnaogeracgm) : null); $naogeracgm++) {
             db_fieldsmemory($resultnaogeracgm, $naogeracgm);
 
             fputs($clabre_arquivo->arquivo, str_pad($j68_numcgm, 6, "0", STR_PAD_LEFT) . " - $z01_nome{$sQuebraLinha}");
 
           }
           fputs($clabre_arquivo->arquivo, "{$sQuebraLinha}");
-          fputs($clabre_arquivo->arquivo, "TOTAL DE CGM A NAO GERAR: " . pg_numrows($resultnaogeracgm) . "{$sQuebraLinha}");
+          fputs($clabre_arquivo->arquivo, "TOTAL DE CGM A NAO GERAR: " . ($resultnaogeracgm ? pg_numrows($resultnaogeracgm) : null) . "{$sQuebraLinha}");
           fputs($clabre_arquivo->arquivo, "{$sQuebraLinha}");
 
           if ($filtroprinc == "normal") {

@@ -87,7 +87,7 @@ $sCampos = "m.*, rhcbo.*, especmedico.*, medicos.*, prontprofatend.*, z01_v_nome
 $sWhere  = "s104_i_prontuario = {$chavepesquisaprontuario}";
 $result_prontprofatend = db_query( $clprontprofatend->sql_query_ext( null, $sCampos , "s104_i_codigo", $sWhere ) );
 
-if ( pg_num_rows($result_prontprofatend) > 0 ) {
+if ( ($result_prontprofatend ? pg_num_rows($result_prontprofatend) : null) > 0 ) {
 
 	$obj_prontprofatend = db_utils::fieldsMemory( $result_prontprofatend, 0 );
 	if ( !isset($sd29_i_profissional) ) {
@@ -118,7 +118,7 @@ if ( isset($incluir) ) {
 
 		db_inicio_transacao();
 
-		 if ( pg_num_rows($result_prontprofatend) > 0 ) {
+		 if ( ($result_prontprofatend ? pg_num_rows($result_prontprofatend) : null) > 0 ) {
 
 		 	if ( $clprontprofatend->sql_prontproced($chavepesquisaprontuario, $sd29_i_profissional) ) {
 
@@ -160,7 +160,7 @@ if ( isset($incluir) ) {
 } else if ( isset($alterar) ) {
 
 	db_inicio_transacao();
-	if ( pg_num_rows($result_prontprofatend) > 0 ) {
+	if ( ($result_prontprofatend ? pg_num_rows($result_prontprofatend) : null) > 0 ) {
 
 		if ( $clprontprofatend->sql_prontproced($chavepesquisaprontuario, $sd29_i_profissional) ) {
 
@@ -233,7 +233,7 @@ if( isset( $oGet->iProfissional ) && isset( $oGet->iEspecialidade ) && isset( $o
 
   $sSqlDadosProcedimento = $oDaoEspecMedico->sql_query_especmedico( null, $sCamposEspecMedico, null, $sWhereEspecMedico );
 	$rsEspecialidades      = db_query($sSqlDadosProcedimento);
-	if (pg_num_rows($rsEspecialidades) > 0) {
+	if (($rsEspecialidades ? pg_num_rows($rsEspecialidades) : null) > 0) {
 
 		db_fieldsmemory($rsEspecialidades, 0);
 		$sd29_i_profissional = $oGet->iEspecialidade;

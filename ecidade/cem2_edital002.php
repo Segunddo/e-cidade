@@ -84,7 +84,7 @@ $sql = "select distinct z01_nome,
           order by z01_nome,cm07_d_vencimento";       
 
 $result = db_query($sql);
-if(pg_numrows($result) == 0){
+if(($result ? pg_numrows($result) : null) == 0){
  echo "<table width='100%'>
        <tr>
         <td align='center'>
@@ -122,7 +122,7 @@ $head3 = "Periodo:".substr($data1,8,2)."/".substr($data1,5,2)."/".substr($data1,
   $pdf->cell(10,  4, "Quadra",      1, 0, "C", 1);
   $pdf->cell(8,   4, "Lote",        1, 1, "C", 1);
   
- for ($i = 0;$i < pg_numrows($result); $i++){
+ for ($i = 0;$i < ($result ? pg_numrows($result) : null); $i++){
  db_fieldsmemory($result,$i);
     if (($pdf->gety() > $pdf->h -30)){
       
@@ -168,6 +168,6 @@ $head3 = "Periodo:".substr($data1,8,2)."/".substr($data1,5,2)."/".substr($data1,
    $p = 1;
   }
  }
- $pdf->cell(185, 4, "Total de Registros: ".pg_numrows($result), 1, 1, "L", 1);
+ $pdf->cell(185, 4, "Total de Registros: ".($result ? pg_numrows($result) : null), 1, 1, "L", 1);
  $pdf->Output();
 ?>

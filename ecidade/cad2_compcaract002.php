@@ -121,7 +121,7 @@ $sql = "
 $result = db_query($sql);
 //db_criatabela($result);exit; 
 
-$xxnum = pg_numrows($result);
+$xxnum = ($result ? pg_numrows($result) : null);
 if ($xxnum == 0){
    db_redireciona('db_erros.php?fechar=true&db_erro=Não existem registros para o filtro selecionado.');
 }
@@ -137,7 +137,7 @@ $w = $pdf->w-10;
 $b = 0;
 $matricaux = 0;
 
-for($x = 0; $x < pg_numrows($result);$x++){
+for($x = 0; $x < ($result ? pg_numrows($result) : null);$x++){
    db_fieldsmemory($result,$x);
    if ($pdf->gety() > $pdf->h - 30 || $troca != 0 ){
       $pdf->addpage();

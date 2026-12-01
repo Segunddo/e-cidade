@@ -70,13 +70,13 @@ class NPDF extends PDF{
                                    url,
                                    logo
                             from db_config where codigo = ".db_getsession("DB_instit"));
-    $url = @pg_result($dados,0,"url");
+    $url = @($dados ? pg_result($dados,0,"url") : null);
     $this->SetXY(1,1);
-    $this->Image('imagens/files/'.pg_result($dados,0,"logo"),7,3,20);
+    $this->Image('imagens/files/'.($dados ? pg_result($dados,0,"logo") : null),7,3,20);
 
-    $nome = pg_result($dados,0,"nomeinst");
+    $nome = ($dados ? pg_result($dados,0,"nomeinst") : null);
     global $nomeinst;
-    $nomeinst = pg_result($dados,0,"nomeinst");
+    $nomeinst = ($dados ? pg_result($dados,0,"nomeinst") : null);
 
     if(strlen($nome) > 42)
       $TamFonteNome = 8;
@@ -97,11 +97,11 @@ class NPDF extends PDF{
                 z01_numcgm = 3547');
 
     $this->SetFont('Arial','BI',$TamFonteNome);
-    $this->Text(33,9,pg_result($fazenda,0,'z01_nome'));
+    $this->Text(33,9,($fazenda ? pg_result($fazenda,0,'z01_nome') : null));
     $this->SetFont('Arial','I',8);
-    $this->Text(33,14,'RUA '.trim(pg_result($fazenda,0,"z01_ender")).", Nº ".trim(pg_result($fazenda,0,"z01_numero").', '.trim(pg_result($fazenda,0,"z01_bairro"))));
-    $this->Text(33,18,trim(pg_result($fazenda,0,"z01_munic"))." - ".pg_result($fazenda,0,"z01_uf").' - CEP: '.pg_result($fazenda,0,"z01_cep"));
-    $this->Text(33,22,trim(pg_result($fazenda,0,"z01_telef")));
+    $this->Text(33,14,'RUA '.trim(($fazenda ? pg_result($fazenda,0,"z01_ender") : null)).", Nº ".trim(($fazenda ? pg_result($fazenda,0,"z01_numero") : null).', '.trim(($fazenda ? pg_result($fazenda,0,"z01_bairro") : null))));
+    $this->Text(33,18,trim(($fazenda ? pg_result($fazenda,0,"z01_munic") : null))." - ".($fazenda ? pg_result($fazenda,0,"z01_uf") : null).' - CEP: '.($fazenda ? pg_result($fazenda,0,"z01_cep") : null));
+    $this->Text(33,22,trim(($fazenda ? pg_result($fazenda,0,"z01_telef") : null)));
 
     $comprim = ($this->w - $this->rMargin - $this->lMargin);
     $Espaco = $this->w - 80 ;
@@ -146,8 +146,8 @@ $vtot_juro     = 0;
 $vtot_total    = 0;
 //-------------------
 $result_nomeusu = db_query($conn, "select nome as nomeusu from db_usuarios where id_usuario =".db_getsession("DB_id_usuario"));
-if (pg_numrows($result_nomeusu)>0){
-  $nomeusu = pg_result($result_nomeusu,0,0);
+if (($result_nomeusu ? pg_numrows($result_nomeusu) : null)>0){
+  $nomeusu = ($result_nomeusu ? pg_result($result_nomeusu,0,0) : null);
 }
 if (isset($nomeusu)&&$nomeusu!=""){
   $emissor = $nomeusu;
@@ -165,7 +165,7 @@ $sSqlFis .= " where fd01_instit = ".db_getsession("DB_instit")." and y100_sequen
 $ResulFis  =  db_query($sSqlFis);
 
 
-for ($iProcs = 0; $iProcs  <  pg_num_rows($ResulFis); $iProcs ++) { 
+for ($iProcs = 0; $iProcs  <  ($ResulFis ? pg_num_rows($ResulFis) : null); $iProcs ++) { 
   db_fieldsmemory($ResulFis,$iProcs);
 //-------------------
 
@@ -220,8 +220,8 @@ $head6 = "Período: $y60_dtini a $y60_dtfim";
 //-------------------
 $result_auto = db_query($conn, "select nl15_lancamento from fiscalizacao.fis_lanclevanta where nl15_levanta = $codlev");
 
-if (pg_numrows($result_auto)>0){
-  $auto = pg_result($result_auto,0,0);
+if (($result_auto ? pg_numrows($result_auto) : null)>0){
+  $auto = ($result_auto ? pg_result($result_auto,0,0) : null);
 }
 $head7 = "Notificação de Lançamento: $auto";
 //-----------------
@@ -376,7 +376,7 @@ for ($x=0; $x<$numrows01; $x++) {
     $sPrenche  = "TRLB";
   }
   $result2 = db_query("select y68_seq as seq ,y68_valor as vlrpag, yl63_pagoriginal as vlrpagor, y68_pgto as dtpaga from fiscalizacao.fis_levvalor inner join fiscalizacao.fis_levvalorpgtos on y63_sequencia = y68_sequencia inner join fiscalizacao.fis_valordefla on yl63_sequencia = y68_sequencia and y68_seq = yl63_seq where y63_sequencia=$y63_sequencia  and y63_codlev =$codlev");
-  $numrows2 = pg_num_rows($result2);
+  $numrows2 = ($result2 ? pg_num_rows($result2) : null);
 
   if($numrows2 > 1){
       $pdf->setfont('arial','',7);

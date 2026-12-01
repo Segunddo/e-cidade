@@ -71,7 +71,7 @@ $sql= "select * from
 
 $result = db_query($sql); 
 
-if (pg_numrows($result) == 0){
+if (($result ? pg_numrows($result) : null) == 0){
    db_redireciona('db_erros.php?fechar=true&db_erro=Não existem registros cadastrados.');
 
 }
@@ -88,7 +88,7 @@ $pdf->setfont('arial','b',8);
 $troca = 1;
 $alt = 4;$total = 0;
 $p=0;
-for($x = 0; $x < pg_numrows($result);$x++){
+for($x = 0; $x < ($result ? pg_numrows($result) : null);$x++){
    db_fieldsmemory($result,$x);
    if ($pdf->gety() > $pdf->h - 30 || $troca != 0 ){
       $pdf->addpage();
