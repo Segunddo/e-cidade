@@ -37,17 +37,23 @@ $fileName           = "tmp/dados_espelho_ponto_{$get->id}.txt";
 try {
     $jsonDadosRelatorio = fopen($fileName, 'r');
 } catch (ValueError | TypeError $e) {
+    if (PHP_VERSION_ID < 80000) {
+        throw $e;
+    }
     $jsonDadosRelatorio = false;
 }
-$lLeituraInvalida = PHP_VERSION_ID >= 80000 && $jsonDadosRelatorio === false;
-$dadosRelatorio  = unserialize($lLeituraInvalida ? null : fgets($jsonDadosRelatorio));
+$lPhp8 = PHP_VERSION_ID >= 80000;
+$lLeituraInvalida = $lPhp8 && $jsonDadosRelatorio === false;
+$dadosRelatorio  = unserialize($lLeituraInvalida ? '' : fgets($jsonDadosRelatorio));
 
-$lMostraObservacoes = $dadosRelatorio->mostraObservacoes;
-$lEmiteTodosAfastamentos = $dadosRelatorio->emiteTodosAfastamentos;
+$lMostraObservacoes = $lPhp8 ? ($dadosRelatorio->mostraObservacoes ?? false) : $dadosRelatorio->mostraObservacoes;
+$lEmiteTodosAfastamentos = $lPhp8 ? ($dadosRelatorio->emiteTodosAfastamentos ?? false) : $dadosRelatorio->emiteTodosAfastamentos;
 $matriculasComErro       = array();
 
 $head2 = "ESPELHO PONTO";
-$head3 = "Período: {$dadosRelatorio->dataInicio} - {$dadosRelatorio->dataFim}";
+$dataInicio = $lPhp8 ? ($dadosRelatorio->dataInicio ?? '') : $dadosRelatorio->dataInicio;
+$dataFim = $lPhp8 ? ($dadosRelatorio->dataFim ?? '') : $dadosRelatorio->dataFim;
+$head3 = "Período: {$dataInicio} - {$dataFim}";
 
 global $head5, $head6, $head7;
 
@@ -75,13 +81,17 @@ $oLabel->adicional = "Adic Not.";
 
 while ($lLeituraInvalida || !feof($jsonDadosRelatorio)) {
 
-    $line = $lLeituraInvalida ? null : fgets($jsonDadosRelatorio);
+    $line = $lLeituraInvalida ? '' : fgets($jsonDadosRelatorio);
     $espelhoPontoDados = unserialize($line);
 
-    if ((PHP_VERSION_ID < 80000 || is_array($espelhoPontoDados))
-        && array_key_exists('matriculasComErro', $espelhoPontoDados)
-    ) {
-        $matriculasComErro = $espelhoPontoDados['matriculasComErro'];
+    if ($lPhp8 && !is_array($espelhoPontoDados)) {
+        continue;
+    }
+
+    if (array_key_exists('matriculasComErro', $espelhoPontoDados)) {
+        if (!$lPhp8 || is_array($espelhoPontoDados['matriculasComErro'])) {
+            $matriculasComErro = $espelhoPontoDados['matriculasComErro'];
+        }
         break;
     }
 
@@ -90,6 +100,15 @@ while ($lLeituraInvalida || !feof($jsonDadosRelatorio)) {
     }
 
     if($espelhoPontoDados === false || $line === false) {
+        continue;
+    }
+
+    if ($lPhp8 && (
+        !is_object($espelhoPontoDados['dados'] ?? null)
+        || !is_array($espelhoPontoDados['aHorasJornada'] ?? null)
+        || !is_array($espelhoPontoDados['datas'] ?? null)
+        || !is_array($espelhoPontoDados['observacoes'] ?? null)
+    )) {
         continue;
     }
 
@@ -326,7 +345,13 @@ if(!empty($matriculasComErro)) {
     $pdf->Cell(192, 5, 'Erros encontrados durante o processamento do ponto', 'TB', 1, "L", 1);
 
     foreach ($matriculasComErro as $matriculas) {
+        if ($lPhp8 && !is_array($matriculas)) {
+            continue;
+        }
         foreach ($matriculas as $indice => $erro) {
+            if ($lPhp8 && !is_scalar($erro)) {
+                continue;
+            }
             $pdf->MultiCell(192, 4, $erro, 'TB', "L");
         }
     }
@@ -543,6 +568,20 @@ function totalizarHorasServidor($espelhoPonto = null)
     );
     
     if (empty($espelhoPonto)) {
+        return $totalHoras;
+    }
+
+    if (PHP_VERSION_ID >= 80000 && (
+        !is_array($espelhoPonto)
+        || !is_array($espelhoPonto['nTotalHorasNormais'] ?? null)
+        || !is_array($espelhoPonto['nTotalHorasFaltas'] ?? null)
+        || !is_array($espelhoPonto['nTotalHorasAtraso'] ?? null)
+        || !is_array($espelhoPonto['nTotalHorasExt50diurnas'] ?? null)
+        || !is_array($espelhoPonto['nTotalHorasExt50noturnas'] ?? null)
+        || !is_array($espelhoPonto['nTotalHorasExt100diurnas'] ?? null)
+        || !is_array($espelhoPonto['nTotalHorasExt100noturnas'] ?? null)
+        || !is_array($espelhoPonto['nTotalHorasAdicional'] ?? null)
+    )) {
         return $totalHoras;
     }
 

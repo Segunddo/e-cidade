@@ -197,8 +197,11 @@ get_element = document.all ?
 var TREE_ITEMS = [
                    <?php
                    try {
-                       $ponteiro = fopen($arquivogerado,"r");
+                       $ponteiro = fopen(PHP_VERSION_ID >= 80000 ? ($arquivogerado ?? '') : $arquivogerado,"r");
                    } catch (ValueError | TypeError $e) {
+                       if (PHP_VERSION_ID < 80000) {
+                           throw $e;
+                       }
                        $ponteiro = false;
                    }
                    $soma_turman = 0;

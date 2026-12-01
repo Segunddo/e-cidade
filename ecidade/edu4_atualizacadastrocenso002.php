@@ -36,8 +36,11 @@ $oPdf->addpage('L');
 $oPdf->setfillcolor(235);
 $oPdf->setfont('arial','b',7);
 try {
-    $pPonteiro = fopen($sArquivoErro,"r");
+    $pPonteiro = fopen(PHP_VERSION_ID >= 80000 ? ($sArquivoErro ?? '') : $sArquivoErro,"r");
 } catch (ValueError | TypeError $e) {
+    if (PHP_VERSION_ID < 80000) {
+        throw $e;
+    }
     $pPonteiro = false;
 }
 $lCor      = false;
@@ -53,7 +56,7 @@ while ($lLeituraInvalida || !feof($pPonteiro)) {
     $lCor = true;
   }
   
-  $sLinha = $lLeituraInvalida ? null : fgets($pPonteiro,2000);
+  $sLinha = $lLeituraInvalida ? '' : fgets($pPonteiro,2000);
   $oPdf->multicell(280,4,trim($sLinha),0,"J",$lCor,0);
   
   if ($iCont == 1) {

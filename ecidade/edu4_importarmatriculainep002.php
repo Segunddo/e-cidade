@@ -36,8 +36,11 @@ $pdf->addpage('L');
 $pdf->setfillcolor(235);
 $pdf->setfont('arial','b',7);
 try {
-    $ponteiro = fopen($arquivo_erro,"r");
+    $ponteiro = fopen(PHP_VERSION_ID >= 80000 ? ($arquivo_erro ?? '') : $arquivo_erro,"r");
 } catch (ValueError | TypeError $e) {
+    if (PHP_VERSION_ID < 80000) {
+        throw $e;
+    }
     $ponteiro = false;
 }
 $cor1 = "1";
@@ -53,7 +56,7 @@ while ($lLeituraInvalida || !feof($ponteiro)){
  }else{
   $cor = $cor1;
  }
- $linha = $lLeituraInvalida ? null : fgets($ponteiro,2000);
+ $linha = $lLeituraInvalida ? '' : fgets($ponteiro,2000);
  $pdf->multicell(280,4,trim($linha),0,"J",$cor,0);
  if($cont==1){
   $cabeçalho = trim($linha);
