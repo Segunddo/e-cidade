@@ -179,9 +179,10 @@ externo é chamado.
 loga no 7.4 e usa a mesma sessão nos dois (as sessões são compartilhadas). Quando o login do 8.5 for corrigido, a
 bateria continua igual.
 
-**O que é o "laboratório" :8187?** O Laravel 13 do grupo (alvo da migração) ainda não existe. O laboratório roda o
-Laravel 8 da base no PHP 8.5 e mostra o que quebra (hoje: o token). Quando houver o código do Laravel 13, ele entra por
-`LAR12_CODIGO` (ver [`lab/README.md`](lab/README.md)).
+**O que é o "laboratório" :8187?** O Laravel 13 do grupo (alvo da migração): Laravel 13.43 + Passport 13.12 no PHP 8.5,
+com o `vendor` de `runtime-85/` (PR #58, login do PR #87). Ele entra por `LAR12_CODIGO` + `LAR13_VENDOR` (ver
+[`lab/README.md`](lab/README.md)); sem isso o contêiner roda o Laravel 8 da base no 8.5. Resultado de 01/12 e os
+defeitos que ele achou: [`baseline/lab-lar13-resultado-2026-12-01.md`](baseline/lab-lar13-resultado-2026-12-01.md).
 
 **Por que o banco de referência tem as "migrations"?** O sistema do PR só monta o menu do Desktop com as migrations
 Laravel do PR aplicadas no banco (decisão 1(a) do guia do grupo: banco descartável, migrations rodadas só nele). O dump

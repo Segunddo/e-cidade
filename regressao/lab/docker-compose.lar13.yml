@@ -1,0 +1,12 @@
+# Acrescenta ao laboratorio (docker-compose.lar12.yml) o vendor do Laravel 13 / Passport 13 do PHP 8.5.
+# O vendor do 8.5 mora em <raiz>/runtime-85/vendor (docker/composer-85/composer-85.sh install), fora de ecidade/, e o runtime 8.5
+# o monta em /var/www/html/vendor (ver docker-compose.php85.yml do PR #87). Aqui: LAR13_VENDOR = esse caminho (absoluto).
+#
+#   LAR12_CODIGO=<raiz>/ecidade LAR13_VENDOR=<raiz>/runtime-85/vendor \
+#   docker compose -p e74-lar12 -f regressao/lab/docker-compose.lar12.yml -f regressao/lab/docker-compose.lar13.yml up -d --force-recreate
+#
+# O codigo precisa de .env proprio (nao e versionado): copie o do ecidade/ da regressao.
+services:
+  ecidade74_lar12:
+    volumes:
+      - ${LAR13_VENDOR:?informe LAR13_VENDOR}:/var/www/html/vendor

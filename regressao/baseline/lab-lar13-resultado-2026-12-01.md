@@ -1,0 +1,53 @@
+# Laboratório Laravel 13 (:8187): resultado de 01/12/2026
+
+Alvo: Laravel 13.43.0 + Passport 13.12.0 + league/oauth2-server 9.4.1 + lcobucci/jwt 5.7.0, PHP 8.5.12, `vendor` de `runtime-85/`
+(PR #58), checkout de `passport13-login` (PR #87, `79b546193`). Referência: Laravel 8.73.2 / PHP 7.4.33, baseline de 992 casos
+(`baseline/laravel/`). Banco recriado do dump pela bateria. Nada abaixo é aprovação.
+
+## Resultado
+
+| | Laravel 8 contra a própria baseline (rodada pequena, 01/12) | Laravel 13 (esta rodada) |
+|---|---|---|
+| casos | 992 | 992 |
+| IDENTICO | 719 | 421 |
+| DIVERGE | 0 | 476 |
+| INCONCLUSIVO | 273 | 95 (5xx nos dois lados) |
+| ERRO_AMBIENTE | 0 | 0 |
+
+O INCONCLUSIVO caiu de 273 para 95; o resto virou IDENTICO ou DIVERGE. O token passa a ser emitido (o `lcobucci/jwt` 5 não tem o
+bloqueio do 3.4), mas só depois dos dois ajustes de laboratório abaixo.
+
+## Defeitos do código no Laravel 13 (para a equipe de migração)
+
+Só apareceram contra o banco; os PRs #58 e #87 foram provados "sem banco".
+
+1. **`ecidade/app/Http/Middleware/CorsMiddleware.php:16`**: `$next($request)->header(...)`. No Laravel 13 o `/v4/oauth/token` devolve um
+   `Symfony\Component\HttpFoundation\Response`, sem `header()`: `Call to undefined method ...::header()` e HTTP 500. Correção: usar
+   `$response->headers->set(...)`.
+2. **Id do cliente OAuth**: o Passport 13 trata o id como UUID (`Client::uniqueIds()` inclui `id`; `find('9999999')` devolve `null`) e o
+   banco tem ids inteiros do Passport 10 (`9999999`, `1` a `5`). Resultado: `invalid_client` (401) no password grant. O banco também
+   mantém o esquema do Passport 10 (`redirect`, `password_client`, sem `grant_types`/`redirect_uris`). Correção: migrar o esquema/ids
+   ou fixar um modelo de cliente próprio.
+
+No laboratório os dois foram contornados só na cópia `~/wtlar13` (não versionada): `CorsMiddleware` com `headers->set` e um
+`Client` com `uniqueIds()` vazio. **Os números acima são "Laravel 13 com esses dois ajustes".**
+
+## As 476 divergências (classificadas por leitura dos diffs, `rodadas/lar13-0112/diffs`)
+
+| Qtde | Causa | Defeito? |
+|---|---|---|
+| 262 | validação: `"The given data was invalid."` virou a mensagem específica em português (PHP8-94, traduções pt-BR) | mudança de comportamento da API; decidir se é aceita |
+| 81 | texto de erro do PHP 8 (`Undefined index: x` → `Undefined array key "x"`, `Trying to get property 'id' of non-object` → `Attempt to read property "id" on null`) | só a redação, mas o código lê índice sem checar |
+| 17 | texto de erro SQL: o Laravel 13 acrescenta `Connection: pgsql, Host: ..., Port: ..., Database: ...` | só a redação |
+| 4 | tipo do valor: `"tx_banc": "0"` virou `0` (string para número) em `/v4/api/configuracao/instituicao` e `.../search` | **sim**, o cliente da API vê tipo diferente |
+| 3 | OAuth: erro `{"error": true, "message": ...}` e HTTP 500 viram `{"error": "invalid_grant", "error_description": ...}` e 400/401 | mudança do Passport 13 |
+| 3 | `artisan list/env/migrate:status`: texto do console | só a redação |
+| 106 | "outro": inclui `first_page_url` com `localhost:8074` x `8187` (ruído da medição: a porta entra no JSON), `content-type` `UTF-8` x `utf-8`, `Class '...' not found` x `Class "..." not found` | em parte ruído; não separado por completo |
+
+Não separei os 106 "outro" um a um: a regra do harness deveria normalizar a porta e o `charset`, e isso ainda não foi feito.
+
+## O que isso não prova
+
+- Os 421 IDENTICO e os 95 INCONCLUSIVO não são aprovação.
+- Não rodei a bateria sem os dois ajustes de laboratório: com o código do PR como está, o login falha.
+- Esta rodada mede só a bateria Laravel (rotas da API V4, console, autenticação); as telas PHP e os fluxos não passam por este laboratório.
