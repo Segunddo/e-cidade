@@ -85,6 +85,7 @@ $nomearq = pg_fetch_result($nomearq, 0, 0);
         <td align="center" valign="top" bgcolor="#CCCCCC">
             <?php
             if (!isset($HTTP_POST_VARS["b_campo_ind"]) && !isset($HTTP_POST_VARS["excluir"])) {
+                $num_linhas = 0;
                 if (isset($ind)) {
                     $result = db_query("select i.campounico,i.nomeind as nome_indice,c.nomecam as nome_campo
 			           from db_sysindices i
@@ -94,8 +95,12 @@ $nomearq = pg_fetch_result($nomearq, 0, 0);
 			           on c.codcam = ci.codcam
 			           where i.codind = $ind
 			           order by ci.sequen");
-                    $num_linhas = pg_num_rows($result);
-                    $nome_ind = pg_fetch_result($result, 0, "nome_indice");
+                    if ($result !== false) {
+                        $num_linhas = pg_num_rows($result);
+                        if ($num_linhas > 0) {
+                            $nome_ind = pg_fetch_result($result, 0, "nome_indice");
+                        }
+                    }
                 } ?>
                 <form method="post" name="f_campo" onSubmit="return js_submeter(this)">
                     <fieldset style="width:500px">
@@ -121,10 +126,8 @@ $nomearq = pg_fetch_result($nomearq, 0, 0);
             <textarea rows="7" cols="37" name="alt_ind" id="campos">
                 <?php
 
-                if (isset($ind)) {
-                    for ($i = 0; $i < $num_linhas; $i++) {
-                        echo trim(pg_fetch_result($result, $i, "nome_campo")) . "\n";
-                    }
+                for ($i = 0; $i < $num_linhas; $i++) {
+                    echo trim(pg_fetch_result($result, $i, "nome_campo")) . "\n";
                 } ?>
             </textarea>
                                 </td>
@@ -139,7 +142,7 @@ $nomearq = pg_fetch_result($nomearq, 0, 0);
                                         <?php
 
                                         $campoUnico = false;
-                                        if (isset($ind) && $result && $num_linhas > 0 && pg_field_num($result, "campounico") >= 0) {
+                                        if ($num_linhas > 0 && pg_field_num($result, "campounico") >= 0) {
                                             $campoUnico = pg_fetch_result($result, 0, "campounico");
                                         }
                                         echo $campoUnico == "0" || $campoUnico == ""
