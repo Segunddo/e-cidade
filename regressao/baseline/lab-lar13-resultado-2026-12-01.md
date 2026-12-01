@@ -46,6 +46,18 @@ No laboratório os dois foram contornados só na cópia `~/wtlar13` (não versio
 
 Não separei os 106 "outro" um a um: a regra do harness deveria normalizar a porta e o `charset`, e isso ainda não foi feito.
 
+## Segunda rodada: código do PR #89 (`7ad3c9275`), sem o ajuste de id do laboratório
+
+O #89 (adapta as APIs ao Passport 13) fixa `Passport::$clientUuids = false`, o que resolve o defeito 2 (ids inteiros do cliente).
+Testado em `~/wtpr89` (código do PR, mesmo `vendor` do 8.5): `POST /v4/oauth/token` sem o ajuste de modelo deixou de dar `invalid_client`,
+mas **continuou dando 500 no `CorsMiddleware.php:16`** (defeito 1 não corrigido; comentado no PR). Com só o ajuste do `CorsMiddleware`
+no laboratório, a bateria deu **o mesmo resultado da primeira rodada: 421 IDENTICO, 476 DIVERGE, 95 INCONCLUSIVO, 0 ERRO_AMBIENTE**,
+com as mesmas causas (262 validação traduzida, 81 texto de erro do PHP 8, 17 texto de erro SQL, 3 OAuth, 3 console, 95 "outro",
+15 só porta/`charset`). Ou seja, o `clientUuids = false` do #89 equivale ao modelo de cliente que usei antes.
+
+Nota sobre o ruído: depois desta rodada o harness passou a normalizar a porta local das URLs e a caixa do `charset`
+(commit `c451caf8b`); as 15 divergências que eram só isso somem nas próximas rodadas (esperado: 461 DIVERGE).
+
 ## O que isso não prova
 
 - Os 421 IDENTICO e os 95 INCONCLUSIVO não são aprovação.
