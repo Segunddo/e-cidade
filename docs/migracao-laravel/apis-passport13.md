@@ -84,3 +84,21 @@ A equipe executou os 992 casos no commit `7608dff2a`, com Laravel 13.43.0, Passp
 Os 96 inconclusivos tiveram respostas 5xx nos dois runtimes. O caso `auth-token-expirado` ficou sem evidência porque faltava a chave privada de teste no checkout da suíte.
 
 Entre as 461 divergências, 262 são mudanças nas mensagens de validação. Para decidir a compatibilidade com os consumidores, verifique também os erros OAuth (status e JSON), as rotas JSON removidas no Passport 13, os valores de paginação e os campos numéricos que passaram de string a número. O relatório também registra dois casos de `count(null)` e dois casos de erro de sintaxe que precisam de triagem nas áreas responsáveis. A migração do esquema OAuth e a consolidação do hasher duplicado entre os PRs #87 e #89 seguem pendentes. [Relatório da equipe e detalhamento dos diffs](https://github.com/Segunddo/e-cidade/blob/5d3fec23b/regressao/baseline/lab-lar13-resultado-2026-12-01.md#terceira-rodada-commit-publicado-do-89-7608dff2a-sem-nenhum-ajuste-de-laborat%C3%B3rio).
+
+### Revisão das divergências de contrato
+
+O resumo das respostas JSON de validação em `/v4/api/*` foi restaurado para `The given data was invalid.`, como no Laravel 8. O handler conserva o status e as mensagens de cada campo produzidas pelo framework. A comparação HTTP com corpo vazio deu 422 e JSON idêntico em quatro rotas:
+
+- `POST /v4/api/educacao/escola/relatorios/diarioclasse/turmasEspeciais`
+- `POST /v4/api/financeiro/contabilidade/relatorio/superavit-por-recurso`
+- `POST /v4/api/patrimonial/material/cadastros/familias/alterar`
+- `POST /v4/api/tributario/cadastro/save-zona`
+
+A comparação de login, favoritos e logout continuou igual nas sete etapas. A bateria de 992 casos precisa ser repetida para medir quantas divergências a alteração elimina.
+
+| Grupo pendente | Evidência e próxima verificação |
+| --- | --- |
+| Paginação | Em `GET /v4/api/configuracao/jobs`, o Laravel 8 omite a chave `page` de cada item de `data.links`. O Laravel 13 acrescenta a chave com `null` nos links desativados e `1` na primeira página. A paridade deve preservar a ausência da chave nesses objetos. |
+| Tipos no JSON | Em `GET /v4/api/configuracao/instituicao`, `tx_banc` saiu como string no 7.4 e inteiro no 8.5. Conferir a representação na resposta e repetir a comparação em `instituicao/search` e nas rotas de saldo. |
+| Erros e rotas OAuth | Comparar status, corpo e cabeçalhos da resposta final de cada erro, além das permissões das rotas legadas. O PR #90 propõe compatibilidade de erros e precisa preservar os cabeçalhos observados no teste HTTP. |
+| Falhas de negócio e diferenças textuais | As áreas de Tributário e Protocolo precisam validar os casos de `count(null)` e de sintaxe. Comparar diferenças de diagnóstico e os casos com 5xx recorrentes com entradas que exercitem a funcionalidade. |
