@@ -35310,6 +35310,25 @@
       "quem": "Thiago432544"
     }
   },
-  "reivindicacoes": {},
+  "reivindicacoes": {
+    "ecidade/app/Http/Middleware/CorsMiddleware.php": {
+      "desde": "2026-12-01T22:18:11Z",
+      "expira": "2026-12-02T02:18:11Z",
+      "motivo": "Proposta isolada CORS e Passport 13, complemento PHP8-38/39 para revisao; nao altera PR87",
+      "quem": "PedroMaxDEV"
+    },
+    "ecidade/app/Http/Middleware/Passport13LegacyErrors.php": {
+      "desde": "2026-12-01T22:18:11Z",
+      "expira": "2026-12-02T02:18:11Z",
+      "motivo": "Proposta isolada CORS e Passport 13, complemento PHP8-38/39 para revisao; nao altera PR87",
+      "quem": "PedroMaxDEV"
+    },
+    "ecidade/app/Providers/Passport13CompatibilityServiceProvider.php": {
+      "desde": "2026-12-01T22:18:11Z",
+      "expira": "2026-12-02T02:18:11Z",
+      "motivo": "Proposta isolada CORS e Passport 13, complemento PHP8-38/39 para revisao; nao altera PR87",
+      "quem": "PedroMaxDEV"
+    }
+  },
   "versao": 1
 }

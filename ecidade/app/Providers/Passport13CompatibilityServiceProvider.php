@@ -2,31 +2,20 @@
 
 namespace App\Providers;
 
-use App\Auth\SegredoClienteTextoPuro;
-use Illuminate\Contracts\Hashing\Hasher;
 use Illuminate\Support\ServiceProvider;
-use Laravel\Passport\Bridge\ClientRepository;
 use Laravel\Passport\Passport;
 
 /**
- * Compatibility for the existing OAuth clients, only with Passport 13.
- * Kept separate from AuthServiceProvider to avoid overwriting the login PR.
+ * Complement PR 89: integer JWT dates and the legacy token error contract.
+ * Grant, client ids, hashing and middleware aliases belong to Auth/Kernel.
  */
 class Passport13CompatibilityServiceProvider extends ServiceProvider
 {
     public function register()
     {
-        if (method_exists(Passport::class, 'routes')) {
-            return;
+        if (!method_exists(Passport::class, 'routes')) {
+            Passport::$accessTokenEntity = \App\Auth\AccessTokenComDatasInteiras::class;
         }
-
-        Passport::$clientUuids = false;
-        Passport::enablePasswordGrant();
-        Passport::$accessTokenEntity = \App\Auth\AccessTokenComDatasInteiras::class;
-
-        $this->app->when(ClientRepository::class)
-            ->needs(Hasher::class)
-            ->give(SegredoClienteTextoPuro::class);
     }
 
     public function boot()
@@ -34,10 +23,6 @@ class Passport13CompatibilityServiceProvider extends ServiceProvider
         if (!method_exists(Passport::class, 'routes')) {
             $this->app->make(\Illuminate\Contracts\Http\Kernel::class)
                 ->pushMiddleware(\App\Http\Middleware\Passport13LegacyErrors::class);
-            $this->app['router']->aliasMiddleware(
-                'clientCredential',
-                \Laravel\Passport\Http\Middleware\CheckToken::class
-            );
         }
     }
 }

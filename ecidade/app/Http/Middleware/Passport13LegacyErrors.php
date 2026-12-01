@@ -3,7 +3,6 @@
 namespace App\Http\Middleware;
 
 use Closure;
-use Illuminate\Http\JsonResponse;
 
 /**
  * Keep the legacy token endpoint error contract with Passport 13.
@@ -24,9 +23,14 @@ class Passport13LegacyErrors
             return $response;
         }
 
-        return new JsonResponse([
+        // Keep the original response, including CORS, authentication headers and cookies.
+        $response->setContent(json_encode([
             'error' => true,
             'message' => $error['error_description'],
-        ], 500);
+        ]));
+        $response->setStatusCode(500);
+        $response->headers->remove('Content-Length');
+
+        return $response;
     }
 }
