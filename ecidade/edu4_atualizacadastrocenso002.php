@@ -26,6 +26,18 @@
  */
 
 include(modification("fpdf151/pdfwebseller.php"));
+
+if (!is_string($sArquivoErro ?? null) || trim($sArquivoErro) === '') {
+    http_response_code(400);
+    exit('Informe o arquivo do Censo Escolar.');
+}
+
+$pPonteiro = is_file($sArquivoErro) ? @fopen($sArquivoErro, 'r') : false;
+if ($pPonteiro === false) {
+    http_response_code(404);
+    exit('Arquivo do Censo Escolar indisponivel.');
+}
+
 $oPdf = new Pdf();
 $oPdf->Open();
 $oPdf->AliasNbPages();
@@ -35,10 +47,9 @@ $oPdf->ln(5);
 $oPdf->addpage('L');
 $oPdf->setfillcolor(235);
 $oPdf->setfont('arial','b',7);
-$pPonteiro = fopen($sArquivoErro,"r");
 $lCor      = false;
 $iCont     = 0;
-while (!feof($pPonteiro)) {
+while (($sLinha = fgets($pPonteiro, 2000)) !== false) {
 	
   $iCont++;
   if ($lCor == true) {
@@ -47,7 +58,6 @@ while (!feof($pPonteiro)) {
     $lCor = true;
   }
   
-  $sLinha = fgets($pPonteiro,2000);
   $oPdf->multicell(280,4,trim($sLinha),0,"J",$lCor,0);
   
   if ($iCont == 1) {

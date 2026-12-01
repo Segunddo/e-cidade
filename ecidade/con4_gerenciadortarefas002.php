@@ -25,6 +25,11 @@
  *                                licenca/licenca_pt.txt
  */
 
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit('O gerenciador de tarefas deve ser iniciado pela linha de comando.');
+}
+
 $HTTP_SERVER_VARS["PHP_SELF"]  = "";
 $HTTP_SERVER_VARS['HTTP_HOST'] = 'localhost';
 
@@ -45,6 +50,9 @@ try{
     echo " \n  Processo    - ".$oTaskManager->getPIDProcesso();
     echo " \n  Data Inicio - ".$oTaskManager->getDataInicio() . " desde as " . $oTaskManager->getHoraInicio();
   }
+} catch (RuntimeException $eErroExecucao) {
+  fwrite(STDERR, $eErroExecucao->getMessage() . PHP_EOL);
+  exit(1);
 } catch( BusinessException $eErroRegraNegocio) {
   echo  "Erro Sistema : " . $eErroRegraNegocio->getMessage();
 } catch( DBException       $eErroDataBase) {

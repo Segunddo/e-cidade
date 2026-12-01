@@ -290,7 +290,10 @@ class TaskManager {
     $this->iPIDProcesso = posix_getpid();
 
     $oXMLWriter = new XMLWriter;
-    $oXMLWriter->openURI($this->getCaminhoArquivoLock());
+    $sCaminhoArquivoLock = $this->getCaminhoArquivoLock();
+    if (!@$oXMLWriter->openURI($sCaminhoArquivoLock)) {
+      throw new RuntimeException('Nao foi possivel abrir o arquivo de lock: ' . $sCaminhoArquivoLock);
+    }
     $oXMLWriter->setindent(true);
     $oXMLWriter->startDocument('1.0', 'UTF-8');
 
