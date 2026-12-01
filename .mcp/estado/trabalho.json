@@ -822,6 +822,12 @@
       "quando": "2026-11-20T06:04:38Z",
       "quem": "Thiago432544"
     },
+    "ecidade/agu2_relconsumo002.php": {
+      "observacao": "PHP8-102: quatro PDFs da Issue 47 equivalentes apos guardas pontuais; MCP lint ambas aprovado.",
+      "padroes": [],
+      "quando": "2026-12-01T14:24:49Z",
+      "quem": "PedroMaxDEV"
+    },
     "ecidade/agu2_relimobiliarias001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 3 (agu/agua; ver commits)",
       "padroes": [],
@@ -4580,6 +4586,12 @@
       "padroes": [],
       "quando": "2026-11-20T06:04:54Z",
       "quem": "Thiago432544"
+    },
+    "ecidade/cad2_loteam002.php": {
+      "observacao": "PHP8-102: quatro PDFs da Issue 47 equivalentes apos guardas pontuais; MCP lint ambas aprovado.",
+      "padroes": [],
+      "quando": "2026-12-01T14:24:49Z",
+      "quem": "PedroMaxDEV"
     },
     "ecidade/cad2_loteam003.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 6 (cad; ver commits)",
@@ -31781,6 +31793,12 @@
       ],
       "quando": "2026-11-20T21:26:27Z",
       "quem": "Thiago432544"
+    },
+    "ecidade/libs/db_libcontabilidade.php": {
+      "observacao": "PHP8-102: quatro PDFs da Issue 47 equivalentes apos guardas pontuais; MCP lint ambas aprovado.",
+      "padroes": [],
+      "quando": "2026-12-01T14:24:48Z",
+      "quem": "PedroMaxDEV"
     },
     "ecidade/libs/jpgraph/jpgraph.php": {
       "observacao": "nucleo lote 2: assinaturas compativeis com a mae e metodos chamados como estaticos (79e078faf, 394b1fabf). O jpgraph nao desenha grafico nem no 7.4 (defeitos registrados em docs/registro/nucleo-php74.md).",
