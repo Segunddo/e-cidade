@@ -137,6 +137,9 @@ while ($lLeituraInvalida || !feof($jsonDadosRelatorio)) {
     $pdf->Cell(26, 5, 'Horários:', 'TL', 0, "R");
     $lMostrarLegendaAfastamentos = false;
     foreach ($aJornadasServidor as $iCodigo => $jornada) {
+        if ($lPhp8 && (!is_object($jornada) || !is_array($jornada->horas ?? null))) {
+            continue;
+        }
         if (!$jornada->diaTrabalhado) {
             continue;
         }
@@ -144,6 +147,9 @@ while ($lLeituraInvalida || !feof($jsonDadosRelatorio)) {
         $sHorasJornada = $iCodigo . ' - ';
 
         foreach ($jornada->horas as $oHora) {
+            if ($lPhp8 && (!is_object($oHora->oHora ?? null) || !is_callable([$oHora->oHora, 'format']))) {
+                continue;
+            }
             $sHorasJornada .= ' ' . $oHora->oHora->format('H:i');
         }
 
@@ -159,6 +165,13 @@ while ($lLeituraInvalida || !feof($jsonDadosRelatorio)) {
     escreverGrade($pdf, $oLabel, true, $lEmiteTodosAfastamentos);
 
     foreach ($espelhoPontoDados['datas'] as $indDatas => $oData) {
+        if ($lPhp8 && (
+            !is_object($oData)
+            || !is_string($oData->data ?? null)
+            || !is_object($oData->oJornada ?? null)
+        )) {
+            continue;
+        }
 
         if ((!!preg_match('/^\d{1,2}\/(\d{1,2})\/\d{1,4}$/', $oData->data, $aMes)) !== true) {
             throw new BusinessException("Não foi possível identificar o mês.");
@@ -173,12 +186,17 @@ while ($lLeituraInvalida || !feof($jsonDadosRelatorio)) {
         $oData->saida3 = $oData->oJornada->tipo_descricao;
 
         if (!$oData->oJornada->dsr_folga || $oData->lTemMarcacoes) {
-            $oEntrada1 = $oData->aMarcacoes[0]->oEntrada;
-            $oSaida1 = $oData->aMarcacoes[0]->oSaida;
-            $oEntrada2 = $oData->aMarcacoes[1]->oEntrada;
-            $oSaida2 = $oData->aMarcacoes[1]->oSaida;
-            $oEntrada3 = $oData->aMarcacoes[2]->oEntrada;
-            $oSaida3 = $oData->aMarcacoes[2]->oSaida;
+            $lMarcacoesInvalidas = $lPhp8 && !is_array($oData->aMarcacoes ?? null);
+            if ($lMarcacoesInvalidas) {
+                $oEntrada1 = $oSaida1 = $oEntrada2 = $oSaida2 = $oEntrada3 = $oSaida3 = null;
+            } else {
+                $oEntrada1 = $oData->aMarcacoes[0]->oEntrada;
+                $oSaida1 = $oData->aMarcacoes[0]->oSaida;
+                $oEntrada2 = $oData->aMarcacoes[1]->oEntrada;
+                $oSaida2 = $oData->aMarcacoes[1]->oSaida;
+                $oEntrada3 = $oData->aMarcacoes[2]->oEntrada;
+                $oSaida3 = $oData->aMarcacoes[2]->oSaida;
+            }
 
             // só aparece "FERIADO" quando não houver nenhuma marcação.
             $feriado = ($oData->lFeriado && !$oData->lTemMarcacoes && !$oData->lEscalaRevezamento);
@@ -201,7 +219,7 @@ while ($lLeituraInvalida || !feof($jsonDadosRelatorio)) {
             $oData->saida3 = montarMarcacao($oSaida3, $lEmiteTodosAfastamentos, $oData->afastamento,
                 $lMostrarLegendaAfastamentos, $feriado);
 
-            for ($iIndMarcacoes = 0; $iIndMarcacoes < count($oData->aMarcacoes); $iIndMarcacoes++) {
+            for ($iIndMarcacoes = 0; !$lMarcacoesInvalidas && $iIndMarcacoes < count($oData->aMarcacoes); $iIndMarcacoes++) {
                 $oMarcacao = $oData->aMarcacoes[$iIndMarcacoes];
 
                 if ($oMarcacao->oEntrada->manual) {
@@ -524,7 +542,8 @@ function montarMarcacao($marcacao, $mostrarAfastamento, $afastamento, &$mostrarL
         $aDados[] = $afastamento->abreviacao;
         $iTotalAfastamento++;
     }
-    if (!is_null($marcacao->oJustificativa) && $marcacao->oJustificativa->abreviacao) {
+    $oJustificativa = PHP_VERSION_ID >= 80000 ? ($marcacao->oJustificativa ?? null) : $marcacao->oJustificativa;
+    if (!is_null($oJustificativa) && $marcacao->oJustificativa->abreviacao) {
         $aDados[] = $marcacao->oJustificativa->abreviacao;
         $iTotalAfastamento++;
     }
@@ -571,25 +590,32 @@ function totalizarHorasServidor($espelhoPonto = null)
         return $totalHoras;
     }
 
-    if (PHP_VERSION_ID >= 80000 && (
-        !is_array($espelhoPonto)
-        || !is_array($espelhoPonto['nTotalHorasNormais'] ?? null)
-        || !is_array($espelhoPonto['nTotalHorasFaltas'] ?? null)
-        || !is_array($espelhoPonto['nTotalHorasAtraso'] ?? null)
-        || !is_array($espelhoPonto['nTotalHorasExt50diurnas'] ?? null)
-        || !is_array($espelhoPonto['nTotalHorasExt50noturnas'] ?? null)
-        || !is_array($espelhoPonto['nTotalHorasExt100diurnas'] ?? null)
-        || !is_array($espelhoPonto['nTotalHorasExt100noturnas'] ?? null)
-        || !is_array($espelhoPonto['nTotalHorasAdicional'] ?? null)
-    )) {
-        return $totalHoras;
+    $lPhp8 = PHP_VERSION_ID >= 80000;
+    if ($lPhp8) {
+        if (!is_array($espelhoPonto)) {
+            return $totalHoras;
+        }
+        $espelhoPonto += array_fill_keys([
+            'nTotalHorasNormais',
+            'nTotalHorasFaltas',
+            'nTotalHorasAtraso',
+            'nTotalHorasAdicional',
+        ], []);
     }
 
     $totalHoras['nTotalHorasNormais']   = EspelhoPonto::somarTotalizador($espelhoPonto['nTotalHorasNormais']);
     $totalHoras['nTotalHorasFaltas']    = EspelhoPonto::somarTotalizador($espelhoPonto['nTotalHorasFaltas']);
     $totalHoras['nTotalHorasAtraso']    = EspelhoPonto::somarTotalizador($espelhoPonto['nTotalHorasAtraso']);
-    $totalHoras['nTotalHorasExt50']     = EspelhoPonto::somarTotalizador(array_merge($espelhoPonto['nTotalHorasExt50diurnas'], $espelhoPonto['nTotalHorasExt50noturnas']));
-    $totalHoras['nTotalHorasExt100']    = EspelhoPonto::somarTotalizador(array_merge($espelhoPonto['nTotalHorasExt100diurnas'], $espelhoPonto['nTotalHorasExt100noturnas']));
+    $horasExt50 = $lPhp8 && (
+        !is_array($espelhoPonto['nTotalHorasExt50diurnas'] ?? null)
+        || !is_array($espelhoPonto['nTotalHorasExt50noturnas'] ?? null)
+    ) ? [] : array_merge($espelhoPonto['nTotalHorasExt50diurnas'], $espelhoPonto['nTotalHorasExt50noturnas']);
+    $totalHoras['nTotalHorasExt50'] = EspelhoPonto::somarTotalizador($horasExt50);
+    $horasExt100 = $lPhp8 && (
+        !is_array($espelhoPonto['nTotalHorasExt100diurnas'] ?? null)
+        || !is_array($espelhoPonto['nTotalHorasExt100noturnas'] ?? null)
+    ) ? [] : array_merge($espelhoPonto['nTotalHorasExt100diurnas'], $espelhoPonto['nTotalHorasExt100noturnas']);
+    $totalHoras['nTotalHorasExt100'] = EspelhoPonto::somarTotalizador($horasExt100);
     $totalHoras['nTotalHorasAdicional'] = EspelhoPonto::somarTotalizador($espelhoPonto['nTotalHorasAdicional']);
 
     return $totalHoras;
