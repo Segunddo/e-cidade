@@ -60,19 +60,4 @@ Os dois tokens foram emitidos no mesmo segundo; os valores, formatos e tipos dos
 
 **Veredito: IDENTICO.** Com vendors separados e sem troca manual, os dois POSTs retornaram HTTP `200`; `exp`, `iat` e `nbf` foram os mesmos inteiros nos dois runtimes.
 
-## Conferencia publica das issues
-
-Consulta feita em 2026-12-01 pela API publica do GitHub. Todos os issues abaixo estavam abertos. As referencias `arquivo:linha` foram conferidas contra `origin/base-php85` (`3af10e00e`): nenhuma das citacoes numeradas encontradas aponta para arquivo inexistente ou linha fora do arquivo.
-
-| Issue | Estado | Citações verificadas | Reconferência de 30/11 no histórico |
-|---|---|---:|---|
-| #62 | aberta; 10 pontos ainda listados como abertos no comentário de 30/11 | 10/10 válidas | Sim, comentário de 2026-11-30 |
-| #47 | aberta; 5 PDFs seguem listados como pendência | Nenhuma citação `arquivo:linha` no issue | Não aparece; última atualização pública 2026-11-23 |
-| #65 | aberta; 34 telas na descrição original | 34/34 referências existem; `forms/db_frmunidades.php:146` já usa `strlen(...) == 0`; os três pontos de Educação não constam no corpo/comentários de #65 | Não aparece; comentários são de 2026-11-29 |
-| #80 | aberta; 53 telas | 53/53 válidas | Sim, descrição registra reconferência de 30/11 |
-| #81 | aberta; 25 telas | 25/25 válidas | Sim, descrição registra reconferência de 30/11 |
-| #82 | aberta; 19 telas | 19/19 válidas | Sim, descrição registra reconferência de 30/11 |
-| #83 | aberta; 19 telas | 19/19 válidas | Sim, descrição registra reconferência de 30/11 |
-| #84 | aberta; 7 telas | 5/5 citações de linha válidas | Sim, descrição registra reconferência de 30/11 |
-
-Não foi feita alteração nos issues: `gh auth status` e o GitHub no navegador mostraram sessão deslogada. O comentário na PR #78, a publicação do issue relacionado a #56/#33 e a correção da mensagem do grupo não foram publicados. Também não foi localizado no workspace um arquivo com o texto pronto do issue; não foi inventado ou enviado outro texto em seu lugar.
+Este teste foi feito com `composer.json` (Laravel 8, Passport 10, JWT 4.0.4). O Laravel 13 (`composer-85`) ainda nao foi validado.
