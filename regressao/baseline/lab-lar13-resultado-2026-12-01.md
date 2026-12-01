@@ -76,6 +76,21 @@ Bateria Laravel completa, já com a normalização de porta e `charset` do harne
 - As rodadas anteriores de hoje usaram o harness de `~/e-cidade-74` (o `python -m` prefere o diretório atual) e por isso não tinham
   a normalização; a partir desta, o harness é o do `wt74doc`.
 
+## Os 95 "outro" da terceira rodada, um a um (diffs em `rodadas/lar13-pr89-7608dff2a-norm/diffs`)
+
+| Qtde | Causa | Defeito? |
+|---|---|---|
+| 31 | texto de erro do Guzzle/cURL: 30 rotas `/v4/api/patrimonial/pncp/*` (`cURL error 6: Could not resolve host: v1` → `URI must include a scheme and host...`) e `educacao/central-de-matriculas/.../cor-raca` | só a redação; nos dois lados a URL base da integração está vazia no laboratório e a rota nunca chega ao serviço externo |
+| 28 | só a redação de erro do PHP 8: `Argument 1 passed to X::m() must be...` → `X::m(): Argument #1 ($y) must be...`, `Invalid argument supplied for foreach()` → `foreach() argument must be of type array\|object, null given`, `implode`, `array_map`, `sizeof`, `pg_fetch_object`, `Trying to access array offset...` | não: o mesmo erro nos dois lados; a causa é entrada vazia que o código não valida |
+| 15 | paginação: `"page": null` virou `"page": 1` (`/v4/api/configuracao/jobs`, `usuario/search`, `tributario/*` e outras) | **sim**: o cliente da API recebe outro valor no JSON de paginação |
+| 8 | OAuth no Passport 13: `/v4/oauth/clients`, `scopes`, `tokens`, `personal-access-tokens` (GET e POST) respondem 404 (`route could not be found`) em vez de 500 `Unauthenticated`; `/v4/oauth/authorize` dá `Target [...AuthorizationViewResponse] is not instantiable`; `POST /v4/oauth/token` com grant inválido devolve `unsupported_grant_type` | decisão: as rotas JSON do Passport saíram do pacote (o #89 já lista isso como pendência) |
+| 5 | `Class 'X' not found` nos dois lados, só muda a aspa: `ECidade\Educacao\MatriculaOnline\Repository\FaseRepository`, `...\ConfiguracaoRepository` (2 rotas), `...\Service\InscricaoService`, `App\Domain\Tributario\ISSQN\Model\HistRiscoInscri\HistRiscoInscricao` | defeito que já existe no 7.4 (classe ausente ou `namespace` errado); fica para o grupo |
+| 4 | tipo do valor, string → número: `tx_banc` (`"0"` → `0`) em `configuracao/instituicao`, `.../usuarioLogado` e `recursos-humanos/e-social`; `saldoImplantacao`/`valorAtual` (`"5000"` → `5000`) em `financeiro/tesouraria/contas` (`instituicao/search` tem os dois efeitos e está na linha da paginação) | **sim**: o cliente da API vê tipo diferente; a causa (Eloquent/PDO) não foi determinada |
+| 2 | `POST /v4/api/tributario/cadastro/configuracao/salvar` e `.../divida-ativa/lancamento-historico/dividas`: no 7.4 "Não foi possível salvar"/erro do `cleanBindings`; no 8.5 `count(): Argument #1 must be of type Countable\|array` (500) | **sim**: `count(null)` virou TypeError no PHP 8; falta checar o valor antes |
+| 2 | `.../patrimonial/protocolo/processo/andamento-padrao/campos-dinamicos/resposta` (GET e POST): no 8.5 `syntax error, unexpected fully qualified name "\CamposDinamicosResposta"` | **sim**: arquivo que não compila no 8.5 (lista da seção 3 da entrega para a migração) |
+
+Observação: `instituicao/search` aparece uma vez só (na linha de paginação) mas também tem o efeito de tipo. As contagens somam 95.
+
 ## O que isso não prova
 
 - Os 421 IDENTICO e os 95 INCONCLUSIVO não são aprovação.
