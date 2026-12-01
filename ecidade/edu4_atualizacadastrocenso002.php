@@ -26,18 +26,6 @@
  */
 
 include(modification("fpdf151/pdfwebseller.php"));
-
-if (!is_string($sArquivoErro ?? null) || trim($sArquivoErro) === '') {
-    http_response_code(400);
-    exit('Informe o arquivo do Censo Escolar.');
-}
-
-$pPonteiro = is_file($sArquivoErro) ? @fopen($sArquivoErro, 'r') : false;
-if ($pPonteiro === false) {
-    http_response_code(404);
-    exit('Arquivo do Censo Escolar indisponivel.');
-}
-
 $oPdf = new Pdf();
 $oPdf->Open();
 $oPdf->AliasNbPages();
@@ -47,9 +35,16 @@ $oPdf->ln(5);
 $oPdf->addpage('L');
 $oPdf->setfillcolor(235);
 $oPdf->setfont('arial','b',7);
+try {
+    $pPonteiro = fopen($sArquivoErro,"r");
+} catch (ValueError | TypeError $e) {
+    $pPonteiro = false;
+}
 $lCor      = false;
 $iCont     = 0;
-while (($sLinha = fgets($pPonteiro, 2000)) !== false) {
+// No PHP 7.4, feof() e fgets() em um stream invalido retornavam null.
+$lLeituraInvalida = PHP_VERSION_ID >= 80000 && $pPonteiro === false;
+while ($lLeituraInvalida || !feof($pPonteiro)) {
 	
   $iCont++;
   if ($lCor == true) {
@@ -58,6 +53,7 @@ while (($sLinha = fgets($pPonteiro, 2000)) !== false) {
     $lCor = true;
   }
   
+  $sLinha = $lLeituraInvalida ? null : fgets($pPonteiro,2000);
   $oPdf->multicell(280,4,trim($sLinha),0,"J",$lCor,0);
   
   if ($iCont == 1) {

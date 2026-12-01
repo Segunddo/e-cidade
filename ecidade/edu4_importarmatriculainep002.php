@@ -26,18 +26,6 @@
  */
 
 include(modification("fpdf151/pdfwebseller.php"));
-
-if (!is_string($arquivo_erro ?? null) || trim($arquivo_erro) === '') {
-    http_response_code(400);
-    exit('Informe o arquivo do Censo Escolar.');
-}
-
-$ponteiro = is_file($arquivo_erro) ? @fopen($arquivo_erro, 'r') : false;
-if ($ponteiro === false) {
-    http_response_code(404);
-    exit('Arquivo do Censo Escolar indisponivel.');
-}
-
 $pdf = new PDF();
 $pdf->Open();
 $pdf->AliasNbPages();
@@ -47,17 +35,25 @@ $pdf->ln(5);
 $pdf->addpage('L');
 $pdf->setfillcolor(235);
 $pdf->setfont('arial','b',7);
+try {
+    $ponteiro = fopen($arquivo_erro,"r");
+} catch (ValueError | TypeError $e) {
+    $ponteiro = false;
+}
 $cor1 = "1";
 $cor2 = "0";
 $cor = "";
 $cont = 0;
-while (($linha = fgets($ponteiro, 2000)) !== false){
+// No PHP 7.4, feof() e fgets() em um stream invalido retornavam null.
+$lLeituraInvalida = PHP_VERSION_ID >= 80000 && $ponteiro === false;
+while ($lLeituraInvalida || !feof($ponteiro)){
  $cont++;
  if($cor==$cor1){
   $cor = $cor2;
  }else{
   $cor = $cor1;
  }
+ $linha = $lLeituraInvalida ? null : fgets($ponteiro,2000);
  $pdf->multicell(280,4,trim($linha),0,"J",$cor,0);
  if($cont==1){
   $cabeçalho = trim($linha);

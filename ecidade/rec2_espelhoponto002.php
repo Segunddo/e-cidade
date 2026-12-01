@@ -32,31 +32,15 @@ include_once(modification("libs/db_sessoes.php"));
 require_once(modification("fpdf151/pdf.php"));
 use \ECidade\RecursosHumanos\RH\PontoEletronico\Manutencao\EspelhoPonto;
 
-$id = $_GET['id'] ?? null;
-if (!is_string($id) || !preg_match('/\A[a-zA-Z0-9_-]+\z/', $id)) {
-    http_response_code(400);
-    exit('Informe o identificador do espelho de ponto.');
+$get = db_utils::postMemory($_GET);
+$fileName           = "tmp/dados_espelho_ponto_{$get->id}.txt";
+try {
+    $jsonDadosRelatorio = fopen($fileName, 'r');
+} catch (ValueError | TypeError $e) {
+    $jsonDadosRelatorio = false;
 }
-
-$fileName = "tmp/dados_espelho_ponto_{$id}.txt";
-$jsonDadosRelatorio = is_file($fileName) ? @fopen($fileName, 'r') : false;
-if ($jsonDadosRelatorio === false) {
-    http_response_code(404);
-    exit('Arquivo do espelho de ponto indisponivel.');
-}
-
-$cabecalho = fgets($jsonDadosRelatorio);
-$dadosRelatorio = $cabecalho === false ? false : @unserialize($cabecalho);
-if (!is_object($dadosRelatorio) || !isset(
-    $dadosRelatorio->mostraObservacoes,
-    $dadosRelatorio->emiteTodosAfastamentos,
-    $dadosRelatorio->dataInicio,
-    $dadosRelatorio->dataFim
-)) {
-    fclose($jsonDadosRelatorio);
-    http_response_code(422);
-    exit('Cabecalho do espelho de ponto invalido.');
-}
+$lLeituraInvalida = PHP_VERSION_ID >= 80000 && $jsonDadosRelatorio === false;
+$dadosRelatorio  = unserialize($lLeituraInvalida ? null : fgets($jsonDadosRelatorio));
 
 $lMostraObservacoes = $dadosRelatorio->mostraObservacoes;
 $lEmiteTodosAfastamentos = $dadosRelatorio->emiteTodosAfastamentos;
@@ -89,33 +73,23 @@ $oLabel->ext50 = "Ext 50";
 $oLabel->ext100 = "Ext 100";
 $oLabel->adicional = "Adic Not.";
 
-while (($linha = fgets($jsonDadosRelatorio)) !== false) {
-    $espelhoPontoDados = @unserialize($linha);
-    if (!is_array($espelhoPontoDados) || $espelhoPontoDados === []) {
-        continue;
-    }
+while ($lLeituraInvalida || !feof($jsonDadosRelatorio)) {
 
-    if (array_key_exists('matriculasComErro', $espelhoPontoDados)) {
-        $matriculasComErro = is_array($espelhoPontoDados['matriculasComErro'])
-            ? $espelhoPontoDados['matriculasComErro'] : [];
+    $line = $lLeituraInvalida ? null : fgets($jsonDadosRelatorio);
+    $espelhoPontoDados = unserialize($line);
+
+    if ((PHP_VERSION_ID < 80000 || is_array($espelhoPontoDados))
+        && array_key_exists('matriculasComErro', $espelhoPontoDados)
+    ) {
+        $matriculasComErro = $espelhoPontoDados['matriculasComErro'];
         break;
     }
 
-    if (!is_object($espelhoPontoDados['dados'] ?? null)
-        || !is_array($espelhoPontoDados['aHorasJornada'] ?? null)
-        || !is_array($espelhoPontoDados['datas'] ?? null)
-        || !is_array($espelhoPontoDados['observacoes'] ?? null)
-        || !isset(
-            $espelhoPontoDados['nTotalHorasNormais'],
-            $espelhoPontoDados['nTotalHorasFaltas'],
-            $espelhoPontoDados['nTotalHorasAtraso'],
-            $espelhoPontoDados['nTotalHorasAdicional']
-        )
-        || !is_array($espelhoPontoDados['nTotalHorasExt50diurnas'] ?? null)
-        || !is_array($espelhoPontoDados['nTotalHorasExt50noturnas'] ?? null)
-        || !is_array($espelhoPontoDados['nTotalHorasExt100diurnas'] ?? null)
-        || !is_array($espelhoPontoDados['nTotalHorasExt100noturnas'] ?? null)
-    ) {
+    if (empty($espelhoPontoDados)) {
+        continue;
+    }
+
+    if($espelhoPontoDados === false || $line === false) {
         continue;
     }
 
@@ -347,8 +321,6 @@ while (($linha = fgets($jsonDadosRelatorio)) !== false) {
     }
 }
 
-fclose($jsonDadosRelatorio);
-
 if(!empty($matriculasComErro)) {
     $pdf->AddPage();
     $pdf->Cell(192, 5, 'Erros encontrados durante o processamento do ponto', 'TB', 1, "L", 1);
@@ -362,7 +334,7 @@ if(!empty($matriculasComErro)) {
 
 $pdf->Output();
 
-unlink($fileName);
+unlink("tmp/dados_espelho_ponto_{$get->id}.txt");
 
 function escreverGrade(PDF $pdf, $dados, $lHeader = false, $marcacoes=false)
 {

@@ -290,9 +290,10 @@ class TaskManager {
     $this->iPIDProcesso = posix_getpid();
 
     $oXMLWriter = new XMLWriter;
-    $sCaminhoArquivoLock = $this->getCaminhoArquivoLock();
-    if (!@$oXMLWriter->openURI($sCaminhoArquivoLock)) {
-      throw new RuntimeException('Nao foi possivel abrir o arquivo de lock: ' . $sCaminhoArquivoLock);
+    $lArquivoAberto = $oXMLWriter->openURI($this->getCaminhoArquivoLock());
+    if (PHP_VERSION_ID >= 80000 && !$lArquivoAberto) {
+      // No 7.4, as chamadas seguintes avisavam e o daemon continuava.
+      return;
     }
     $oXMLWriter->setindent(true);
     $oXMLWriter->startDocument('1.0', 'UTF-8');
