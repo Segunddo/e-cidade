@@ -32,12 +32,12 @@ class Passport13CompatibilityServiceProvider extends ServiceProvider
     public function boot()
     {
         if (!method_exists(Passport::class, 'routes')) {
+            $this->app->make(\Illuminate\Contracts\Http\Kernel::class)
+                ->pushMiddleware(\App\Http\Middleware\Passport13LegacyErrors::class);
             $this->app['router']->aliasMiddleware(
                 'clientCredential',
                 \Laravel\Passport\Http\Middleware\CheckToken::class
             );
-            $this->app->make(\Illuminate\Contracts\Http\Kernel::class)
-                ->pushMiddleware(\App\Http\Middleware\Passport13LegacyErrors::class);
         }
     }
 }
