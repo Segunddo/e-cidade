@@ -130,7 +130,7 @@ if($scodigo!=""){
 }
 
 $result = db_query("select count(*) from (select distinct at40_sequencial from ($sql) as x ) as x ");
-echo "<strong>Tarefas Envolvidas:</strong>".pg_result($result,0,0)."<br>";
+echo "<strong>Tarefas Envolvidas:</strong>".($result ? pg_result($result,0,0) : null)."<br>";
 
 
 db_lovrot($sql,50,"()","","js_processa|at40_sequencial");

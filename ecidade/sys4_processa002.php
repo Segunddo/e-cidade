@@ -63,7 +63,7 @@ function db_fputs($variavel,$conteudo){
                               where a.codarq = $codarq
                               order by codmod");
 
-           if(pg_numrows($campos) > 0){
+           if(($campos ? pg_numrows($campos) : null) > 0){
                db_fieldsmemory($campos,0);
                @db_query("DROP TABLE ".trim($nomearq));
 	  }
@@ -75,8 +75,8 @@ function db_fputs($variavel,$conteudo){
 					  on a.codsequencia = s.codsequencia
 					  where a.codsequencia <> 0
 					  and a.codarq = $codarq");
-	   if (pg_numrows($seq) > 0){
-              $rsseq = pg_fetch_array($seq);
+	   if (($seq ? pg_numrows($seq) : null) > 0){
+              $rsseq = ($seq ? pg_fetch_array($seq) : null);
   	      @db_query("DROP SEQUENCE ".$rsseq["nomesequencia"]);
            }
   //cria  sequences;
@@ -87,8 +87,8 @@ function db_fputs($variavel,$conteudo){
 					  on a.codsequencia = s.codsequencia
 					  where a.codsequencia <> 0
 					  and a.codarq = $codarq");
-	   if (pg_numrows($cseq) > 0){
-              $rscseq = pg_fetch_array($cseq);
+	   if (($cseq ? pg_numrows($cseq) : null) > 0){
+              $rscseq = ($cseq ? pg_fetch_array($cseq) : null);
   	      db_fputs($fd,"CREATE SEQUENCE ".$rsseq["nomesequencia"]."\n");
   	      db_fputs($fd,"INCREMENT ".trim($rscseq["incrseq"])."\n");
   	      db_fputs($fd, "MINVALUE ".trim($rscseq["minvalueseq"])."\n");
@@ -108,7 +108,7 @@ function db_fputs($variavel,$conteudo){
                               where a.codarq = $codarq
                               order by codmod");
 
-           if(pg_numrows($tabela) > 0){
+           if(($tabela ? pg_numrows($tabela) : null) > 0){
                 db_fieldsmemory($tabela,0);
            }
           $campo = db_query("select c.nomecam,c.conteudo,c.valorinicial,s.nomesequencia,s.codsequencia
@@ -119,7 +119,7 @@ function db_fputs($variavel,$conteudo){
 		  	     on s.codsequencia = a.codsequencia
 			     where codarq = ".$codarq.
 			  "order by a.seqarq");
-	  $Ncampos = pg_numrows($campo);
+	  $Ncampos = ($campo ? pg_numrows($campo) : null);
 	  if ($Ncampos > 0) {
              db_fputs($fd, "\n-- Módulo: ".trim($nomemod)."\n");
              db_fputs($fd, "CREATE TABLE ".trim($nomearq)."(\n");
@@ -132,19 +132,19 @@ function db_fputs($variavel,$conteudo){
                                   inner join db_sysarquivo a on a.codarq = p.codarq
                                   inner join db_syscampo c on c.codcam = p.codcam
                              where a.codarq = ".$codarq." order by p.sequen");
-              if(pg_numrows($pk) > 0) {
-                $x = trim(pg_result($campo,$j,"conteudo"));
+              if(($pk ? pg_numrows($pk) : null) > 0) {
+                $x = trim(($campo ? pg_result($campo,$j,"conteudo") : null));
 				if(substr($x,0,3)=="flo" || substr($x,0,3)=="int" || substr($x,0,4)=="date" ){
-                  db_fputs($fd, trim(pg_result($campo,$j,"nomecam"))."\t\t".trim(pg_result($campo,$j,"conteudo"))." ".(trim(pg_result($campo,$j,"valorinicial"))!=""?"default ".pg_result($campo,$j,"valorinicial"):
-                       (pg_result($campo,$j,"codsequencia")!="0"?" default nextval('".pg_result($campo,$j,"nomesequencia")."')":"")).",\n");
+                  db_fputs($fd, trim(($campo ? pg_result($campo,$j,"nomecam") : null))."\t\t".trim(($campo ? pg_result($campo,$j,"conteudo") : null))." ".(trim(($campo ? pg_result($campo,$j,"valorinicial") : null))!=""?"default ".($campo ? pg_result($campo,$j,"valorinicial") : null):
+                       (($campo ? pg_result($campo,$j,"codsequencia") : null)!="0"?" default nextval('".($campo ? pg_result($campo,$j,"nomesequencia") : null)."')":"")).",\n");
 				}else{
-                  db_fputs($fd,trim(pg_result($campo,$j,"nomecam"))."\t\t".trim(pg_result($campo,$j,"conteudo"))." ".(trim(pg_result($campo,$j,"valorinicial"))!=""?"default '".pg_result($campo,$j,"valorinicial")."'":(pg_result($campo,$j,"codsequencia")!="0"?" default nextval('".pg_result($campo,$j,"nomesequencia")."')":"")).",\n");
+                  db_fputs($fd,trim(($campo ? pg_result($campo,$j,"nomecam") : null))."\t\t".trim(($campo ? pg_result($campo,$j,"conteudo") : null))." ".(trim(($campo ? pg_result($campo,$j,"valorinicial") : null))!=""?"default '".($campo ? pg_result($campo,$j,"valorinicial") : null)."'":(($campo ? pg_result($campo,$j,"codsequencia") : null)!="0"?" default nextval('".($campo ? pg_result($campo,$j,"nomesequencia") : null)."')":"")).",\n");
                 }
-                $Npk = pg_numrows($pk);
+                $Npk = ($pk ? pg_numrows($pk) : null);
                 $primary_key = "(";
                 $nomePK = trim($nomearq)."_";
                 for($p = 0;$p < $Npk;$p++) {
-                  $cc =explode("_",trim(pg_result($pk,$p,"nomecam")));
+                  $cc =explode("_",trim(($pk ? pg_result($pk,$p,"nomecam") : null)));
                   if(strlen(strstr(strtoupper(@$cc[1]),"ANOUSU")) > 0)
                     $nomePK = $nomePK."ae_";
                   else if(strlen(strstr(strtoupper(@$cc[1]),"MESUSU")) > 0)
@@ -157,34 +157,34 @@ function db_fputs($variavel,$conteudo){
 					  $nomePK = $nomePK.$cc[$ICC]."_";
 				  }
                   if($p == $Npk - 1)
-                    $primary_key = $primary_key.trim(pg_result($pk,$p,"nomecam")).")";
+                    $primary_key = $primary_key.trim(($pk ? pg_result($pk,$p,"nomecam") : null)).")";
                   else
-                    $primary_key = $primary_key.trim(pg_result($pk,$p,"nomecam")).",";
+                    $primary_key = $primary_key.trim(($pk ? pg_result($pk,$p,"nomecam") : null)).",";
                 }
                 $nomePK = $nomePK."pk";
                db_fputs($fd, "CONSTRAINT $nomePK PRIMARY KEY $primary_key);\n\n");
               } else {
-                $x = trim(pg_result($campo,$j,"conteudo"));
+                $x = trim(($campo ? pg_result($campo,$j,"conteudo") : null));
 				if(substr($x,0,3)=="flo" || substr($x,0,3)=="int" || substr($x,0,4)=="date" ){
-                  db_fputs($fd, trim(pg_result($campo,$j,"nomecam"))."\t\t".trim(pg_result($campo,$j,"conteudo"))." ".(trim(pg_result($campo,$j,"valorinicial"))!=""?"default ".pg_result($campo,$j,"valorinicial"):(pg_result($campo,$j,"codsequencia")!="0"?" default nextval('".pg_result($campo,$j,"nomesequencia")."')":"")).");\n");//tres
+                  db_fputs($fd, trim(($campo ? pg_result($campo,$j,"nomecam") : null))."\t\t".trim(($campo ? pg_result($campo,$j,"conteudo") : null))." ".(trim(($campo ? pg_result($campo,$j,"valorinicial") : null))!=""?"default ".($campo ? pg_result($campo,$j,"valorinicial") : null):(($campo ? pg_result($campo,$j,"codsequencia") : null)!="0"?" default nextval('".($campo ? pg_result($campo,$j,"nomesequencia") : null)."')":"")).");\n");//tres
 				}else{
-                  db_fputs($fd, trim(pg_result($campo,$j,"nomecam"))."\t\t".trim(pg_result($campo,$j,"conteudo"))." ".(trim(pg_result($campo,$j,"valorinicial"))!=""?"default '".pg_result($campo,$j,"valorinicial")."'":(pg_result($campo,$j,"codsequencia")!="0"?" default nextval('".pg_result($campo,$j,"nomesequencia")."')":"")).");\n");
+                  db_fputs($fd, trim(($campo ? pg_result($campo,$j,"nomecam") : null))."\t\t".trim(($campo ? pg_result($campo,$j,"conteudo") : null))." ".(trim(($campo ? pg_result($campo,$j,"valorinicial") : null))!=""?"default '".($campo ? pg_result($campo,$j,"valorinicial") : null)."'":(($campo ? pg_result($campo,$j,"codsequencia") : null)!="0"?" default nextval('".($campo ? pg_result($campo,$j,"nomesequencia") : null)."')":"")).");\n");
                 }
               }
             } else {
-              $x = trim(pg_result($campo,$j,"conteudo"));
+              $x = trim(($campo ? pg_result($campo,$j,"conteudo") : null));
 			  if(substr($x,0,3)=="flo" || substr($x,0,3)=="int" || substr($x,0,4)=="date" ){
-               db_fputs($fd, trim(pg_result($campo,$j,"nomecam"))."\t\t".trim(pg_result($campo,$j,"conteudo"))." ".(trim(pg_result($campo,$j,"valorinicial"))!=""?"default ".pg_result($campo,$j,"valorinicial"):(pg_result($campo,$j,"codsequencia")!="0"?" default nextval('".pg_result($campo,$j,"nomesequencia")."')":"")).");\n");
+               db_fputs($fd, trim(($campo ? pg_result($campo,$j,"nomecam") : null))."\t\t".trim(($campo ? pg_result($campo,$j,"conteudo") : null))." ".(trim(($campo ? pg_result($campo,$j,"valorinicial") : null))!=""?"default ".($campo ? pg_result($campo,$j,"valorinicial") : null):(($campo ? pg_result($campo,$j,"codsequencia") : null)!="0"?" default nextval('".($campo ? pg_result($campo,$j,"nomesequencia") : null)."')":"")).");\n");
 			  }else{
-               db_fputs($fd, trim(pg_result($campo,$j,"nomecam"))."\t\t".trim(pg_result($campo,$j,"conteudo"))." ".(trim(pg_result($campo,$j,"valorinicial"))!=""?"default '".pg_result($campo,$j,"valorinicial")."'":(pg_result($campo,$j,"codsequencia")!="0"?" default nextval('".pg_result($campo,$j,"nomesequencia")."')":"")).");\n");
+               db_fputs($fd, trim(($campo ? pg_result($campo,$j,"nomecam") : null))."\t\t".trim(($campo ? pg_result($campo,$j,"conteudo") : null))." ".(trim(($campo ? pg_result($campo,$j,"valorinicial") : null))!=""?"default '".($campo ? pg_result($campo,$j,"valorinicial") : null)."'":(($campo ? pg_result($campo,$j,"codsequencia") : null)!="0"?" default nextval('".($campo ? pg_result($campo,$j,"nomesequencia") : null)."')":"")).");\n");
               }
 			}
           }else{
-             $x = trim(pg_result($campo,$j,"conteudo"));
+             $x = trim(($campo ? pg_result($campo,$j,"conteudo") : null));
 			 if(substr($x,0,3)=="flo" || substr($x,0,3)=="int" || substr($x,0,4)=="date" ){
-                db_fputs($fd, trim(pg_result($campo,$j,"nomecam"))."\t\t".trim(pg_result($campo,$j,"conteudo"))." ".(trim(pg_result($campo,$j,"valorinicial"))!=""?"default ".pg_result($campo,$j,"valorinicial"):(pg_result($campo,$j,"codsequencia")!="0"?" default nextval('".pg_result($campo,$j,"nomesequencia")."')":"")).",\n");
+                db_fputs($fd, trim(($campo ? pg_result($campo,$j,"nomecam") : null))."\t\t".trim(($campo ? pg_result($campo,$j,"conteudo") : null))." ".(trim(($campo ? pg_result($campo,$j,"valorinicial") : null))!=""?"default ".($campo ? pg_result($campo,$j,"valorinicial") : null):(($campo ? pg_result($campo,$j,"codsequencia") : null)!="0"?" default nextval('".($campo ? pg_result($campo,$j,"nomesequencia") : null)."')":"")).",\n");
 			 }else{
-                db_fputs($fd, trim(pg_result($campo,$j,"nomecam"))."\t\t".trim(pg_result($campo,$j,"conteudo"))." ".(trim(pg_result($campo,$j,"valorinicial"))!=""?"default '".pg_result($campo,$j,"valorinicial")."'":(pg_result($campo,$j,"codsequencia")!="0"?" default nextval('".pg_result($campo,$j,"nomesequencia")."')":"")).",\n");
+                db_fputs($fd, trim(($campo ? pg_result($campo,$j,"nomecam") : null))."\t\t".trim(($campo ? pg_result($campo,$j,"conteudo") : null))." ".(trim(($campo ? pg_result($campo,$j,"valorinicial") : null))!=""?"default '".($campo ? pg_result($campo,$j,"valorinicial") : null)."'":(($campo ? pg_result($campo,$j,"codsequencia") : null)!="0"?" default nextval('".($campo ? pg_result($campo,$j,"nomesequencia") : null)."')":"")).",\n");
              }
           }
 	}
@@ -196,7 +196,7 @@ function db_fputs($variavel,$conteudo){
                             where codarq = $codarq
                             group by referen");
           $nome = db_query("select nomearq from db_sysarquivo where codarq = $codarq");
-    $Ngrupo = pg_numrows($grupo);
+    $Ngrupo = ($grupo ? pg_numrows($grupo) : null);
     for($j = 0;$j < $Ngrupo;$j++) {
       $fk = db_query("select pai.nomearq as t_pai,c.nomecam
                      from db_sysforkey f
@@ -205,17 +205,17 @@ function db_fputs($variavel,$conteudo){
                      inner join db_syscampo c
                      on c.codcam = f.codcam
                      where f.codarq = $codarq
-                     and f.referen = ".pg_result($grupo,$j,"referen")."
+                     and f.referen = ".($grupo ? pg_result($grupo,$j,"referen") : null)."
                      order by f.sequen,f.referen");
-      $NomeFK = trim(pg_result($nome,0,"nomearq"))."_";
-      $_f_ = pg_numrows($fk);
+      $NomeFK = trim(($nome ? pg_result($nome,0,"nomearq") : null))."_";
+      $_f_ = ($fk ? pg_numrows($fk) : null);
       $CampFK = "(";
       for($f = 0;$f < $_f_;$f++) {
         if($f == $_f_ - 1)
-          $CampFK = $CampFK.trim(pg_result($fk,$f,"nomecam")).")";
+          $CampFK = $CampFK.trim(($fk ? pg_result($fk,$f,"nomecam") : null)).")";
 	   else
-          $CampFK = $CampFK.trim(pg_result($fk,$f,"nomecam")).",";
-        $cc =explode("_",trim(pg_result($fk,$f,"nomecam")));
+          $CampFK = $CampFK.trim(($fk ? pg_result($fk,$f,"nomecam") : null)).",";
+        $cc =explode("_",trim(($fk ? pg_result($fk,$f,"nomecam") : null)));
         if(strlen(strstr(strtoupper(@$cc[1]),"ANOUSU")) > 0)
           $NomeFK = $NomeFK."ae_";
         else if(strlen(strstr(strtoupper(@$cc[1]),"MESEXE")) > 0)
@@ -231,10 +231,10 @@ function db_fputs($variavel,$conteudo){
             $NomeFK = $NomeFK.@$cc[$ICC];
           }
 		}
-        $TabPai = trim(pg_result($fk,$f,"t_pai"));
+        $TabPai = trim(($fk ? pg_result($fk,$f,"t_pai") : null));
       }
       $NomeFK = $NomeFK."fk";
-      db_fputs($fd, "ALTER TABLE ".trim(pg_result($nome,0,"nomearq"))."\n");
+      db_fputs($fd, "ALTER TABLE ".trim(($nome ? pg_result($nome,0,"nomearq") : null))."\n");
       db_fputs($fd, "ADD CONSTRAINT $NomeFK FOREIGN KEY $CampFK\n");
       db_fputs($fd, "REFERENCES $TabPai;\n\n");
     }
@@ -246,7 +246,7 @@ function db_fputs($variavel,$conteudo){
                                on a.codarq = i.codarq
                          where a.codarq = $codarq");
           $nome = db_query("select nomearq from db_sysarquivo where codarq = $codarq");
-    if ($Ni = pg_numrows($ind) > 0) {
+    if ($Ni = ($ind ? pg_numrows($ind) : null) > 0) {
         for ($j = 0;$j < $Ni;$j++) {
         $Ncam = db_query("select c.nomecam
                          from db_syscampo c
@@ -254,16 +254,16 @@ function db_fputs($variavel,$conteudo){
                          on ci.codcam = c.codcam
                          inner join db_sysindices i
                          on i.codind = ci.codind
-                         where i.codind = ".pg_result($ind,$j,"codind"));
+                         where i.codind = ".($ind ? pg_result($ind,$j,"codind") : null));
         $campos = "(";
-        for($n = 0;$n < pg_numrows($Ncam);$n++) {
-          if($n == pg_numrows($Ncam) - 1)
-            $campos = $campos.trim(pg_result($Ncam,$n,"nomecam"));
+        for($n = 0;$n < ($Ncam ? pg_numrows($Ncam) : null);$n++) {
+          if($n == ($Ncam ? pg_numrows($Ncam) : null) - 1)
+            $campos = $campos.trim(($Ncam ? pg_result($Ncam,$n,"nomecam") : null));
           else
-            $campos = $campos.trim(pg_result($Ncam,$n,"nomecam")).",";
+            $campos = $campos.trim(($Ncam ? pg_result($Ncam,$n,"nomecam") : null)).",";
         }
         $campos = $campos.");";
-        db_fputs($fd,"CREATE ".( pg_result($ind,$j,"campounico")=="1"?"UNIQUE":"")." INDEX ".trim(pg_result($ind,$j,"nomeind"))." ON ".trim(pg_result($nome,0,"nomearq")).$campos."\n\n");
+        db_fputs($fd,"CREATE ".( ($ind ? pg_result($ind,$j,"campounico") : null)=="1"?"UNIQUE":"")." INDEX ".trim(($ind ? pg_result($ind,$j,"nomeind") : null))." ON ".trim(($nome ? pg_result($nome,0,"nomearq") : null)).$campos."\n\n");
      }
 }
 

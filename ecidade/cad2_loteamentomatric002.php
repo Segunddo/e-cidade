@@ -77,7 +77,7 @@ $sql .= "        ) as xxx																					   ";
 $sql .= "  group by j01_matric,z01_nome																		   ";
 $sql .= "$xordem																							   ";
 $result = db_query($sql);
-$xxnum = pg_numrows($result);
+$xxnum = ($result ? pg_numrows($result) : null);
 if ($xxnum == 0){
    db_redireciona('db_erros.php?fechar=true&db_erro=Não existem matrículas cadastradas para o loteamento '.$descr);
 
@@ -92,7 +92,7 @@ $pdf->setfont('arial','b',8);
 $troca = 1;
 $alt = 4;
 $total_valor = 0;
-for($x = 0; $x < pg_numrows($result);$x++){
+for($x = 0; $x < ($result ? pg_numrows($result) : null);$x++){
    db_fieldsmemory($result,$x);
    
 	 if ($pdf->gety() > $pdf->h - 30 || $troca != 0 ){

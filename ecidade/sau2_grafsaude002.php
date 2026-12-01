@@ -65,7 +65,7 @@ $Sql .= "GROUP BY sd24_c_cid,
                   sd02_c_bairro";
 $Query1 = db_query($sql1);
 $Query = db_query($Sql);
-$Linhas = pg_num_rows($Query);
+$Linhas = ($Query ? pg_num_rows($Query) : null);
  if($Linhas == 0) {
   echo "<table width='100%'>
          <tr>
@@ -75,8 +75,8 @@ $Linhas = pg_num_rows($Query);
   exit;
  }
 
-$extra_array = pg_fetch_row($Query,0);
-$Array1 = pg_fetch_row($Query1,0);
+$extra_array = ($Query ? pg_fetch_row($Query,0) : null);
+$Array1 = ($Query1 ? pg_fetch_row($Query1,0) : null);
 $tot = $Array1[0];
 
 $pdf = new PDF();
@@ -105,7 +105,7 @@ $pdf->addpage();
 //gera o gráfico
 $b = "Z";
 for($x=0; $x < $Linhas; $x++){
- $Array = pg_fetch_array($Query);
+ $Array = ($Query ? pg_fetch_array($Query) : null);
  $percent = number_format( ($Array[3]*100)/$tot,2,',','' ) ;
 
  if($b != $Array[2] && $bairro == ""){

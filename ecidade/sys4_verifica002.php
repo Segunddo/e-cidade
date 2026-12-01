@@ -81,8 +81,8 @@ if (isset($qual_modulo)) {
       where m.codmod = $qual_modulo";
     $result = db_query($sql);
     db_fieldsmemory($result,0);
-    for ($i=0; $i<pg_numrows($result); $i++) {
-      $arqs[$i] = pg_result($result,$i,'nomearq');
+    for ($i=0; $i<($result ? pg_numrows($result) : null); $i++) {
+      $arqs[$i] = ($result ? pg_result($result,$i,'nomearq') : null);
     }
   }
   
@@ -97,8 +97,8 @@ if (isset($qual_modulo)) {
   
   $result = db_query($sql);
   db_fieldsmemory($result,0);
-  for ($i=0; $i<pg_numrows($result); $i++) {
-    $arqs[$i] = pg_result($result,$i,'nomearq');
+  for ($i=0; $i<($result ? pg_numrows($result) : null); $i++) {
+    $arqs[$i] = ($result ? pg_result($result,$i,'nomearq') : null);
   }
   
 }
@@ -117,9 +117,9 @@ if ($tipo == 1) {
   $sqlmodulo = "select codmod, nomemod from db_sysmodulo where ativo is true";
   $resultmodulo = db_query($sqlmodulo);
   
-  for ($modulo = 0; $modulo < pg_numrows($resultmodulo); $modulo++) {
-    $qual_modulo = pg_result($resultmodulo,$modulo,"codmod");
-    $nomemod = pg_result($resultmodulo,$modulo,"nomemod");
+  for ($modulo = 0; $modulo < ($resultmodulo ? pg_numrows($resultmodulo) : null); $modulo++) {
+    $qual_modulo = ($resultmodulo ? pg_result($resultmodulo,$modulo,"codmod") : null);
+    $nomemod = ($resultmodulo ? pg_result($resultmodulo,$modulo,"nomemod") : null);
     
     ?>
     <td>Módulo:<?=$nomemod?></td>
@@ -133,8 +133,8 @@ if ($tipo == 1) {
       where m.codmod = $qual_modulo";
     $result = db_query($sql);
     db_fieldsmemory($result,0);
-    for ($i=0; $i<pg_numrows($result); $i++) {
-      $arqs[$i] = pg_result($result,$i,'nomearq');
+    for ($i=0; $i<($result ? pg_numrows($result) : null); $i++) {
+      $arqs[$i] = ($result ? pg_result($result,$i,'nomearq') : null);
     }
     
   }
@@ -163,7 +163,7 @@ for ($i=0; $i<sizeof($arqs); $i++) {
     from pg_class
     where relname = '".trim($arqs[$i])."'";
   $result = db_query($sql);
-  if (pg_numrows($result)==0) {
+  if (($result ? pg_numrows($result) : null)==0) {
     ?>
     <tr>
     <td>Arquivo <?=trim($arqs[$i])?> não encontrado na base de dados...
@@ -230,12 +230,12 @@ order by ac.seqarq.;
 $campoc = db_query($sql);
 */
     $listaa = 0;
-    for ($x=0; $x<pg_numrows($campo); $x++) {
+    for ($x=0; $x<($campo ? pg_numrows($campo) : null); $x++) {
       
-      $nomecam = trim(pg_result($campo,$x,'attname'));
+      $nomecam = trim(($campo ? pg_result($campo,$x,'attname') : null));
       $sql = "select * from db_syscampo where trim(nomecam) = '$nomecam'";
       $result = db_query($sql);
-      if (pg_numrows($result)==0) {
+      if (($result ? pg_numrows($result) : null)==0) {
         if ($listaa==0) {
           $listaa = 1;
           ?>
@@ -253,9 +253,9 @@ $campoc = db_query($sql);
         </tr>
         <?php
       } else {
-        $type = str_replace(" ","",pg_result($result,0,'conteudo'));
-        $tam = pg_result($campo,$x,'atttypmod');
-        $typen = str_replace(" ","",conteudo(pg_result($campo,$x,'typname'),$tam));
+        $type = str_replace(" ","",($result ? pg_result($result,0,'conteudo') : null));
+        $tam = ($campo ? pg_result($campo,$x,'atttypmod') : null);
+        $typen = str_replace(" ","",conteudo(($campo ? pg_result($campo,$x,'typname') : null),$tam));
         if ($tipodif == "true") {
           if ($type != $typen) {
             if ($listaa==0) {
@@ -296,10 +296,10 @@ where trim(nomearq) = '".trim($arqs[$i])."'
 order by ac.seqarq";
     $campo1 = db_query($sql);
     
-    for ($x=0; $x<pg_numrows($campo1); $x++) {
+    for ($x=0; $x<($campo1 ? pg_numrows($campo1) : null); $x++) {
       $tem = 0;
-      for ($y=0; $y<pg_numrows($campo); $y++) {
-        if (trim(pg_result($campo1,$x,'nomecam'))==trim(pg_result($campo,$y,'attname'))) {
+      for ($y=0; $y<($campo ? pg_numrows($campo) : null); $y++) {
+        if (trim(($campo1 ? pg_result($campo1,$x,'nomecam') : null))==trim(($campo ? pg_result($campo,$y,'attname') : null))) {
           $tem = 1;
         }
       }
@@ -315,9 +315,9 @@ order by ac.seqarq";
           <?php
         }
         
-        $nomecam  = trim(pg_result($campo1, $x, 'nomecam'));
-        $conteudo = trim(pg_result($campo1, $x, 'conteudo'));
-        $tamanho  = trim(pg_result($campo1, $x, 'tamanho'));
+        $nomecam  = trim(($campo1 ? pg_result($campo1, $x, 'nomecam') : null));
+        $conteudo = trim(($campo1 ? pg_result($campo1, $x, 'conteudo') : null));
+        $tamanho  = trim(($campo1 ? pg_result($campo1, $x, 'tamanho') : null));
         
         ?>
         <tr>
@@ -340,12 +340,12 @@ inner join db_sysarqcamp c on a.codarq = c.codarq
 inner join db_syssequencia s on s.codsequencia = c.codsequencia
 where trim(a.nomearq) = '".trim($arqs[$i])."' and c.codsequencia > 0";
     $res = db_query($sql);
-    if (pg_numrows($res)>0) {
+    if (($res ? pg_numrows($res) : null)>0) {
       $sql = "select relname
 from pg_class
-where relname = '".pg_result($res,0,0)."'";
+where relname = '".($res ? pg_result($res,0,0) : null)."'";
       $res1 = db_query($sql);
-      if (pg_numrows($res1)==0) {
+      if (($res1 ? pg_numrows($res1) : null)==0) {
         
         if ($imp == false) {
           $imp=true;
@@ -358,7 +358,7 @@ where relname = '".pg_result($res,0,0)."'";
           <?php
         }
         
-        $nomeseq = trim(pg_result($res,0,0));
+        $nomeseq = trim(($res ? pg_result($res,0,0) : null));
         ?>
         <tr>
         <td>Sequencia:<?=$nomeseq?> NAO cadastrada no banco!
@@ -374,7 +374,7 @@ where relname = '".pg_result($res,0,0)."'";
         //exit;
       } else if (1 == 2) {
         echo "<tr>";
-        echo "<td>Sequencia: ".pg_result($res,0,0)." Cadastrada. ";
+        echo "<td>Sequencia: ".($res ? pg_result($res,0,0) : null)." Cadastrada. ";
         echo "</td>";
         echo "</tr>";
       }

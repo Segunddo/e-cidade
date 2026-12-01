@@ -55,7 +55,7 @@ if (!empty($rubrica)) {
                    and rh27_instit = ".db_getsession("DB_instit");
     $rsRubrica = db_query($sSqlRubrica);
     db_fieldsmemory($rsRubrica, 0);
-    if (pg_num_rows($rsRubrica) == 0) {
+    if (($rsRubrica ? pg_num_rows($rsRubrica) : null) == 0) {
         db_redireciona('db_erros.php?fechar=true&db_erro=Rubrica não cadastrada no período de ' . $mes . ' / ' . $ano);
     }
     $head3 = "RUBRICA : ".$rh27_rubric." - ".$rh27_descr;
@@ -211,7 +211,7 @@ $sql .= " where {$where} ";
 $sql .= "  {$sOrderBy}";
 
 $rsDados = db_query($sql);
-$iQtdRegistros = pg_num_rows($rsDados);
+$iQtdRegistros = ($rsDados ? pg_num_rows($rsDados) : null);
 if ($iQtdRegistros == 0) {
     $url = 'db_erros.php?fechar=true&db_erro=Não existem Códigos cadastrados no período de ' . $mes . ' / ' . $ano;
     db_redireciona($url);

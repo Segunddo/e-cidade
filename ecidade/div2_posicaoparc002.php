@@ -244,7 +244,7 @@
   }
   
   $result = db_query($sql);
-  if (pg_numrows($result) == 0) {
+  if (($result ? pg_numrows($result) : null) == 0) {
    
     db_redireciona('db_erros.php?fechar=true&db_erro=Não existem registros cadastrados.');
   }
@@ -286,7 +286,7 @@
   
   $aDados = array();
   
-  for ($x = 0; $x < pg_numrows($result); $x ++) {
+  for ($x = 0; $x < ($result ? pg_numrows($result) : null); $x ++) {
     
     db_fieldsmemory($result, $x);
     
@@ -304,7 +304,7 @@
       $numpre_ant = $numpre;
     }
     
-    if (($numpre == $numpre_ant && pg_numrows($result) > 1) and !( $x == pg_numrows($result) - 1) ) {
+    if (($numpre == $numpre_ant && ($result ? pg_numrows($result) : null) > 1) and !( $x == ($result ? pg_numrows($result) : null) - 1) ) {
       
       if ($k00_dtvenc < date('Y-m-d', db_getsession("DB_datausu"))) {
         
@@ -337,7 +337,7 @@
       continue;
     } else {
       
-      if (pg_numrows($result) == 1) {
+      if (($result ? pg_numrows($result) : null) == 1) {
         
         $v07_parcel_ant = $v07_parcel;
         $k00_tipo_ant   = $k00_tipo;
@@ -356,9 +356,9 @@
                                                        and arrepaga.k00_numpar = arrecant.k00_numpar
                               where arrecant.k00_numpre = {$numpre_ant}");
       
-      if (pg_numrows($result_pag) > 0) {
+      if (($result_pag ? pg_numrows($result_pag) : null) > 0) {
         
-        $par_pag = pg_numrows($result_pag);
+        $par_pag = ($result_pag ? pg_numrows($result_pag) : null);
       }
       
       $result_pag = db_query("select sum(arrepaga.k00_valor) as val_pag 
@@ -368,7 +368,7 @@
                                                         and arrepaga.k00_receit = arrecant.k00_receit
                                where arrecant.k00_numpre = {$numpre_ant}");
       
-      if (pg_numrows($result_pag) > 0) {
+      if (($result_pag ? pg_numrows($result_pag) : null) > 0) {
         
         db_fieldsmemory($result_pag, 0);
       }
@@ -380,7 +380,7 @@
                                               inner join juridico.processoforo        on v71_processoforo = v70_sequencial
                                         where termo.v07_numpre = {$numpre_ant}");
       
-      if (pg_numrows($result_processoforo) > 0) {
+      if (($result_processoforo ? pg_numrows($result_processoforo) : null) > 0) {
         
         db_fieldsmemory($result_processoforo, 0);
       } else {
@@ -412,7 +412,7 @@
                                            left join cgm        on k00_numcgm            = z01_numcgm
                                      where arrenumcgm.k00_numpre = {$numpre_ant}");
         
-        if (pg_numrows($result_contrib) > 0) {
+        if (($result_contrib ? pg_numrows($result_contrib) : null) > 0) {
           
           db_fieldsmemory($result_contrib, 0);
           

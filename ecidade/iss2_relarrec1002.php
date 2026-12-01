@@ -50,7 +50,7 @@ $anofin = substr($dataf,0,4);
    }else{
       @$xmax  .= " 0 as xx".$x;
    }
-   $mesini += 1;
+   $mesini = (is_string($mesini) && !preg_match('/^\s*[+-]?\.?\d/', $mesini) ? 0 : $mesini) + 1;
    if ($mesini > 12){
       $anoini += 1;
       $mesini = 1;

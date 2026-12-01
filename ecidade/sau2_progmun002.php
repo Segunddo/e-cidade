@@ -57,7 +57,7 @@ $data2 = str_replace("X","-",$data2);
                      sd02_c_razao";
 //echo $SQL_rel;
   $Query_rel = db_query($SQL_rel);
-  $Linhas_rel = pg_num_rows($Query_rel);
+  $Linhas_rel = ($Query_rel ? pg_num_rows($Query_rel) : null);
 if($Linhas_rel == 0){
  echo "<table width='100%'>
         <tr>
@@ -74,7 +74,7 @@ $head3 = "Periodo:".substr($data1,8,2)."/".substr($data1,5,2)."/".substr($data1,
 $pri = true;
 $b="X";
  for ($i = 0; $i < $Linhas_rel; $i++){
-  $Array = pg_fetch_array($Query_rel);
+  $Array = ($Query_rel ? pg_fetch_array($Query_rel) : null);
    if (  ($pdf->gety() > $pdf->h -30)  || $pri==true ){
       $pdf->addpage();
       $pdf->setfillcolor(235);
