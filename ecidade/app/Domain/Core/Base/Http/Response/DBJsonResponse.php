@@ -5,6 +5,7 @@ namespace App\Domain\Core\Base\Http\Response;
 
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class DBJsonResponse extends JsonResponse
 {
@@ -57,7 +58,17 @@ class DBJsonResponse extends JsonResponse
      */
     public static function convertFromLatin1ToUTF8Recursively($data)
     {
-        if ($data instanceof Arrayable) {
+        if ($data instanceof LengthAwarePaginator) {
+            $pagination = $data->toArray();
+            // Laravel 8 link objects expose URL, label and active state.
+            $pagination['links'] = array_map(static function (array $link) {
+                unset($link['page']);
+
+                return $link;
+            }, $pagination['links']);
+
+            return self::convertFromLatin1ToUTF8Recursively($pagination);
+        } elseif ($data instanceof Arrayable) {
             return $data = self::convertFromLatin1ToUTF8Recursively($data->toArray());
         } elseif (is_array($data)) {
             $ret = [];

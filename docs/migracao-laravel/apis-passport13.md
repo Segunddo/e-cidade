@@ -96,9 +96,10 @@ O resumo das respostas JSON de validação em `/v4/api/*` foi restaurado para `T
 
 A comparação de login, favoritos e logout continuou igual nas sete etapas. A bateria de 992 casos precisa ser repetida para medir quantas divergências a alteração elimina.
 
+A serialização de paginadores em `DBJsonResponse` também passou a preservar o formato do Laravel 8. A chave adicional `page` é retirada de `data.links`, preservando `current_page` e as URLs. Os links de `GET /v4/api/configuracao/jobs` e `GET /v4/api/configuracao/usuario/search` ficaram idênticos nos dois runtimes após normalizar a porta local, tanto sem o parâmetro `page` quanto com `page=2`.
+
 | Grupo pendente | Evidência e próxima verificação |
 | --- | --- |
-| Paginação | Em `GET /v4/api/configuracao/jobs`, o Laravel 8 omite a chave `page` de cada item de `data.links`. O Laravel 13 acrescenta a chave com `null` nos links desativados e `1` na primeira página. A paridade deve preservar a ausência da chave nesses objetos. |
 | Tipos no JSON | Em `GET /v4/api/configuracao/instituicao`, `tx_banc` saiu como string no 7.4 e inteiro no 8.5. Conferir a representação na resposta e repetir a comparação em `instituicao/search` e nas rotas de saldo. |
 | Erros e rotas OAuth | Comparar status, corpo e cabeçalhos da resposta final de cada erro, além das permissões das rotas legadas. O PR #90 propõe compatibilidade de erros e precisa preservar os cabeçalhos observados no teste HTTP. |
 | Falhas de negócio e diferenças textuais | As áreas de Tributário e Protocolo precisam validar os casos de `count(null)` e de sintaxe. Comparar diferenças de diagnóstico e os casos com 5xx recorrentes com entradas que exercitem a funcionalidade. |
