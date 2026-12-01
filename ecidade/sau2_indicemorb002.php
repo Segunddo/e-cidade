@@ -77,7 +77,7 @@ $sql = "SELECT
   ORDER BY {$ordercid}";
 
 $query = db_query($sql);
-$linhas = pg_num_rows($query);
+$linhas = ($query ? pg_num_rows($query) : null);
 //db_criatabela($query);
 //exit;
 if($linhas == 0){
@@ -113,7 +113,7 @@ $cor_2 = "0";
 $cor_  = "";
 for ($i = 0;$i < $linhas;$i++){
  $cont = 0;
- $Array = pg_fetch_array($query);
+ $Array = ($query ? pg_fetch_array($query) : null);
  if($paciente=="true"){
   $pdf->setfillcolor(200);
    $cor_ = "1";
@@ -217,7 +217,7 @@ for ($i = 0;$i < $linhas;$i++){
     ORDER BY {$orderpac}";
   
   $result1 = db_query($sql1);
-  $linhas1 = pg_num_rows($result1);
+  $linhas1 = ($result1 ? pg_num_rows($result1) : null);
   $cont = 0;
   $cor1 = "1";
   $cor2 = "0";
@@ -267,5 +267,5 @@ for ($i = 0;$i < $linhas;$i++){
 $pdf->setfont('arial','b',9);
 $pdf->cell(190,6,"Total Geral de CIDs: $s_total",1,1,"L",0);
 $pdf->Output();
-@pg_free_result($query);
+@($query ? pg_free_result($query) : null);
 ?>

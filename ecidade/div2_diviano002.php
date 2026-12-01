@@ -91,7 +91,7 @@ $sql_parc="select v07_parcel,
 
 $result_norm=db_query($sql_norm);
 $result_parc=db_query($sql_parc);
-if (pg_numrows($result_norm)==0&&pg_numrows($result_parc)==0){
+if (($result_norm ? pg_numrows($result_norm) : null)==0&&($result_parc ? pg_numrows($result_parc) : null)==0){
    db_redireciona('db_erros.php?fechar=true&db_erro=Não existem dividas.');
 }
 $pdf = new PDF(); 
@@ -109,7 +109,7 @@ $totaljur = 0;
 $totalmul = 0;
 $totaldesc = 0;
 $totalval = 0;
-for($x = 0; $x < pg_numrows($result_norm);$x++){
+for($x = 0; $x < ($result_norm ? pg_numrows($result_norm) : null);$x++){
    db_fieldsmemory($result_norm,$x);
    if (($pdf->gety() > $pdf->h - 30) || $pag == 1){
    	 $pdf->setfont('arial','b',10);
@@ -164,7 +164,7 @@ $totaljur = 0;
 $totalmul = 0;
 $totaldesc = 0;
 $totalval = 0;
-for($x = 0; $x < pg_numrows($result_parc);$x++){
+for($x = 0; $x < ($result_parc ? pg_numrows($result_parc) : null);$x++){
    db_fieldsmemory($result_parc,$x);
    if (($pdf->gety() > $pdf->h - 30) || $pag == 1){
    	 $pdf->setfont('arial','b',10);

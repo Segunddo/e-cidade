@@ -56,7 +56,7 @@ $pdf->cell ( 20, 05, "Correto", 1, 1, "c", 1 );
 
 $pdf->setfont ( 'arial', '', 8 );
 $total = 0;
-for($x = 0; $x < pg_num_rows ( $result ); $x ++) {
+for($x = 0; $x < ($result ? pg_num_rows ( $result ) : null); $x ++) {
 	db_fieldsmemory ( $result, $x );
 	if ($pdf->gety () > $pdf->h - 35) {
 		$pdf->addpage ();
@@ -82,8 +82,8 @@ for($x = 0; $x < pg_num_rows ( $result ); $x ++) {
 	}
 	$sql .= " where s128_i_codigo = $s127_i_codigo";
 	$res = db_query ( $sql );
-	if (pg_num_rows ( $res ) > 0) {
-		for($y = 0; $y < pg_num_rows ( $res ); $y ++) {
+	if (($res ? pg_num_rows ( $res ) : null) > 0) {
+		for($y = 0; $y < ($res ? pg_num_rows ( $res ) : null); $y ++) {
 			db_fieldsmemory ( $res, $y );
 			$pdf->setX ( 25 );
 			$pdf->cell ( 15, 05, $s128_i_numcgs, 1, 0, "C", 1 );

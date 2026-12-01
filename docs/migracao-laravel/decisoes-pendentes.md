@@ -1,8 +1,16 @@
-# Decisoes pendentes da migracao
+# Decisoes da migracao
 
-Nenhuma decisao abaixo foi tomada nesta documentacao. Para cada item, registrar responsavel, data, escolha, justificativa e riscos antes de alterar dependencias ou codigo.
+Decisoes registradas abaixo identificam responsavel, data, escolha, justificativa e riscos. Itens sem decisao continuam pendentes de evidencia.
 
-## Laravel 12 versus Laravel 13
+## Laravel 13
+
+| Data | Decisao | Responsavel | Motivo |
+|---|---|---|---|
+| 2026-12-01 | Laravel 13 como alvo | Leonardo | Passport 13 nao convive com Laravel 5.6 no banco compartilhado; a migracao deve ser planejada como cutover ou com isolamento do schema OAuth, nao como coexistencia no mesmo schema. |
+
+Esta decisao substitui a recomendacao anterior de Laravel 12.4 em `docs/registro/laravel.md`. Ela escolhe o alvo, mas nao aprova a migracao do banco nem resolve as etapas de cutover/isolamento; esses riscos permanecem como prerequisitos de implementacao.
+
+### Evidencias e alternativas avaliadas
 
 **Problema:** o projeto atual fixa Laravel 5.4. PHP 8.5 e oficialmente suportado tanto por Laravel 12 como por Laravel 13, mas os periodos de suporte diferem.
 
@@ -12,7 +20,7 @@ Nenhuma decisao abaixo foi tomada nesta documentacao. Para cada item, registrar 
 - Laravel 13 como alvo final. PHP minimo 8.3, inclui PHP 8.5; correcoes de bugs ate Q3/2027 e de seguranca ate 17/03/2028.
 - Planejar uma migracao por versoes intermediarias, sem presumir que o salto de Laravel 5.4 seja simples.
 
-**Evidencias necessarias:** janela operacional e de suporte exigida, inventario de breaking changes, estimativa de retrabalho e matriz de dependencias resolvivel para cada alvo. Os guias oficiais de Laravel 12/13 nao eliminam a necessidade de analisar o codigo legado.
+**Evidencias pendentes para a implementacao:** inventario de breaking changes, estimativa de retrabalho e matriz final de dependencias. Os guias oficiais de Laravel 12/13 nao eliminam a necessidade de analisar o codigo legado.
 
 ## SDK Pix Banco do Brasil e Guzzle
 

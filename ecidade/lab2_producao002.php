@@ -91,7 +91,7 @@ function buscarRegistros()
 
   if ($get->setores !== '') {
       $setores = getSetoresFiltrados($get->setores);
-      $setores = implode(', ', $setores['id']);
+      $setores = (is_array($setores['id']) ? implode(', ', $setores['id']) : null);
       $sWhere  .= " and la24_i_setor in ({$setores}) ";
   }
   if ($get->exames !== '') {

@@ -59,7 +59,7 @@ $sql = "SELECT  count(*) as quantidade,
         ";
 
 $result = db_query($sql);
-$linhas = pg_num_rows($result);
+$linhas = ($result ? pg_num_rows($result) : null);
 //db_criatabela($result);
 //exit;
 if($linhas == 0){

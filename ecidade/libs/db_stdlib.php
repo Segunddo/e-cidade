@@ -109,7 +109,7 @@ function db_query($param1, $param2 = null, $param3 = "SQL")
     } else {
         $dbsql = $sBackTrace . $param2;
         if ($lExecutaAccount) {
-            $dbresult = pg_query($param1, $dbsql);
+            $dbresult = ($param1 === null ? null : pg_query($param1, $dbsql));
         }
     }
 
