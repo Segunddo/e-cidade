@@ -31,8 +31,9 @@ services:
     volumes:
       - ./ecidade:/var/www/html/
       # Mantem os pacotes do PHP 8.5 separados do vendor/ em ecidade/, usado pelo 7.4.
-      # Para atualizar este runtime, use o mesmo composer.json/lock com Composer dentro
-      # deste container; a instalacao grava em runtime-85/vendor, nao no vendor do 7.4.
+      # O runtime-85/vendor vem de ecidade/composer-85.json e composer-85.lock
+      # (Laravel 13, Passport 13), nao de composer.json. Para gerar, use
+      # docker/composer-85/composer-85.sh.
       - ./runtime-85/vendor:/var/www/html/vendor
       # Sessão compartilhada com o runtime 5.6: o login roda no Laravel 5.4, que não
       # funciona em PHP 8, então autentica-se em :8080 e navega-se o módulo migrado
