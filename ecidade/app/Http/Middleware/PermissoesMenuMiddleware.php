@@ -28,7 +28,7 @@ class PermissoesMenuMiddleware
         $idItemMenusArray = [];
 
         if ($request->get('id_item_menu')) {
-            $id = (integer) $request->get('id_item_menu');
+            $id = (int) $request->get('id_item_menu');
             $idItemMenusArray[] = $id;
         } else {
             $idItemMenusArray = $idItemMenus;
@@ -41,7 +41,7 @@ class PermissoesMenuMiddleware
         }
 
         foreach ($idItemMenusArray as $idItemMenu) {
-            $id = (integer) $idItemMenu;
+            $id = (int) $idItemMenu;
 
             $results = $this->menuPermissionRepository->userHasPermission($idUser, $id);
 

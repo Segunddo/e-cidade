@@ -6,7 +6,7 @@ PHP85="${PHP85:-php8.5}"
 TEMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TEMP_DIR"' EXIT
 
-composer install \
+COMPOSER_VENDOR_DIR="$TEMP_DIR/vendor" composer install \
   --working-dir="$TEST_DIR" \
   --no-interaction \
   --no-scripts \
@@ -17,24 +17,26 @@ if ! "$PHP85" -r 'exit(PHP_VERSION_ID >= 80500 ? 0 : 1);'; then
   exit 1
 fi
 
-BOOT_TEST_CACHE="$TEMP_DIR" "$PHP85" -d error_reporting=-1 -d display_errors=stderr \
-  "$TEST_DIR/test_boot.php" >"$TEMP_DIR/stdout" 2>"$TEMP_DIR/stderr" || {
-    cat "$TEMP_DIR/stdout"
-    cat "$TEMP_DIR/stderr" >&2
+for KERNEL in http console; do
+  BOOT_TEST_CACHE="$TEMP_DIR" BOOT_TEST_KERNEL="$KERNEL" BOOT_TEST_VENDOR_DIR="$TEMP_DIR/vendor" \
+    "$PHP85" -d error_reporting=-1 -d display_errors=stderr \
+      "$TEST_DIR/test_boot.php" >"$TEMP_DIR/$KERNEL.stdout" 2>"$TEMP_DIR/$KERNEL.stderr" || {
+        cat "$TEMP_DIR/$KERNEL.stdout"
+        cat "$TEMP_DIR/$KERNEL.stderr" >&2
+        exit 1
+      }
+
+  if [[ -s "$TEMP_DIR/$KERNEL.stderr" ]]; then
+    cat "$TEMP_DIR/$KERNEL.stderr" >&2
+    echo "FALHOU: PHP emitiu avisos ou deprecations no kernel $KERNEL." >&2
     exit 1
-  }
+  fi
 
-if [[ -s "$TEMP_DIR/stderr" ]]; then
-  cat "$TEMP_DIR/stderr" >&2
-  echo "FALHOU: PHP emitiu avisos ou deprecations." >&2
-  exit 1
-fi
+  if [[ "$(cat "$TEMP_DIR/$KERNEL.stdout")" != "OK: PHP 8.5"* ]]; then
+    cat "$TEMP_DIR/$KERNEL.stdout"
+    echo "FALHOU: saida inesperada no kernel $KERNEL." >&2
+    exit 1
+  fi
 
-EXPECTED_PREFIX="OK: PHP 8.5"
-if [[ "$(cat "$TEMP_DIR/stdout")" != "$EXPECTED_PREFIX"* ]]; then
-  cat "$TEMP_DIR/stdout"
-  echo "FALHOU: saida inesperada do teste de boot." >&2
-  exit 1
-fi
-
-cat "$TEMP_DIR/stdout"
+  cat "$TEMP_DIR/$KERNEL.stdout"
+done

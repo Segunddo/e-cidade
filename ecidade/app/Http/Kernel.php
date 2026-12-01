@@ -12,12 +12,24 @@ use App\Http\Middleware\LogPhpActivities;
 use App\Http\Middleware\PermissoesMenuMiddleware;
 use App\Http\Middleware\SessionMiddleware;
 use App\Http\Middleware\LegacySessionMiddleware;
+use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
+use Illuminate\Routing\Router;
 use Laravel\Passport\Http\Middleware\CheckClientCredentials;
 use Laravel\Passport\Http\Middleware\CreateFreshApiToken;
 
 class Kernel extends HttpKernel
 {
+    public function __construct(Application $app, Router $router)
+    {
+        parent::__construct($app, $router);
+
+        if (!class_exists(CheckClientCredentials::class)) {
+            $this->routeMiddleware['clientCredential'] = \Laravel\Passport\Http\Middleware\CheckToken::class;
+            $this->syncMiddlewareToRouter();
+        }
+    }
+
     /**
      * The application's global HTTP middleware stack.
      *

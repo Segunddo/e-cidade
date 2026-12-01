@@ -3,10 +3,12 @@
     "description": "Isolated PHP 8.5 and Laravel 13 boot compatibility test for e-cidade",
     "require": {
         "php": "^8.5",
-        "laravel/framework": "13.43.0"
+        "intervention/image": "^2.7",
+        "laravel/framework": "13.43.0",
+        "laravel/passport": "^13.0",
+        "laravel/tinker": "^3.0"
     },
     "config": {
-        "vendor-dir": "../../../../runtime-85/boot-vendor",
         "sort-packages": true
     },
     "autoload": {
