@@ -58,6 +58,24 @@ com as mesmas causas (262 validação traduzida, 81 texto de erro do PHP 8, 17 t
 Nota sobre o ruído: depois desta rodada o harness passou a normalizar a porta local das URLs e a caixa do `charset`
 (commit `c451caf8b`); as 15 divergências que eram só isso somem nas próximas rodadas (esperado: 461 DIVERGE).
 
+## Terceira rodada: commit publicado do #89 (`7608dff2a`), sem nenhum ajuste de laboratório
+
+O `7608dff2a` corrige o `CorsMiddleware` (`headers->set`, a mesma troca proposta aqui). Sem ajuste algum no laboratório, o
+`POST /v4/oauth/token` devolve 200 com Bearer e `Access-Control-Allow-Origin` no 7.4 (:8074) e no 8.5/Laravel 13.43 (:8187).
+Bateria Laravel completa, já com a normalização de porta e `charset` do harness (`c451caf8b`):
+
+| IDENTICO | DIVERGE | INCONCLUSIVO | ERRO_AMBIENTE |
+|---|---|---|---|
+| 434 | 461 | 96 | 1 |
+
+- 461 DIVERGE: as 476 anteriores menos as 15 que eram só porta/`charset`. As causas são as mesmas da tabela acima
+  (262 validação traduzida, 81 texto de erro do PHP 8, 17 texto de erro SQL, 3 OAuth, 3 console, 95 "outro").
+- O ERRO_AMBIENTE é `auth-token-expirado`: este checkout (`wt74doc`) não tinha a chave `storage/oauth-private.key` para forjar o
+  token expirado. É defeito do meu preparo, não do PR; o caso estava no total das rodadas anteriores. Resumo em
+  `lab-lar13-pr89-7608dff2a-resumo-bateria-2026-12-01.md`.
+- As rodadas anteriores de hoje usaram o harness de `~/e-cidade-74` (o `python -m` prefere o diretório atual) e por isso não tinham
+  a normalização; a partir desta, o harness é o do `wt74doc`.
+
 ## O que isso não prova
 
 - Os 421 IDENTICO e os 95 INCONCLUSIVO não são aprovação.
