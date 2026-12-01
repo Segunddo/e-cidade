@@ -11,12 +11,21 @@ $cases = [
     ['path'=>'/v4/oauth/token', 'status'=>500, 'body'=>['error'=>true,'message'=>'erro existente'], 'unchanged'=>true],
 ];
 $out=[];
+foreach ([Illuminate\Http\JsonResponse::class, Symfony\Component\HttpFoundation\JsonResponse::class] as $responseClass) {
 foreach ($cases as $i=>$case) {
-    $response = new Illuminate\Http\JsonResponse($case['body'], $case['status']);
+    $response = new $responseClass($case['body'], $case['status']);
+    $headers = ['Access-Control-Allow-Origin'=>'https://origem.exemplo', 'Access-Control-Allow-Credentials'=>'true', 'Vary'=>'Origin', 'WWW-Authenticate'=>'Bearer realm="teste"', 'X-Prova'=>'preservado'];
+    foreach ($headers as $key=>$value) { $response->headers->set($key,$value); }
+    $response->headers->setCookie(new Symfony\Component\HttpFoundation\Cookie('prova','sintetica'));
+    $response->headers->set('Content-Length', '999');
     $r = $middleware->handle(Illuminate\Http\Request::create($case['path']), function () use ($response) { return $response; });
     $actual=['status'=>$r->getStatusCode(),'json'=>json_decode($r->getContent(),true)];
     $ok=isset($case['unchanged']) ? ($r===$response) : ($actual===$case['expected']);
-    $out[$i]=['ok'=>$ok,'status'=>$r->getStatusCode()];
+    foreach ($headers as $key=>$value) { $ok = $ok && $r->headers->get($key) === $value; }
+    $ok = $ok && $r === $response && count($r->headers->getCookies()) === 1;
+    if (!isset($case['unchanged'])) { $ok = $ok && !$r->headers->has('Content-Length'); }
+    $out[$responseClass . $i]=['ok'=>$ok,'status'=>$r->getStatusCode()];
     if (!$ok) { echo json_encode($out),"\n"; exit(1); }
+}
 }
 echo json_encode($out, JSON_PRETTY_PRINT),"\n";
