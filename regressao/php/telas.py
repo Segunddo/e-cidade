@@ -4,6 +4,7 @@ import os
 import re
 import shlex
 import subprocess
+import threading
 import time
 from pathlib import Path
 
@@ -113,9 +114,27 @@ def _roda_cmp(sid: str, prefixo: str) -> str:
     selecao/normalizacao do cmp.py, entao sao removidos (PORTA_B era o lado B da pilha antiga; tambem
     sai). As REGRESSAO_* passam: cmp.py le os mesmos alvos/containers de nucleo/ambiente.py."""
     env = {k: v for k, v in os.environ.items() if k not in _ENV_PROIBIDO}
+    if sid in _SIDS_PARALELOS:
+        env["CMP_BACKUP"] = arq_backup(sid)
+        env["CMP_SEM_KILL"] = "1"
     r = subprocess.run(["python3", str(SCRATCH / "cmp.py"), sid, prefixo],
                        capture_output=True, timeout=TIMEOUT_CMP, env=env)
     return r.stdout.decode("utf-8", errors="replace")
+
+
+_SIDS_PARALELOS: set[str] = set()
+_TRAVA_SIDS = threading.Lock()
+
+
+def registra_sid_paralelo(sid: str) -> None:
+    """Marca a sessao como de um worker paralelo: ganha backup proprio (/tmp/_sess.bak.<sid>) e o cmp.py
+    nao mata apaches alheios por causa dela."""
+    with _TRAVA_SIDS:
+        _SIDS_PARALELOS.add(sid)
+
+
+def arq_backup(sid: str) -> str:
+    return f"/tmp/_sess.bak.{sid}" if sid in _SIDS_PARALELOS else "/tmp/_sess.bak"
 
 
 class SessaoPerdida(ErroAmbienteBanco):
@@ -129,12 +148,13 @@ def restaura_sessao(sid: str) -> None:
     consome/reescreve a sessao. Sessao inexistente -> SessaoPerdida (nunca forja uma); backup ausente ou
     vazio (o /tmp e limpo) e recriado a partir da propria sessao viva."""
     sess = f"/var/lib/php/sessions/sess_{sid}"
+    bak = arq_backup(sid)
     # `exit 3`: so restaura sobre uma sessao que existe; senao um SID qualquer ganharia, a partir de um
     # backup velho, uma sessao autenticada forjada.
     try:
         _docker(["exec", "-u", "root", _container_ref(), "sh", "-c",
-                 f"[ -f {sess} ] || exit 3; [ -s /tmp/_sess.bak ] || cp {sess} /tmp/_sess.bak; "
-                 f"cp /tmp/_sess.bak {sess} && chown www-data:www-data {sess} && chmod 600 {sess}"],
+                 f"[ -f {sess} ] || exit 3; [ -s {bak} ] || cp {sess} {bak}; "
+                 f"cp {bak} {sess} && chown www-data:www-data {sess} && chmod 600 {sess}"],
                 TIMEOUT_CORPO)
     except ErroAmbienteBanco as e:
         if "codigo de saida 3" in str(e):
@@ -190,7 +210,7 @@ def login_http(base: str | None = None, usuario: str = "dbseller", senha: str = 
 def _atualiza_backup(sid: str) -> None:
     sess = f"/var/lib/php/sessions/sess_{sid}"
     _docker(["exec", "-u", "root", _container_ref(), "sh", "-c",
-             f"cp {sess} {ARQ_BACKUP_SESSAO} && chmod 600 {ARQ_BACKUP_SESSAO}"], TIMEOUT_CORPO)
+             f"cp {sess} {arq_backup(sid)} && chmod 600 {arq_backup(sid)}"], TIMEOUT_CORPO)
 
 
 def renova_sessao(sid_antigo: str | None = None, max_tentativas: int = MAX_TENTATIVAS_LOGIN, login=None,
@@ -412,3 +432,19 @@ def _retenta_timeouts(sid: str, area: str, telas: list[str], casos: list[Caso],
             c.detalhe += " (apos 1 retentativa)"
     resto = [c for c in casos if c.id not in tos]
     return sorted(resto + cs2, key=lambda c: c.id), {**corpos, **cp2}
+
+
+def nova_sessao_paralela(tentativas: int = MAX_TENTATIVAS_LOGIN) -> str | None:
+    """Login novo para um worker paralelo, ja registrado como tal (backup proprio). None se nao conseguir."""
+    for i in range(tentativas):
+        try:
+            novo = login_http()
+            registra_sid_paralelo(novo)
+            if sessao_autenticada(novo):
+                _atualiza_backup(novo)
+                return novo
+        except (requests.RequestException, ErroAmbienteBanco, OSError, subprocess.SubprocessError):
+            pass
+        if i + 1 < tentativas:
+            time.sleep(2 * (i + 1))
+    return None

@@ -18,8 +18,11 @@ import json
 import re
 import subprocess
 import sys
+import os
+import threading
 import time
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager, nullcontext
 from dataclasses import replace
 from pathlib import Path
@@ -41,7 +44,7 @@ from regressao.php.relatorios import CATALOGO as CATALOGO_RELATORIOS
 from regressao.php.relatorios import carrega_catalogo_relatorios, roda_relatorio
 from regressao.php.arvore import lista_arvore, roda_lint_arvore
 from regressao.php.sintaxe import roda_lint
-from regressao.php.telas import (Sessao, lista_telas, obtem_sid, renova_sessao, roda_telas,
+from regressao.php.telas import (Sessao, nova_sessao_paralela, lista_telas, obtem_sid, renova_sessao, roda_telas,
                                  sessao_autenticada)
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -345,6 +348,16 @@ def roda_bateria_php(diretorio_saida: Path, areas: list[str] | None = None, norm
 MAX_RENOVACOES = 5
 
 
+def _paralelo_telas(grupos: int) -> int:
+    """Workers de telas (REGRESSAO_TELAS_PARALELO; padrao 1 = serial). Cada um usa login e backup de sessao
+    proprios; nunca passa do numero de prefixos."""
+    try:
+        n = int(os.environ.get("REGRESSAO_TELAS_PARALELO", "1"))
+    except ValueError:
+        n = 1
+    return max(1, min(n, grupos))
+
+
 def _sessao_morreu(casos: list[Caso]) -> bool:
     """O prefixo falhou por sessao (nao autenticada, expirou ao buscar corpo ou no meio da rodada)."""
     return any(c.veredito == Veredito.ERRO_AMBIENTE and c.detalhe.startswith("sessao") for c in casos)
@@ -395,22 +408,66 @@ def _passos(termina, meta, tempos, sessao, nomes, prefixos, grupos, erros_lista,
     flags: dict[str, bool] = {}
     meta["pico_corpos_em_memoria"] = 0
 
+    def _grupo(sess, p, rx):
+        """Um prefixo com a sessao `sess`; devolve (casos, hashes, flags, pico). Sem estado compartilhado."""
+        cs, cp = roda_telas(sess.sid, rx, rotulo)
+        if _sessao_morreu(cs) and sess.renova(f"expirou no prefixo {p}"):
+            cs, cp = roda_telas(sess.sid, rx, rotulo)  # refaz o prefixo com a sessao nova
+        pico = len(cp)
+        h: dict = {}
+        f: dict = {}
+        if not any(c.veredito == Veredito.ERRO_AMBIENTE for c in cs):
+            # corpos parciais acompanham ERRO_AMBIENTE: ignorados. Senao, so hash e flag ficam.
+            for tela, corpo in cp.items():
+                h[tela] = hash_corpo(corpo)
+                f[tela] = tem_dados(corpo)
+        del cp
+        out = []
+        for c in cs:
+            nao_tela = not c.id.endswith(".php")
+            out.append(replace(c, id=f"tela-run:{p}:{c.id}" if nao_tela else f"tela:{c.id}"))
+        return out, h, f, pico
+
     def _telas():
+        n = _paralelo_telas(len(grupos))
+        resultados: list = [None] * len(grupos)
+        if n <= 1:
+            for i, (p, rx, _ts) in enumerate(grupos):
+                resultados[i] = _grupo(sessao, p, rx)
+        else:
+            meta["telas_paralelo"] = n
+            fila = sorted(range(len(grupos)), key=lambda i: -len(grupos[i][2]))  # maiores primeiro
+            trava = threading.Lock()
+
+            def worker(k):
+                if k == 0:
+                    sess = sessao  # o worker 0 usa a sessao ja aberta (backup global, como no serial)
+                else:
+                    sid = nova_sessao_paralela()
+                    if not sid:
+                        return
+                    sess = Sessao(sid, renova=lambda _a: nova_sessao_paralela())
+                while True:
+                    with trava:
+                        if not fila:
+                            return
+                        i = fila.pop(0)
+                    p, rx, _ts = grupos[i]
+                    resultados[i] = _grupo(sess, p, rx)
+
+            with ThreadPoolExecutor(max_workers=n) as pool:
+                list(pool.map(worker, range(n)))
+            for i, r in enumerate(resultados):
+                if r is None:  # nenhum worker pegou (todos sem sessao): o grupo vira ERRO_AMBIENTE, nunca some
+                    p = grupos[i][0]
+                    resultados[i] = ([Caso(f"tela-run:{p}:telas", rotulo, Veredito.ERRO_AMBIENTE,
+                                           "worker paralelo sem sessao")], {}, {}, 0)
         saida: list[Caso] = []
-        for p, rx, _ts in grupos:
-            cs, cp = roda_telas(sessao.sid, rx, rotulo)
-            if _sessao_morreu(cs) and sessao.renova(f"expirou no prefixo {p}"):
-                cs, cp = roda_telas(sessao.sid, rx, rotulo)  # refaz o prefixo com a sessao nova
-            meta["pico_corpos_em_memoria"] = max(meta["pico_corpos_em_memoria"], len(cp))
-            if not any(c.veredito == Veredito.ERRO_AMBIENTE for c in cs):
-                # corpos parciais acompanham ERRO_AMBIENTE: ignorados. Senao, so hash e flag ficam.
-                for tela, corpo in cp.items():
-                    hashes[tela] = hash_corpo(corpo)
-                    flags[tela] = tem_dados(corpo)
-            del cp
-            for c in cs:
-                nao_tela = not c.id.endswith(".php")
-                saida.append(replace(c, id=f"tela-run:{p}:{c.id}" if nao_tela else f"tela:{c.id}"))
+        for cs, h, f, pico in resultados:
+            meta["pico_corpos_em_memoria"] = max(meta["pico_corpos_em_memoria"], pico)
+            hashes.update(h)
+            flags.update(f)
+            saida += cs
         return saida
     casos += _cronometra(tempos, "telas", lambda: _passo("telas", rotulo, _telas))
 
