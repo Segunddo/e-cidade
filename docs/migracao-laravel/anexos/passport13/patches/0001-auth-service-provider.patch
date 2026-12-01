@@ -1,6 +1,6 @@
 --- a/ecidade/app/Providers/AuthServiceProvider.php
 +++ b/ecidade/app/Providers/AuthServiceProvider.php
-@@ -20,6 +20,24 @@
+@@ -20,6 +20,25 @@
      protected $policies = [];
  
      /**
@@ -14,6 +14,7 @@
 +
 +        if (!method_exists(Passport::class, 'routes')) {
 +            config(['passport.path' => 'v4/oauth']);
++            Passport::$clientUuids = false;
 +
 +            $this->app->when(\Laravel\Passport\Bridge\ClientRepository::class)
 +                ->needs(\Illuminate\Contracts\Hashing\Hasher::class)
