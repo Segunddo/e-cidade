@@ -71,4 +71,16 @@ Teste direto com o dump oficial, password grant, cliente de teste e cabeçalho `
 | Cliente válido | HTTP 200, Bearer, CORS presente | HTTP 200, Bearer, CORS presente |
 | Segredo incorreto | HTTP 500, sem token, CORS presente | HTTP 401, sem token, CORS presente |
 
-Antes da correção, o endpoint retornava HTTP 500 no PHP 8.5 com ou sem segredo válido. Após a alteração, a comparação de login, favoritos e logout também manteve o resultado das sete etapas. A bateria Laravel completa ainda precisa ser reexecutada.
+Antes da correção, o endpoint retornava HTTP 500 no PHP 8.5 com ou sem segredo válido. Após a alteração, a comparação de login, favoritos e logout também manteve o resultado das sete etapas.
+
+### Bateria Laravel completa
+
+A equipe executou os 992 casos no commit `7608dff2a`, com Laravel 13.43.0, Passport 13.12 e PHP 8.5.12, usando o dump oficial e o código do PR sem alterações locais. O endpoint direto emitiu Bearer e retornou o cabeçalho CORS nos dois runtimes.
+
+| Casos | IDENTICO | DIVERGE | INCONCLUSIVO | ERRO_AMBIENTE |
+| ---: | ---: | ---: | ---: | ---: |
+| 992 | 434 | 461 | 96 | 1 |
+
+Os 96 inconclusivos tiveram respostas 5xx nos dois runtimes. O caso `auth-token-expirado` ficou sem evidência porque faltava a chave privada de teste no checkout da suíte.
+
+Entre as 461 divergências, 262 são mudanças nas mensagens de validação. Para decidir a compatibilidade com os consumidores, verifique também os erros OAuth (status e JSON), as rotas JSON removidas no Passport 13, os valores de paginação e os campos numéricos que passaram de string a número. O relatório também registra dois casos de `count(null)` e dois casos de erro de sintaxe que precisam de triagem nas áreas responsáveis. A migração do esquema OAuth e a consolidação do hasher duplicado entre os PRs #87 e #89 seguem pendentes. [Relatório da equipe e detalhamento dos diffs](https://github.com/Segunddo/e-cidade/blob/5d3fec23b/regressao/baseline/lab-lar13-resultado-2026-12-01.md#terceira-rodada-commit-publicado-do-89-7608dff2a-sem-nenhum-ajuste-de-laborat%C3%B3rio).
