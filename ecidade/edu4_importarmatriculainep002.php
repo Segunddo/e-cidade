@@ -35,19 +35,28 @@ $pdf->ln(5);
 $pdf->addpage('L');
 $pdf->setfillcolor(235);
 $pdf->setfont('arial','b',7);
-$ponteiro = fopen($arquivo_erro,"r");
+try {
+    $ponteiro = fopen(PHP_VERSION_ID >= 80000 ? ($arquivo_erro ?? '') : $arquivo_erro,"r");
+} catch (ValueError | TypeError $e) {
+    if (PHP_VERSION_ID < 80000) {
+        throw $e;
+    }
+    $ponteiro = false;
+}
 $cor1 = "1";
 $cor2 = "0";
 $cor = "";
 $cont = 0;
-while (!feof($ponteiro)){
+// No PHP 7.4, feof() e fgets() em um stream invalido retornavam null.
+$lLeituraInvalida = PHP_VERSION_ID >= 80000 && $ponteiro === false;
+while ($lLeituraInvalida || !feof($ponteiro)){
  $cont++;
  if($cor==$cor1){
   $cor = $cor2;
  }else{
   $cor = $cor1;
  }
- $linha = fgets($ponteiro,2000);
+ $linha = $lLeituraInvalida ? '' : fgets($ponteiro,2000);
  $pdf->multicell(280,4,trim($linha),0,"J",$cor,0);
  if($cont==1){
   $cabeçalho = trim($linha);
