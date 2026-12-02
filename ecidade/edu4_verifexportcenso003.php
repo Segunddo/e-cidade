@@ -227,10 +227,10 @@ $array_registro = array("null"=>"","00"=>"Registro 00 - Identificação","10"=>"Re
             $array_credenciamento = array("0"=>"NÃO","1"=>"SIM","2"=>"EM TRAMITAÇÃO");
             $array_mantprivada    = array("EMPRESAS / PESSOA FÍSICA","SINDICATOS / COOPERATIVAS",
                                       "ONG","INSTITUIÇÕES SEM FINS LUCRATIVOS");
-            $ponteiro = fopen($arquivogerado, "r");
+            try { $ponteiro = fopen(PHP_VERSION_ID >= 80000 ? ($arquivogerado ?? '') : $arquivogerado, "r"); } catch (ValueError | TypeError $e) { if (PHP_VERSION_ID < 80000) { throw $e; } $ponteiro = false; } // 7.4: caminho invalido dava false com aviso
         
-            while (!feof($ponteiro)) {
-                $linha         = " ".fgets($ponteiro);
+            while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)) {
+                $linha         = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro));
                 $explode_linha = explode("|", $linha);
           
                 if ($explode_linha[0] == "00") {
@@ -352,10 +352,10 @@ $array_registro = array("null"=>"","00"=>"Registro 00 - Identificação","10"=>"Re
                                     "EJA (ENSINO FUNDAMENTAL)","EJA (ENSINO MÉDIO)");
             $array_mater        = array("NÃO UTILIZA","QUILOMBOLA","INDÍGENA");
             $array_lingua       = array("LÍNGUA INDÍGENA","LÍNGUA PORTUGUESA");
-            $ponteiro           = fopen($arquivogerado, "r");
+            try { $ponteiro = fopen(PHP_VERSION_ID >= 80000 ? ($arquivogerado ?? '') : $arquivogerado, "r"); } catch (ValueError | TypeError $e) { if (PHP_VERSION_ID < 80000) { throw $e; } $ponteiro = false; } // 7.4: caminho invalido dava false com aviso
         
-            while (!feof($ponteiro)) {
-                $linha         = " ".fgets($ponteiro);
+            while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)) {
+                $linha         = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro));
                 $explode_linha = explode("|", $linha);
           
                 if ($explode_linha[0] == "10") {
@@ -554,9 +554,9 @@ $array_registro = array("null"=>"","00"=>"Registro 00 - Identificação","10"=>"Re
                                   "DISCIPLINAS VOLTADAS À DIVERSIDADE SÓCIO-CULTURAL (DISCIPLINAS PEDAGÓGICAS)",
                                   "LIBRAS","DISCIPLINAS PEDAGÓGICAS","ENSINO RELIGIOSO",
                                   "LINGUA INDÍGENA","OUTRAS DISCIPLINAS");
-            $ponteiro         = fopen($arquivogerado, "r");
-            while (!feof($ponteiro)) {
-                $linha         = " ".fgets($ponteiro);
+            try { $ponteiro = fopen(PHP_VERSION_ID >= 80000 ? ($arquivogerado ?? '') : $arquivogerado, "r"); } catch (ValueError | TypeError $e) { if (PHP_VERSION_ID < 80000) { throw $e; } $ponteiro = false; } // 7.4: caminho invalido dava false com aviso
+            while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)) {
+                $linha         = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro));
                 $explode_linha = explode("|", $linha);
                 if ($explode_linha[0] == "20" && $explode_linha[3] == $codigoturma) {
                     if (trim($explode_linha[12]) != "") {
@@ -686,10 +686,10 @@ $array_registro = array("null"=>"","00"=>"Registro 00 - Identificação","10"=>"Re
         }
       
         if ($registro=="21") {
-            $ponteiro = fopen($arquivogerado, "r");
+            try { $ponteiro = fopen(PHP_VERSION_ID >= 80000 ? ($arquivogerado ?? '') : $arquivogerado, "r"); } catch (ValueError | TypeError $e) { if (PHP_VERSION_ID < 80000) { throw $e; } $ponteiro = false; } // 7.4: caminho invalido dava false com aviso
             $array[] = "";
-            while (!feof($ponteiro)) {
-                $linha = " ".fgets($ponteiro);
+            while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)) {
+                $linha = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro));
                 $explode_linha = explode("|", $linha);
 
                 if ($codigoturma==trim(@$explode_linha[3])) {
@@ -706,10 +706,10 @@ $array_registro = array("null"=>"","00"=>"Registro 00 - Identificação","10"=>"Re
         }
       
         if ($registro=="81") {
-            $ponteiro = fopen($arquivogerado, "r");
+            try { $ponteiro = fopen(PHP_VERSION_ID >= 80000 ? ($arquivogerado ?? '') : $arquivogerado, "r"); } catch (ValueError | TypeError $e) { if (PHP_VERSION_ID < 80000) { throw $e; } $ponteiro = false; } // 7.4: caminho invalido dava false com aviso
             $array[] = "";
-            while (!feof($ponteiro)) {
-                $linha = " ".fgets($ponteiro, 500);
+            while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)) {
+                $linha = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro, 500));
                 $explode_linha = explode("|", $linha);
                 if (trim(@$explode_linha[5])==$codigoturma) {
                     $codigoturma = trim(@$explode_linha[5]);
@@ -730,9 +730,9 @@ $array_registro = array("null"=>"","00"=>"Registro 00 - Identificação","10"=>"Re
             $array_raca          = array("0"=>"NÃO DECLARADO","1"=>"BRANCA","2"=>"PRETA","3"=>"PARDA",
                                      "4"=>"AMARELA","5"=>"INDÍGENA");
             $array_nacionalidade = array("1"=>"BRASILEIRA","2"=>"BRASILEIRA NO EXTERIOR","3"=>"ESTRANGEIRA");
-            $ponteiro            = fopen($arquivogerado, "r");
-            while (!feof($ponteiro)) {
-                $linha         = " ".fgets($ponteiro);
+            try { $ponteiro = fopen(PHP_VERSION_ID >= 80000 ? ($arquivogerado ?? '') : $arquivogerado, "r"); } catch (ValueError | TypeError $e) { if (PHP_VERSION_ID < 80000) { throw $e; } $ponteiro = false; } // 7.4: caminho invalido dava false com aviso
+            while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)) {
+                $linha         = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro));
                 $explode_linha = explode("|", $linha);
           
                 if ($explode_linha[0] == "30" && $explode_linha[3] == $codigodocente) {
@@ -759,9 +759,9 @@ $array_registro = array("null"=>"","00"=>"Registro 00 - Identificação","10"=>"Re
         }
       
         if ($registro == "40") {
-            $ponteiro = fopen($arquivogerado, "r");
-            while (!feof($ponteiro)) {
-                $linha         = " ".fgets($ponteiro);
+            try { $ponteiro = fopen(PHP_VERSION_ID >= 80000 ? ($arquivogerado ?? '') : $arquivogerado, "r"); } catch (ValueError | TypeError $e) { if (PHP_VERSION_ID < 80000) { throw $e; } $ponteiro = false; } // 7.4: caminho invalido dava false com aviso
+            while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)) {
+                $linha         = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro));
                 $explode_linha = explode("|", $linha);
                  
                 if ($explode_linha[0] == "40" && trim($explode_linha[3]) == $codigodocente) {
@@ -790,10 +790,10 @@ $array_registro = array("null"=>"","00"=>"Registro 00 - Identificação","10"=>"Re
             $array_outroscursos = array("ESPECÍFICO PARA CRECHE","ESPECÍFICO PARA PRÉ-ESCOLA",
                                     "ESPECÍFICO PARA EDUCAÇÃO ESPECIAL","ESPECÍFICO PARA EDUCAÇÃO INDÍGENA",
                                     "INTERCULTURAL/DIVERSIDADE/OUTROS","NENHUM");
-            $ponteiro           = fopen($arquivogerado, "r");
+            try { $ponteiro = fopen(PHP_VERSION_ID >= 80000 ? ($arquivogerado ?? '') : $arquivogerado, "r"); } catch (ValueError | TypeError $e) { if (PHP_VERSION_ID < 80000) { throw $e; } $ponteiro = false; } // 7.4: caminho invalido dava false com aviso
         
-            while (!feof($ponteiro)) {
-                $linha         = " ".fgets($ponteiro);
+            while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)) {
+                $linha         = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro));
                 $explode_linha = explode("|", $linha);
                  
                 if ($explode_linha[0] == "50" && trim($explode_linha[3]) == $codigodocente) {
@@ -874,9 +874,9 @@ $array_registro = array("null"=>"","00"=>"Registro 00 - Identificação","10"=>"Re
                                  "LINGUA INDÍGENA","OUTRAS DISCIPLINAS");
             $primeiro         = 0;
             $contavinculo     = 1;
-            $ponteiro         = fopen($arquivogerado, "r");
-            while (!feof($ponteiro)) {
-                $linha         = " ".fgets($ponteiro);
+            try { $ponteiro = fopen(PHP_VERSION_ID >= 80000 ? ($arquivogerado ?? '') : $arquivogerado, "r"); } catch (ValueError | TypeError $e) { if (PHP_VERSION_ID < 80000) { throw $e; } $ponteiro = false; } // 7.4: caminho invalido dava false com aviso
+            while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)) {
+                $linha         = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro));
                 $explode_linha = explode("|", $linha);
                 $nome_docente = $nomedocente;
                 $nometurma    = $nometurma;
@@ -977,9 +977,9 @@ $array_registro = array("null"=>"","00"=>"Registro 00 - Identificação","10"=>"Re
                                      "AUTISMO CLÁSSICO","SÍNDROME DE ASPERGER","SÍNDROME DE RETT",
                                      "TRANSTORNO DESINTEGRATIVO DA INFÂNCIA (PSICOSE INFANTIL)",
                                      "ALTAS HABILIDADES/SUPERDOTAÇÃO","DEFICIENCIA INTELECTUAL","AUTISMO INFANTIL");
-            $ponteiro            = fopen($arquivogerado, "r");
-            while (!feof($ponteiro)) {
-                $linha         = " ".fgets($ponteiro);
+            try { $ponteiro = fopen(PHP_VERSION_ID >= 80000 ? ($arquivogerado ?? '') : $arquivogerado, "r"); } catch (ValueError | TypeError $e) { if (PHP_VERSION_ID < 80000) { throw $e; } $ponteiro = false; } // 7.4: caminho invalido dava false com aviso
+            while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)) {
+                $linha         = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro));
                 $explode_linha = explode("|", $linha);
           
                 if ($explode_linha[0] == "60" && $codigoaluno == trim($explode_linha[3])) {
@@ -1021,9 +1021,9 @@ $array_registro = array("null"=>"","00"=>"Registro 00 - Identificação","10"=>"Re
         }
       
         if ($registro=="70") {
-            $ponteiro = fopen($arquivogerado, "r");
-            while (!feof($ponteiro)) {
-                $linha = " ".fgets($ponteiro);
+            try { $ponteiro = fopen(PHP_VERSION_ID >= 80000 ? ($arquivogerado ?? '') : $arquivogerado, "r"); } catch (ValueError | TypeError $e) { if (PHP_VERSION_ID < 80000) { throw $e; } $ponteiro = false; } // 7.4: caminho invalido dava false com aviso
+            while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)) {
+                $linha = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro));
                 $explode_linha = explode("|", $linha);
                 if (trim(@$explode_linha[10])=="1") {
                     $tipocertidao = "NASCIMENTO";
@@ -1077,10 +1077,10 @@ $array_registro = array("null"=>"","00"=>"Registro 00 - Identificação","10"=>"Re
             $array_recebe = array("1"=>"EM HOSPITAL","2"=>"EM DOMICÍLIO","3"=>"NÃO RECEBE");
             $primeiro     = 0;
             $contavinculo = 1;
-            $ponteiro     = fopen($arquivogerado, "r");
+            try { $ponteiro = fopen(PHP_VERSION_ID >= 80000 ? ($arquivogerado ?? '') : $arquivogerado, "r"); } catch (ValueError | TypeError $e) { if (PHP_VERSION_ID < 80000) { throw $e; } $ponteiro = false; } // 7.4: caminho invalido dava false com aviso
         
-            while (!feof($ponteiro)) {
-                $linha         = " ".fgets($ponteiro);
+            while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)) {
+                $linha         = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro));
                 $explode_linha = explode("|", $linha);
           
                 if ($explode_linha[0] == "80" && $codigoaluno == trim($explode_linha[3])) {
