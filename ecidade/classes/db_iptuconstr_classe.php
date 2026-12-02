@@ -78,7 +78,7 @@ class cl_iptuconstr {
       db_getsession('DB_anousu') . ';'
     );
 
-    $result = pg_fetch_object($query);
+    $result = ($query ? pg_fetch_object($query) : null);
 
     if ($result) {
       $this->validar_j39_ano = ($result->j18_validarano == 'f') ? true : false;
