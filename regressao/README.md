@@ -143,6 +143,13 @@ regressao/.venv/bin/python -c "from regressao.nucleo.banco import ARQ_DUMP, gera
 Trocar o dump invalida as baselines do Laravel e dos fluxos (elas guardam o sha256 e as baterias recusam rodar
 com outro): regrave-as (seção 6). Restaurar leva **≈ 3–5 min** (`DROP DATABASE` + `pg_restore --create`).
 
+**Quem tem o dump oficial e como conferir (issue #36).** O arquivo oficial (93.634.549 bytes, sha256
+`972515745567622ce8394d91e63c481a50d3500104c115c170ba95544b8b0fad`) **não está no repositório**: só o `.sha256`. Quem o distribuiu ao grupo foi o
+Kauã (KauaBAG); **o lugar compartilhado onde ele fica guardado ainda não foi decidido**. Quem precisa dele pede a cópia ao time, coloca em
+`regressao/baseline/baseline.dump` e confere com `sha256sum regressao/baseline/baseline.dump` (tem de bater com o `.sha256`). **Não gere um dump
+novo para "destravar"**: o `pg_dump` muda o sha256 mesmo com os mesmos dados, e as baterias (corretamente) recusam um dump diferente. Sem o
+arquivo, ou com outro sha, as baterias param com `ERRO_AMBIENTE` e a mensagem repete estes passos.
+
 **Guarde uma cópia do `baseline.dump` fora do git** (disco/backup do time). `pg_dump -Fc` **não reproduz o mesmo
 sha256** ao ser rodado de novo (metadados e ordem mudam): se o arquivo se perder, um dump novo é outra baseline e
 obriga a regravar Laravel e fluxos.

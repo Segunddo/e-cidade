@@ -55,10 +55,10 @@
         "barryvdh/laravel-ide-helper": "^3.0",
         "cweagans/composer-patches": "^1.7",
         "dbseller/legacy": "^1.0",
-        "dbseller/sdk-api-pix-bb": "^2.0",
+        "dbseller/sdk-api-pix-bb": "^3.1",
         "dbseller/session": "dev-master",
         "dompdf/dompdf": "^0.8.3",
-        "guzzlehttp/guzzle": "7.16.3 as 7.5.0",
+        "guzzlehttp/guzzle": "^7.8.2",
         "intervention/image": "^2.7",
         "jeremeamia/superclosure": "^2.0",
         "laravel/framework": "^13.0",
@@ -128,6 +128,18 @@
         "patches": {
             "dompdf/dompdf": {
                 "PHP 8: round(auto) no z-index e altura auto comparada com numero (2 linhas, resultado igual ao 7.4)": "patches/dompdf-0.8.6-php85.patch"
+            },
+            "dbseller/sdk-api-pix-bb": {
+                "PHP 8.5: nullable explicito e #[\\ReturnTypeWillChange] nos offset* (15 avisos Deprecated; comportamento igual)": "patches/sdk-api-pix-bb-php85.patch"
+            },
+            "bacon/bacon-qr-code": {
+                "PHP 8.5: conversao float->int explicita (operandos nao negativos; resultado igual)": "patches/bacon-qr-code-php85.patch"
+            },
+            "picqer/php-barcode-generator": {
+                "PHP 8.5: conversao float->int e imagedestroy so abaixo do 8.0 (resultado igual)": "patches/picqer-barcode-generator-php85.patch"
+            },
+            "proner/phppimaco": {
+                "PHP 8.5: nullable explicito e propriedade declarada (resultado igual)": "patches/proner-phppimaco-php85.patch"
             }
         }
     },

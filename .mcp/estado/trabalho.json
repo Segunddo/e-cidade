@@ -1175,6 +1175,12 @@
       "quando": "2026-11-20T19:25:01Z",
       "quem": "Gustavo"
     },
+    "ecidade/app/Auth/AccessTokenComDatasInteiras.php": {
+      "observacao": "Proposta CORS/Passport 13: controles dirigidos aprovados; MCP 20261201-132203-laravel-9efd com 420 IDENTICO, 473 DIVERGE, 99 INCONCLUSIVO e 0 ERRO_AMBIENTE. Sem aceite global; revisao do responsavel pendente.",
+      "padroes": [],
+      "quando": "2026-12-01T17:00:15Z",
+      "quem": "PedroMaxDEV"
+    },
     "ecidade/app/Domain/Configuracao/Departamento/Models/Departamento.php": {
       "observacao": "time Laravel",
       "padroes": [
@@ -2083,6 +2089,18 @@
       "quando": "2026-11-20T19:24:59Z",
       "quem": "Gustavo"
     },
+    "ecidade/app/Http/Middleware/CorsMiddleware.php": {
+      "observacao": "Draft PR90 conciliado localmente com PR89; MCP 20261201-192002-laravel-4171 {'IDENTICO': 679, 'DIVERGE': 212, 'INCONCLUSIVO': 101, 'ERRO_AMBIENTE': 0}. Provas dirigidas e tokens cruzados conferidos. Sem aceite global, sem merge; responsavel PR89 precisa revisar resolucao documentada.",
+      "padroes": [],
+      "quando": "2026-12-01T22:50:28Z",
+      "quem": "PedroMaxDEV"
+    },
+    "ecidade/app/Http/Middleware/Passport13LegacyErrors.php": {
+      "observacao": "Draft PR90 conciliado localmente com PR89; MCP 20261201-192002-laravel-4171 {'IDENTICO': 679, 'DIVERGE': 212, 'INCONCLUSIVO': 101, 'ERRO_AMBIENTE': 0}. Provas dirigidas e tokens cruzados conferidos. Sem aceite global, sem merge; responsavel PR89 precisa revisar resolucao documentada.",
+      "padroes": [],
+      "quando": "2026-12-01T22:50:28Z",
+      "quem": "PedroMaxDEV"
+    },
     "ecidade/app/Providers/AppServiceProvider.php": {
       "observacao": "time Laravel",
       "padroes": [
@@ -2126,6 +2144,12 @@
       ],
       "quando": "2026-11-20T19:25:01Z",
       "quem": "Gustavo"
+    },
+    "ecidade/app/Providers/Passport13CompatibilityServiceProvider.php": {
+      "observacao": "Draft PR90 conciliado localmente com PR89; MCP 20261201-192002-laravel-4171 {'IDENTICO': 679, 'DIVERGE': 212, 'INCONCLUSIVO': 101, 'ERRO_AMBIENTE': 0}. Provas dirigidas e tokens cruzados conferidos. Sem aceite global, sem merge; responsavel PR89 precisa revisar resolucao documentada.",
+      "padroes": [],
+      "quando": "2026-12-01T22:50:28Z",
+      "quem": "PedroMaxDEV"
     },
     "ecidade/arr1_cadconveniogrupotaxa001.php": {
       "observacao": "PHP8-01: migracao 7.4 -> 8.5 do Tributario, lote 2 (jur, div, arr; ver commits)",
@@ -22652,6 +22676,12 @@
       "padroes": [],
       "quando": "2026-11-19T23:16:22Z",
       "quem": "Segundo"
+    },
+    "ecidade/configuration/app.php": {
+      "observacao": "Proposta CORS/Passport 13: controles dirigidos aprovados; MCP 20261201-132203-laravel-9efd com 420 IDENTICO, 473 DIVERGE, 99 INCONCLUSIVO e 0 ERRO_AMBIENTE. Sem aceite global; revisao do responsavel pendente.",
+      "padroes": [],
+      "quando": "2026-12-01T17:00:15Z",
+      "quem": "PedroMaxDEV"
     },
     "ecidade/configuration/passport.php": {
       "observacao": "time Laravel",

@@ -94,12 +94,15 @@ _RE_DATA_URI =re.compile(r"data:[a-z/+.-]+;base64,[A-Za-z0-9+/=]{40,}")
 _RE_DATA = re.compile(r"\b\d{2}/\d{2}/\d{4}\b")
 _RE_HORA = re.compile(r"\b\d{2}:\d{2}(?::\d{2})?\b")
 _RE_SAUDACAO = re.compile(r"\b(?:Bom dia|Boa tarde|Boa noite)\b")
+# campos de data do db_data (`z01_cadast_dia/_mes/_ano`, hidden) vem preenchidos com o dia de HOJE: sem isto o baseline de outro dia diverge sozinho
+_RE_DATA_HIDDEN = re.compile(r'(<input\b[^>]*\bname="[^"]*_(?:dia|mes|ano)"[^>]*\bvalue=")\d+(")', re.I)
 _RE_HEX40 = re.compile(r"(?<![0-9a-fA-F])[0-9a-f]{40}(?![0-9a-fA-F])")
 
 
 def _volateis(texto: str) -> str:
     texto = _RE_HEX40.sub("SHA1X", texto)
     texto = normaliza(texto.encode("utf-8")).decode("utf-8", errors="replace")  # sid=, md5, tmp/, porta...
+    texto = _RE_DATA_HIDDEN.sub(r"\1N\2", texto)
     texto = _RE_DATA.sub("DD/MM/AAAA", texto)
     texto = _RE_HORA.sub("HH:MM", texto)
     return _RE_SAUDACAO.sub("SAUDACAO", texto)
@@ -326,6 +329,15 @@ def grava_baseline(diretorio: Path, fluxos: list[dict], dump_sha256: str, commit
                                           encoding="utf-8", newline="\n")
 
 
+def _mascara_datas_hidden(obj):
+    """A baseline gravada antes da regra de `_RE_DATA_HIDDEN` guarda o dia do dia da gravacao: aplica a mesma mascara ao carregar."""
+    if isinstance(obj, dict):
+        return {k: (_RE_DATA_HIDDEN.sub(r"\1N\2", v) if k == "dom" and isinstance(v, str) else _mascara_datas_hidden(v)) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_mascara_datas_hidden(v) for v in obj]
+    return obj
+
+
 def carrega_baseline(diretorio: Path, dump_sha256: str) -> dict[str, dict]:
     diretorio = Path(diretorio)
     try:
@@ -340,7 +352,7 @@ def carrega_baseline(diretorio: Path, dump_sha256: str) -> dict[str, dict]:
     fluxos: dict[str, dict] = {}
     for fid in meta.get("fluxos", []):
         try:
-            fluxos[fid] = json.loads((diretorio / f"{fid}.json").read_text(encoding="utf-8"))
+            fluxos[fid] = _mascara_datas_hidden(json.loads((diretorio / f"{fid}.json").read_text(encoding="utf-8")))
         except (OSError, json.JSONDecodeError, UnicodeDecodeError) as e:
             raise BaselineInvalida(f"baseline do fluxo {fid} ausente/invalida: {e}") from e
     if not fluxos:

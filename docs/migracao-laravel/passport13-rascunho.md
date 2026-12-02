@@ -46,7 +46,13 @@ Numeração dos 14 pontos do registro da leitura.
 
 ## Conversão física do esquema OAuth
 
-A opção escolhida foi converter para o esquema Passport 13, em vez de manter IDs inteiros com `Passport::$clientUuids = false`. A migration [2026_12_01_000000_migrate_oauth_schema_to_passport_13.php](../../ecidade/database/migrations/2026_12_01_000000_migrate_oauth_schema_to_passport_13.php) cria IDs UUID determinísticos, registra os pares antigo/novo em `oauth_client_id_migration_map`, converte redirects e grants, remapeia `client_id` em tokens e authorization codes, e revoga credenciais OAuth existentes. É irreversível pelo `down()`; para voltar, é necessário restaurar o backup anterior.
+A opção escolhida foi converter para o esquema Passport 13, em vez de manter IDs inteiros com `Passport::$clientUuids = false`. A migration [2026_12_01_000000_migrate_oauth_schema_to_passport_13.php](anexos/passport13/2026_12_01_000000_migrate_oauth_schema_to_passport_13.php) cria IDs UUID determinísticos, registra os pares antigo/novo em `oauth_client_id_migration_map`, converte redirects e grants, remapeia `client_id` em tokens e authorization codes, e revoga credenciais OAuth existentes. É irreversível pelo `down()`; para voltar, é necessário restaurar o backup anterior.
+
+> **Atualização 02/12/2026: id inteiro enquanto o 7.4 existir.** O ensaio no banco do dump de 18/11 mostrou dois impedimentos para aplicar a conversão agora:
+> 1. A migration recusa o banco real: `oauth_clients.id`, `oauth_access_tokens.client_id` e `oauth_auth_codes.client_id` são `integer` no dump, e ela exige `bigint` (`The legacy oauth_clients.id column must be a PostgreSQL bigint.`).
+> 2. Com `bigint` forçado numa cópia, ela roda e o 8.5 com UUID loga, mas o 7.4 deixa de logar no mesmo banco: com o id `9999999` dá `sintaxe de entrada é inválida para tipo uuid`; com o UUID dá `Client authentication failed` (o Passport 10 perde `password_client`).
+>
+> Por isso a base usa `Passport::$clientUuids = false` (saída do `UPGRADE.md` do Passport 13), `api.client.id` continua `9999999`, e a migration foi movida para `anexos/passport13/` para não rodar num `artisan migrate` do 7.4. Ela volta para `database/migrations/` no desligamento do Passport 10, depois de aceitar `integer`.
 
 A configuração versionada usa o novo UUID do cliente padrão (`555954e6-693a-5cc8-937a-ee8dd9734096`). A cópia local ignorada `config/application.php` e consumidores externos que guardem IDs também precisam ser atualizados pela tabela de correspondência. Segredos são mantidos como estão; o hasher de texto puro do ponto 9 continua necessário.
 

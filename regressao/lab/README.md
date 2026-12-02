@@ -31,13 +31,23 @@ volumes são todos próprios. O proxy do grupo (`docker/proxy/*`, raiz) serve a 
 `docker-compose.lar12.yml` (projeto próprio `e74-lar12`) sobe o contêiner `ecidade74_lar12` em
 **http://localhost:8187**, o alvo padrão da bateria Laravel (`REGRESSAO_LARAVEL_NOVO_URL`; contêiner em
 `REGRESSAO_CONTAINER_LARAVEL_NOVO`, ambos em `regressao/nucleo/ambiente.py`). O nome `lar12` é histórico: o alvo do
-grupo é **Laravel 13 + Passport 13** (guia do grupo), que ainda não existe.
+grupo é **Laravel 13 + Passport 13** (guia do grupo), que existe desde o PR #58 (`base-php85`, Laravel 13.43 / Passport
+13.12, `ecidade/composer-85.json`, `vendor` em `runtime-85/vendor`).
 
-Hoje o laboratório roda o **mesmo runtime do `ecidade74_php85`** (imagem `ecidade74-php85:latest`, mesmos volumes e
-`php85/paridade-74.ini`) sobre o código apontado por `LAR12_CODIGO`. O padrão é o `./ecidade` atual, ou seja: **ele mede
-o Laravel 8 da base sob PHP 8.5**. Resultado: o Laravel 8 sobe, mas não emite token (`lcobucci/jwt` 3.4 testa a chave
-com `is_resource()`), e a bateria Laravel dá um `ERRO_AMBIENTE` (`laravel:banco`). Detalhes em
-`regressao/baseline/lab-lar12-resultado.md`.
+O laboratório roda o **mesmo runtime do `ecidade74_php85`** (imagem `ecidade74-php85:latest`, mesmos volumes e
+`php85/paridade-74.ini`) sobre o código apontado por `LAR12_CODIGO`. Sem mais nada, o padrão é o `./ecidade` atual
+(Laravel 8 sob PHP 8.5: não emite token, `lcobucci/jwt` 3.4; ver `regressao/baseline/lab-lar12-resultado.md`). Para medir o
+**Laravel 13**, use um checkout com o PR #87 (`passport13-login`), instale o `vendor` do 8.5
+(`bash docker/composer-85/composer-85.sh install --no-scripts --ignore-platform-req=php+`) e some o
+`docker-compose.lar13.yml`, que monta esse `vendor`. O código precisa de `.env`, `config/*`, `libs/db_conn.php`,
+`libs/db_acessa.php` e das chaves `storage/oauth-*.key` (não versionados: copie do `ecidade/` da regressão) e de escrita em
+`extension/log`, `storage` e `bootstrap/cache`. Resultado e defeitos achados em 01/12:
+`regressao/baseline/lab-lar13-resultado-2026-12-01.md`.
+
+```bash
+LAR12_CODIGO=<raiz>/ecidade LAR13_VENDOR=<raiz>/runtime-85/vendor \
+docker compose -p e74-lar12 -f regressao/lab/docker-compose.lar12.yml -f regressao/lab/docker-compose.lar13.yml up -d --force-recreate
+```
 
 ```bash
 # da raiz do repositório; requer o ambiente e74 no ar (rede, volumes, banco) e a imagem ecidade74-php85:latest

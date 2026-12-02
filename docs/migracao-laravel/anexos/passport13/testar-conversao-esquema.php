@@ -204,7 +204,7 @@ DB::table('oauth_personal_access_clients')->insert([
 ]);
 
 $migration = require dirname(__DIR__, 4)
-    . '/ecidade/database/migrations/2026_12_01_000000_migrate_oauth_schema_to_passport_13.php';
+    . '/docs/migracao-laravel/anexos/passport13/2026_12_01_000000_migrate_oauth_schema_to_passport_13.php';
 $orphanMode = in_array('--orphan', $argv, true);
 
 if ($orphanMode) {

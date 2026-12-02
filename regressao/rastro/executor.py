@@ -38,7 +38,14 @@ def backup_da_sessao(sid: str) -> str:
 
 
 def nova_sessao() -> str:
-    """Login proprio + backup proprio. Devolve o SID."""
+    """SID de uma sessao pronta, do jeito do projeto em teste (`projeto.atual()`); "" quando o projeto nao usa sessao."""
+    from regressao.rastro import projeto
+    p = projeto.atual()
+    return p.nova_sessao() if p.nova_sessao else ""
+
+
+def sessao_ecidade() -> str:
+    """Login proprio + backup proprio no e-Cidade. Devolve o SID."""
     sid = T.login_http()
     ref = containers_do_ambiente().ref
     _docker(["exec", "-u", "root", ref, "sh", "-c", f"cp /var/lib/php/sessions/sess_{sid} {backup_da_sessao(sid)}"], 30)
@@ -46,14 +53,24 @@ def nova_sessao() -> str:
 
 
 def _restaura(sid: str) -> None:
+    if not sid:
+        return                                  # projeto sem sessao
     sess = f"/var/lib/php/sessions/sess_{sid}"
     _docker(["exec", "-u", "root", containers_do_ambiente().ref, "sh", "-c",
              f"cp {backup_da_sessao(sid)} {sess}; chown www-data:www-data {sess}"], 30)
 
 
+def _log_da_aplicacao() -> str | None:
+    from regressao.rastro import projeto
+    return projeto.atual().log_app
+
+
 def _linhas_do_log(container: str) -> int:
+    log = _log_da_aplicacao()
+    if not log:
+        return 0
     try:
-        return int(_docker(["exec", container, "sh", "-c", f"wc -l < {LOG_APP} 2>/dev/null || echo 0"], 20).decode().strip() or 0)
+        return int(_docker(["exec", container, "sh", "-c", f"wc -l < {log} 2>/dev/null || echo 0"], 20).decode().strip() or 0)
     except ValueError:
         return 0
 
@@ -73,21 +90,46 @@ def eventos_do_log_da_aplicacao(texto: str, base_seq: int = 10**9) -> list[str]:
     return saida
 
 
-def roda_requisicao(sid: str, tela: str, id_rastro: str, container: str, instrumentado: bool = True) -> Execucao:
+def id_do_rastro(prefixo: str, tela: str) -> str:
+    """Id do rastro para o cabecalho `X-Rastro-Id`. O rt.php so liga com `[A-Za-z0-9_.-]{1,80}`: uma tela com query string
+    (`tela.php?aut=0`) tem `?`, `=` e `&`, que desligariam o rastro em silencio. O resto vira `_` e um hash curto evita colisao ao cortar."""
+    bruto = f"{prefixo}_{tela}"
+    limpo = re.sub(r"[^A-Za-z0-9_.-]", "_", bruto)
+    if limpo == bruto and len(bruto) <= 80:
+        return bruto
+    return limpo[:68] + "_" + hashlib.md5(bruto.encode("utf-8", "replace")).hexdigest()[:11]
+
+
+def comando_curl(url: str, sid: str, id_rastro: str, post: str | None, instrumentado: bool) -> str:
+    """Comando `curl` da requisicao. `post` (campos `a=1&b=2`; varios POSTs seguidos na MESMA sessao separados por `|||`, como em
+    `scratchpad/escrita_post.py`): so a ULTIMA parte leva o cabecalho do rastro (o rt.php recomeca o arquivo a cada requisicao)."""
+    from regressao.rastro import projeto
+    cookie = projeto.atual().cookie_sessao
+    base = f"curl -s -m 60 -b '{cookie}={sid}'" if cookie and sid else "curl -s -m 60"
+    cab = f"-H {shlex.quote('X-Rastro-Id: ' + id_rastro)} " if instrumentado else ""
+    fim = f"-w '\n@@%{{http_code}}' {shlex.quote(url)} | head -c 5000000"
+    if post is None:
+        return f"{base} {cab}{fim}"
+    partes = post.split("|||")
+    previas = "".join(f"{base} -X POST --data {shlex.quote(p)} -o /dev/null {shlex.quote(url)} ; " for p in partes[:-1])
+    return f"{previas}{base} {cab}-X POST --data {shlex.quote(partes[-1])} {fim}"
+
+
+def roda_requisicao(sid: str, tela: str, id_rastro: str, container: str, instrumentado: bool = True,
+                    post: str | None = None) -> Execucao:
     _restaura(sid)
     antes = _linhas_do_log(container)
     url = f"http://localhost:{PORTA}/{tela}" if instrumentado else f"http://localhost/{tela}"
-    cab = f"-H {shlex.quote('X-Rastro-Id: ' + id_rastro)} " if instrumentado else ""
-    saida = _docker(["exec", container, "sh", "-c",
-                     f"curl -s -m 60 {cab}-b 'ECIDADEWINDOWMAIN={sid}' -w '\n@@%{{http_code}}' {shlex.quote(url)} | head -c 5000000"],
-                    TIMEOUT)
+    saida = _docker(["exec", container, "sh", "-c", comando_curl(url, sid, id_rastro, post, instrumentado)], TIMEOUT)
     i = saida.rfind(b"\n@@")
     status, corpo = (int(saida[i + 3:]) if i >= 0 and saida[i + 3:].strip().isdigit() else 0), (saida[:i] if i >= 0 else saida)
     rastro: list[str] = []
     if instrumentado:
         bruto = _docker(["exec", container, "sh", "-c", f"cat /tmp/rastro/{id_rastro}.jsonl 2>/dev/null; rm -f /tmp/rastro/{id_rastro}.jsonl; true"], 120).decode("utf-8", "replace")
         rastro = [l for l in bruto.splitlines() if l.strip()]
-    novo = _docker(["exec", container, "sh", "-c", f"tail -n +{antes + 1} {LOG_APP} 2>/dev/null | head -c 200000; true"], 30).decode("utf-8", "replace")
+    log = _log_da_aplicacao()
+    novo = (_docker(["exec", container, "sh", "-c", f"tail -n +{antes + 1} {log} 2>/dev/null | head -c 200000; true"], 30).decode("utf-8", "replace")
+            if log else "")
     return Execucao(status, corpo, rastro + eventos_do_log_da_aplicacao(novo))
 
 

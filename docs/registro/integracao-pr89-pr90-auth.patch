@@ -1,0 +1,6 @@
+--- a/ecidade/app/Providers/AuthServiceProvider.php
++++ b/ecidade/app/Providers/AuthServiceProvider.php
+@@ -73,2 +73,3 @@
+             Passport::enablePasswordGrant();
++            Passport::$clientUuids = false;
+             $this->app['router']->aliasMiddleware('clientCredential', \Laravel\Passport\Http\Middleware\CheckToken::class);

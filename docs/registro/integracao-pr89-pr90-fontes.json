@@ -1,0 +1,19 @@
+{
+  "base": "45d4dfecdff204063f0a490899daf8ed33580202",
+  "pr89": "b2c5393894263d7da71cb87ee1635fb3207af405",
+  "pr90_codigo": "1748018d1ac773ade4b27febbc6518b41483cb00",
+  "combinacao_local": "9559a3dc961d2d0e72f08a649212ceab2e0c4ec5",
+  "arvore": "2f4b2df18b35e02c6955f467384552ead23c7bd1",
+  "sha256": {
+    "ecidade/app/Auth/AccessTokenComDatasInteiras.php": "fd5c60a04d51278ce35aec89dfc897f58f06ec8eb130e941017e5e8a143a5f0a",
+    "ecidade/app/Domain/Core/Base/Http/Response/DBJsonResponse.php": "407f3c6753d7cd493fb7cb34eb28c41229301f0daef38ace9e0bcfff932ed258",
+    "ecidade/app/Exceptions/Handler.php": "b00ab0e1173fb44fe629eb5bc5b4e30c3ace7ec6b9126f81bd23a52f1393f6ae",
+    "ecidade/app/Http/Kernel.php": "5da5406a030933550bf93adeb25c88e4df465c8e87e5d90959ca01354cc8a2b6",
+    "ecidade/app/Http/Middleware/CorsMiddleware.php": "ccb1d0bdc44e99b7e640704ca22741071f7a3bf612204a820b0fdb4ad4775692",
+    "ecidade/app/Http/Middleware/Passport13LegacyErrors.php": "b554d83dce3d651e18607d96055964cfa161ad41b17d3732c4a139c8adf40840",
+    "ecidade/app/Providers/AuthServiceProvider.php": "1ed4ddc7d81f75bab193372a9c5c3d53691fb49d72663bc5128c52bb96e06593",
+    "ecidade/app/Providers/Passport13CompatibilityServiceProvider.php": "3dcb43dc3a03cdf4fa8865fd91fcee00b7e85c6f526dfde6f8e0c70c3d51278a",
+    "ecidade/configuration/app.php": "bfbbb08d07d91fe8024a6026c47177be1f35b3c6e16e9698d6087fff4495a215",
+    "ecidade/configuration/hashing.php": "2430cbad2083b7e492547e15f22b146dfd9da5bc32316873567ac0f5ab63e06f"
+  }
+}

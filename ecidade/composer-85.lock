@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e40f4c6723105566e5e6a69846140e95",
+    "content-hash": "314615737d81f37ff92d3ce4354424d1",
     "packages": [
         {
             "name": "aferrandini/phpqrcode",
@@ -650,24 +650,24 @@
         },
         {
             "name": "dbseller/sdk-api-pix-bb",
-            "version": "2.0.0",
+            "version": "3.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/DBSeller/sdk-api-pix-bb.git",
-                "reference": "7d5d97dc3072311e6406a680419f2432e5e950d3"
+                "reference": "348ab40d8fca21bcc3965b11a0b8ec9f2edefcb6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/DBSeller/sdk-api-pix-bb/zipball/7d5d97dc3072311e6406a680419f2432e5e950d3",
-                "reference": "7d5d97dc3072311e6406a680419f2432e5e950d3",
+                "url": "https://api.github.com/repos/DBSeller/sdk-api-pix-bb/zipball/348ab40d8fca21bcc3965b11a0b8ec9f2edefcb6",
+                "reference": "348ab40d8fca21bcc3965b11a0b8ec9f2edefcb6",
                 "shasum": ""
             },
             "require": {
                 "ext-curl": "*",
                 "ext-json": "*",
                 "ext-mbstring": "*",
-                "guzzlehttp/guzzle": "7.5.0",
-                "php": ">=7.4.0"
+                "guzzlehttp/guzzle": "^7.5",
+                "php": ">=7.4"
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "v3.11.0",
@@ -700,10 +700,10 @@
             ],
             "support": {
                 "issues": "https://github.com/DBSeller/sdk-api-pix-bb/issues",
-                "source": "https://github.com/DBSeller/sdk-api-pix-bb/tree/2.0.0"
+                "source": "https://github.com/DBSeller/sdk-api-pix-bb/tree/3.1.0"
             },
-            "time": "2022-10-05T16:31:36+00:00",
-            "published-time": "2022-10-05T18:20:14+00:00"
+            "time": "2026-11-26T19:28:15+00:00",
+            "published-time": "2026-11-27T14:08:30+00:00"
         },
         {
             "name": "dbseller/session",
@@ -12286,14 +12286,7 @@
             "time": "2024-03-03T12:36:25+00:00"
         }
     ],
-    "aliases": [
-        {
-            "package": "guzzlehttp/guzzle",
-            "version": "7.16.3.0",
-            "alias": "7.5.0",
-            "alias_normalized": "7.5.0.0"
-        }
-    ],
+    "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
         "dbseller/session": 20

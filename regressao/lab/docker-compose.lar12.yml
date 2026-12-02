@@ -1,6 +1,8 @@
 # Laboratorio "Laravel 12" na porta 8187 (alvo padrao da bateria Laravel: REGRESSAO_LARAVEL_NOVO_URL).
 #
-# ESTADO HONESTO: ainda NAO existe codigo do e-Cidade em Laravel 12. A base de referencia desta branch e
+# ATUALIZADO 01/12: o Laravel 13.43 / Passport 13.12 existe (PR #58, vendor em runtime-85/vendor); para mede-lo some
+# docker-compose.lar13.yml (LAR13_VENDOR) e aponte LAR12_CODIGO para um checkout com o PR #87. Ver lab/README.md.
+# Sem isso, vale o texto abaixo (Laravel 8 sob PHP 8.5). A base de referencia desta branch e
 # PHP 7.4 / Laravel 8.73 (laravel/framework ^8.0, Passport ^10.0). Por isso o laboratorio sobe o MESMO runtime
 # PHP 8.5 do ecidade74_php85 (mesma imagem, mesmos volumes, mesmo paridade-74.ini) com o codigo apontado por
 # LAR12_CODIGO -- por padrao o ./ecidade atual (Laravel 8). Hoje ele mede, portanto, "Laravel 8 sob PHP 8.5".

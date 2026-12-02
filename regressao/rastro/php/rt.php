@@ -205,6 +205,17 @@ final class RtRastro
         self::$anterior = $atual;
     }
 
+    private static $amostras = array();
+    const AMOSTRA_POR_SONDA = 50;
+
+    /** true nas primeiras AMOSTRA_POR_SONDA execucoes da sonda $id. */
+    public static function amostra($id)
+    {
+        $n = isset(self::$amostras[$id]) ? self::$amostras[$id] + 1 : 1;
+        self::$amostras[$id] = $n;
+        return $n <= self::AMOSTRA_POR_SONDA;
+    }
+
     public static function erro($no, $msg, $arq = '', $lin = 0)
     {
         $recebidos = func_get_args();   // o 7.4 entrega 5 argumentos ($errcontext), o 8.x entrega 4: repassar IGUAL
@@ -238,6 +249,31 @@ final class RtRastro
 function __rt_a($id, $nome, $valor)
 {
     if (RtRastro::$on) { RtRastro::evento('a', $id, $nome, RtRastro::resumo($valor)); }
+}
+
+/** Atribuicao embrulhada (propriedade, posicao de array, ramo sem chaves, dentro de condicao): grava o valor e DEVOLVE o valor. */
+function __rt_v($id, $nome, $valor)
+{
+    if (RtRastro::$on) { RtRastro::evento('a', $id, $nome, RtRastro::resumo($valor)); }
+    return $valor;
+}
+
+/**
+ * Resultado de um `==`/`!=` com literal (muda no PHP 8 sem mudar o ramo). Um laco repete a mesma comparacao milhares de vezes:
+ * grava so as primeiras ocorrencias de cada sonda (o mesmo numero nos dois lados, entao o alinhamento por ocorrencia continua valendo).
+ */
+function __rt_q($id, $nome, $r)
+{
+    if (RtRastro::$on && RtRastro::amostra($id)) {
+        RtRastro::evento('q', $id, $nome, array('t' => 'bool', 'r' => $r ? 'true' : 'false'));
+    }
+    return $r;
+}
+
+/** Entrada num case/default de um switch (o `switch` compara frouxo: qual case roda pode mudar entre versoes). */
+function __rt_w($id, $nome)
+{
+    if (RtRastro::$on) { RtRastro::evento('b', $id, $nome, array('t' => 'case', 'r' => $nome)); }
 }
 
 function __rt_c($id, $fn, $args, $ret)

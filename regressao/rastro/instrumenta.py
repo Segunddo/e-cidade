@@ -87,6 +87,28 @@ def _copia_scripts(container: str) -> None:
     for nome in (*ARQUIVOS_DO_INSTRUMENTADOR, "liga.php"):
         _docker(["cp", str(PHP_DIR / nome), f"{container}:{DESTINO_SCRIPTS}/{nome}"], 30)
     _docker(["cp", str(FUNCOES), f"{container}:{DESTINO_SCRIPTS}/funcoes.txt"], 30)
+    _leva_php_parser(container)
+
+
+def fonte_php_parser() -> Path | None:
+    """Pasta do nikic/php-parser no host (a que tem `lib/`): `RASTRO_PHP_PARSER`, ou o `vendor/nikic/php-parser` do codigo montado."""
+    from regressao.rastro.raiz import raiz_montada
+    for p in (os.environ.get("RASTRO_PHP_PARSER"), str(raiz_montada() / "vendor" / "nikic" / "php-parser")):
+        if p and (Path(p) / "lib" / "PhpParser").is_dir():
+            return Path(p)
+    return None
+
+
+def _leva_php_parser(container: str) -> None:
+    """Projeto sem nikic/php-parser no proprio vendor: leva uma copia junto dos scripts (o autoload.php a procura primeiro ali)."""
+    tem = _docker(["exec", container, "sh", "-c",
+                   f"test -d {RAIZ_CONTAINER}/vendor/nikic/php-parser/lib/PhpParser && echo sim; true"], 30).decode().strip()
+    if tem:
+        return
+    fonte = fonte_php_parser()
+    if fonte is None:
+        raise RuntimeError("o projeto nao tem vendor/nikic/php-parser e RASTRO_PHP_PARSER nao aponta para uma pasta com lib/PhpParser")
+    _docker(["cp", str(fonte), f"{container}:{DESTINO_SCRIPTS}/php-parser"], 120)
 
 
 def _exec_stdin(container: str, comando: str, linhas: list[str]) -> str:

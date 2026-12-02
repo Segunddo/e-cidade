@@ -174,8 +174,20 @@ def test_confere_baseline_sem_dump_levanta(tmp_path, monkeypatch):
     sha = tmp_path / "baseline.dump.sha256"
     monkeypatch.setattr(banco, "ARQ_SHA256", sha)
     sha.write_text("abc\n")
-    with pytest.raises(banco.BancoDiferente, match="inexistente.dump"):
+    with pytest.raises(banco.BancoDiferente, match="inexistente.dump") as e:
         banco.confere_baseline(tmp_path / "inexistente.dump")
+    # a mensagem diz o que fazer (issue #36): o sha esperado, que o arquivo nao esta no git e que nao se gera outro
+    assert "abc" in str(e.value) and "NAO gere um dump novo" in str(e.value) and "git" in str(e.value)
+
+
+def test_confere_baseline_com_dump_de_outro_sha_manda_pedir_o_oficial(tmp_path, monkeypatch):
+    sha = tmp_path / "baseline.dump.sha256"
+    monkeypatch.setattr(banco, "ARQ_SHA256", sha)
+    sha.write_text("abc\n")
+    dump = tmp_path / "baseline.dump"
+    dump.write_bytes(b"x")
+    with pytest.raises(banco.BancoDiferente, match="nao e o dump oficial"):
+        banco.confere_baseline(dump)
 
 
 def test_confere_baseline_sha256_vazio_levanta(tmp_path, monkeypatch):

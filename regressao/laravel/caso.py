@@ -752,8 +752,17 @@ def _diff(base: dict, novo: dict) -> str:
 
 def _normaliza_para_comparar(d: dict) -> dict:
     """Mascara de erro SO no JSON de respostas de erro e no texto de respostas 5xx; nunca em sql_negocio,
-    cabecalhos, tipos, tabelas nem em respostas de sucesso."""
+    cabecalhos, tipos, tabelas nem em respostas de sucesso. Fora essa mascara de erro, so duas normalizacoes de medicao,
+    em qualquer resposta: a porta local nas URLs (referencia e alvo respondem em portas diferentes) e a caixa do
+    `charset` no content-type."""
     status = d.get("status") or 0
+    d = dict(d)
+    if "json" in d:
+        d["json"] = mascara.normaliza_origem(d["json"])
+    if isinstance(d.get("texto"), str):
+        d["texto"] = mascara.normaliza_origem(d["texto"])
+    if "cabecalhos" in d:
+        d["cabecalhos"] = mascara.normaliza_cabecalhos(mascara.normaliza_origem(d["cabecalhos"]))
     if not mascara.e_resposta_de_erro(status, d.get("json")):
         return d
     novo = dict(d)

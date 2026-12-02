@@ -1,0 +1,10 @@
+arquivo	expressao
+cad4_geracarneiptutxt_eldorado.php	$k00_numpar != ''
+cad4_geracarneiptutxt_eldorado.php	$k00_valor != ''
+cai2_emitenotif002.php	$z01_numero == ""
+cai3_gerfinanc003.php	$tipoidentificacao == "Inscricao :"
+cai3_gerfinanc003.php	$tipoidentificacao == "Matricula :"
+cai3_gerfinanc013.php	strlen($exercicios) != ""
+cai4_geraextrato.php	$contaatual != ''
+cai4_processadebconta001.php	$debcta != ""
+model/arrecadacao/boletos/RefactorImpressaoBoleto.model.php	$tipoidentificacao == "Matricula :"

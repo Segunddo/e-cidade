@@ -4,9 +4,13 @@
 error_reporting(E_ALL & ~E_DEPRECATED);
 spl_autoload_register(function (string $classe): void {
     if (strncmp($classe, 'PhpParser\\', 10) === 0) {
-        $arq = '/var/www/html/vendor/nikic/php-parser/lib/' . str_replace('\\', '/', $classe) . '.php';
-        if (is_file($arq)) {
-            require $arq;
+        // 1o a copia que a ferramenta leva junto (projeto sem nikic/php-parser no vendor); 2o o vendor do projeto (e-Cidade)
+        foreach (array(__DIR__ . '/php-parser/lib/', '/var/www/html/vendor/nikic/php-parser/lib/') as $base) {
+            $arq = $base . str_replace('\\', '/', $classe) . '.php';
+            if (is_file($arq)) {
+                require $arq;
+                return;
+            }
         }
     }
 });
