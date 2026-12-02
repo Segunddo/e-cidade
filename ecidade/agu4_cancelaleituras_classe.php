@@ -28,6 +28,7 @@
 
 require_once(modification('libs/db_utils.php'));
 require_once(modification('dbforms/db_funcoes.php'));
+if (!isset($_SESSION)) { $_SESSION = array(); } // 7.4: session_is_registered() sobre $_SESSION nulo dava false (sessao invalida)
 require_once(modification("libs/db_sessoes.php"));
 require_once(modification("libs/db_usuariosonline.php"));
 

@@ -85,7 +85,7 @@ input {
 	                   from medicos 
 					   where aa01_codlog = ".db_getsession("DB_id_usuario")."
 					   and aa01_tipoate >= 2 ");
-	if(pg_numrows($medico) == 0) {
+	if(($medico ? pg_numrows($medico) : null) == 0) {
 	  $DB_MSG = "Usuário não cadastrado como médico.";
 	} else {
 	  db_fieldsmemory($medico,0);

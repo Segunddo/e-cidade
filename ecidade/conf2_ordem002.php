@@ -97,7 +97,7 @@ $head5 = "Ordem $ordem";
 
 $result = db_query($sql);
 
-if (pg_numrows($result) == 0){
+if (($result ? pg_numrows($result) : null) == 0){
    db_redireciona('db_erros.php?fechar=true&db_erro=Não existem ordens cadastradas para filtros selecionados.');
 }
 $pdf = new PDF(); 

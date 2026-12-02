@@ -751,7 +751,7 @@ try {
     $sSqlReceitas .= "select distinct j23_recdst as j18_receit from iptucalcconfrec where j23_anousu = $anousu and j23_tipo = 1";
 
     $rsReceitas = db_query($sSqlReceitas);
-    $iLinhasRec = pg_numrows($rsReceitas);
+    $iLinhasRec = ($rsReceitas ? pg_numrows($rsReceitas) : null);
 
     if ($iLinhasRec > 0) {
         //
