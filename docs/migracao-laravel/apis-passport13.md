@@ -125,3 +125,18 @@ O comportamento observável no PHP 7.4 com Laravel 8 é a referência. Para cada
 Os 461 diffs são o ponto de partida da triagem. Diferenças de porta local, capitalização de charset e redação interna devem ser avaliadas conforme o que os consumidores observam. Os 96 casos com 5xx nos dois runtimes e o erro de ambiente continuam sem comprovação de paridade funcional.
 
 Os PRs #87 e #89 estão abertos. Para seguir diretamente com Laravel 13, a proposta é manter uma única implementação do verificador de segredo no #89 e alinhar a montagem do vendor com o `composer-85.lock`. Se o #87 for integrado primeiro como etapa com Laravel 8 e JWT 4, atualizar o #89 sobre essa base e reaproveitar o verificador já integrado. Em ambos os caminhos, o esquema de clientes e a migração dos segredos ficam para uma mudança coordenada com o desligamento do Passport 10.
+
+### Tipos JSON em Instituição e Tesouraria
+
+Na referência, `tx_banc`, `saldoImplantacao` e `valorAtual` são enviados como texto. No alvo anterior ao ajuste, o mesmo dump produzia números JSON. A conversão acontece na serialização do modelo de instituição e no recurso de contas da Tesouraria. Valores ausentes continuam ausentes e valores nulos continuam nulos.
+
+Foram comparadas três instâncias locais com o dump oficial: PHP 7.4.33/Laravel 8.73.2, PHP 8.5.13/Laravel 13.43.0 antes do ajuste e o mesmo alvo com os dois arquivos candidatos montados. As quatro consultas autenticadas retornaram HTTP 200.
+
+| Rota GET em `/v4/api/` | Campos que voltaram a coincidir com a referência |
+| --- | --- |
+| `configuracao/instituicao` | 2 valores de `tx_banc` |
+| `configuracao/instituicao/search` | 2 valores de `tx_banc` |
+| `configuracao/instituicao/usuarioLogado` | 2 valores de `tx_banc` |
+| `financeiro/tesouraria/contas` | 12 valores de `saldoImplantacao` e `valorAtual` |
+
+A comparação cobre os tipos e valores desses campos nas respostas testadas. A medição da suíte completa com este ajuste permanece pendente.
