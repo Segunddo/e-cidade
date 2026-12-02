@@ -1,8 +1,10 @@
-# Passport 13 + oauth2-server 9 sobre o login do PR: rascunho sem banco (PHP8-39)
+# Passport 13 + oauth2-server 9 sobre o login e o esquema OAuth (PHP8-39)
 
-**Resumo:** o código do login do PR (`AuthServiceProvider`, `AuthService`, `Usuario`) não sobe com o Laravel 13.43.0 / Passport 13.12.0 / `league/oauth2-server` 9.4.1 / `lcobucci/jwt` 5.7.0: a primeira quebra é `Passport::routes()` (`AuthServiceProvider.php:31`). Com **dois patches** (um arquivo do PR com 26 linhas mudadas e uma classe nova de 32 linhas, só do 8.5), o password grant, o refresh, o Bearer e as rotas com `clientCredential` funcionam e dão o mesmo resultado do 7.4 (Laravel 8.73.2 / Passport 10.4.2) nas situações medidas; o 7.4 fica **idêntico antes e depois** dos patches. Tudo sem banco, em contêineres `--network none`. Nada foi aplicado em `ecidade/`; os patches ficam anexados para depois da T-119 (trava do Laravel 13). Complementa `docs/registro/passport13-leitura-e-plano.md` (os 14 pontos, por leitura).
+**Resumo:** o código do login do PR (`AuthServiceProvider`, `AuthService`, `Usuario`) não sobe com o Laravel 13.43.0 / Passport 13.12.0 / `league/oauth2-server` 9.4.1 / `lcobucci/jwt` 5.7.0: a primeira quebra é `Passport::routes()` (`AuthServiceProvider.php:31`). Com **dois patches** (um arquivo do PR com 26 linhas mudadas e uma classe nova de 32 linhas, só do 8.5), o password grant, o refresh, o Bearer e as rotas com `clientCredential` funcionam e dão o mesmo resultado do 7.4 (Laravel 8.73.2 / Passport 10.4.2) nas situações medidas; o 7.4 fica **idêntico antes e depois** dos patches. Tudo sem banco, em contêineres `--network none`. Os patches do provider ficam anexados para depois da T-119 (trava do Laravel 13); a migration do esquema OAuth foi adicionada e testada em fixture PostgreSQL isolada. Complementa `docs/registro/passport13-leitura-e-plano.md` (os 14 pontos, por leitura).
 
 ## Como foi medido
+
+> As provas do login descritas abaixo usam harness sem banco. A conversão física do esquema foi testada separadamente em fixture PostgreSQL isolada, não no banco compartilhado.
 
 - **Lado 13:** `anexos/passport13/composer-13/composer.json` (Laravel `^13.0`, Passport `^13.0`, Testbench 11) resolve em Laravel 13.43.0, Passport 13.12.0, `league/oauth2-server` 9.4.1 e `lcobucci/jwt` 5.7.0, instalado com a imagem pinada do Composer do 8.5. `boot-13.php.txt` e `grant-13.php.txt` (PHP 8; a extensão `.txt` é para o `php -l` do 7.4 do CI não os ler: copie como `boot.php`/`grant.php`) sobem um app Testbench, registram o `AuthServiceProvider` do PR (`/pr/app`, ou o proposto) e o `PassportServiceProvider` na ordem do PR (`configuration/app.php`), com chaves RSA geradas na hora.
 - **Lado 7.4:** `composer-10/composer.json` (Laravel 8.73.2, Passport 10.4.2, `league/oauth2-server` 8.3.2, `lcobucci/jwt` 3.4.0, Testbench 6, `platform.php` 7.4.33) e `boot10.php`/`grant10.php` no `php:7.4-cli`.
@@ -42,6 +44,14 @@ Numeração dos 14 pontos do registro da leitura.
 - **Rotas de `v4/oauth`:** o `Passport::routes()` do 10.4.2 registra 15 (`authorize` ×3, `token`, `token/refresh`, `clients` ×4, `scopes`, `tokens` ×2, `personal-access-tokens` ×3). O 13 registra 10: as 5 primeiras mais as do device code (`device`, `device/code`, `device/authorize` ×3). **Somem** `clients`, `scopes`, `tokens` e `personal-access-tokens` (10 rotas). Dentro de `ecidade/` (`git grep`) nada chama essas rotas; o que chama de fora (clientes externos, front) não se sabe: **pergunta para o grupo**.
 - **Claim `sub` do token de cliente** (`client_credentials`): vazio (`""`) no `league/oauth2-server` 8.3.2 e igual ao id do cliente (`"9999999"`) no 9.4.1. No token do password grant o `sub` é o id do usuário nos dois lados, e `aud`, `scopes` e o cabeçalho (`{"typ":"JWT","alg":"RS256"}`) são iguais nos dois lados (medidos com a mesma chave).
 
+## Conversão física do esquema OAuth
+
+A opção escolhida foi converter para o esquema Passport 13, em vez de manter IDs inteiros com `Passport::$clientUuids = false`. A migration [2026_12_01_000000_migrate_oauth_schema_to_passport_13.php](../../ecidade/database/migrations/2026_12_01_000000_migrate_oauth_schema_to_passport_13.php) cria IDs UUID determinísticos, registra os pares antigo/novo em `oauth_client_id_migration_map`, converte redirects e grants, remapeia `client_id` em tokens e authorization codes, e revoga credenciais OAuth existentes. É irreversível pelo `down()`; para voltar, é necessário restaurar o backup anterior.
+
+A configuração versionada usa o novo UUID do cliente padrão (`555954e6-693a-5cc8-937a-ee8dd9734096`). A cópia local ignorada `config/application.php` e consumidores externos que guardem IDs também precisam ser atualizados pela tabela de correspondência. Segredos são mantidos como estão; o hasher de texto puro do ponto 9 continua necessário.
+
+O harness [testar-conversao-esquema.php](./anexos/passport13/testar-conversao-esquema.php) passou em PostgreSQL 16.15 com Laravel Framework 13.45.0 e Passport 13.12.0: confirmou as colunas/tipos esperados, os grants/redirects/owners via modelo Passport, referências remapeadas e revogação. A variante `--without-provider` confirmou a criação da coluna ausente; `--orphan` confirmou que uma referência a cliente inexistente aborta a conversão sem alterar o esquema. Essas provas usam uma fixture isolada e **não** substituem login HTTP, teste de refresh, emissão de token pessoal nem validação no banco real.
+
 ## Patches propostos (aplicar depois da T-119)
 
 `anexos/passport13/patches/`:
@@ -50,9 +60,11 @@ Numeração dos 14 pontos do registro da leitura.
 
 `git apply --check` passa sobre a `laravel/integracao-74`; os dois arquivos passam em `php -l` no 7.4 e no 8.5; o arquivo resultante é byte a byte o que o harness provou (`anexos/passport13/proposto/`). **7.4 igual:** `boot10.php` e `grant10.php` (Laravel 8.73.2, Passport 10.4.2) dão saída idêntica com o `AuthServiceProvider` original e com o proposto: o mesmo boot (as mesmas 15 rotas, sem alias `clientCredential`), password, refresh, Bearer, segredo errado e as 3 rotas `clientCredential` iguais. No composer do 8.5 de hoje (Laravel 8) o ramo novo também não roda, pelo mesmo `method_exists`.
 
-## O que ainda precisa de banco (planejado, não feito)
+## O que ainda precisa de banco real
 
 P1 (esquema real de `oauth_*`, coluna `provider`), P2–P4 (token gravado em `oauth_access_tokens`/`oauth_refresh_tokens`, Bearer com usuário real), P5/P6 (`/v4/login` inteiro, `logout` com `revoke()`), P7 (`createToken` do cliente pessoal) e P9 (`PruneOldTokens`), conforme o plano do registro da leitura. A prova pela rota HTTP do app inteiro não foi feita: o harness usa o `Kernel` do Testbench, não o do PR.
+
+O teste PostgreSQL da seção anterior cobre a conversão do esquema somente com dados sintéticos; P1 continua pendente no banco real. P8 (rotas com `clientCredential`) também não consta no rascunho original de pendências e deve ser executado junto com as demais provas de integração. A migration deve ser aplicada apenas no corte coordenado, fora da convivência com PHP 7.4/Passport 10.
 
 ## Repetir
 

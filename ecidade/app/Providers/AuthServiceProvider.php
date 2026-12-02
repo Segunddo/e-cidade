@@ -20,6 +20,43 @@ class AuthServiceProvider extends ServiceProvider
     protected $policies = [];
 
     /**
+     * Passport 13 nao tem Passport::routes(): as rotas vem do provider do pacote.
+     *
+     * @return void
+     */
+    public function register()
+    {
+        parent::register();
+
+        if (is_file(__DIR__ . '/../../vendor/lcobucci/jwt/src/ClaimsFormatter.php')
+            && interface_exists(\Lcobucci\JWT\ClaimsFormatter::class)
+            && !class_exists(\Lcobucci\JWT\Encoding\MicrosecondBasedDateConversion::class, false)) {
+            $formatter = new class implements \Lcobucci\JWT\ClaimsFormatter {
+                public function formatClaims(array $claims): array
+                {
+                    foreach (\Lcobucci\JWT\Token\RegisteredClaims::DATE_CLAIMS as $claim) {
+                        if (isset($claims[$claim]) && $claims[$claim] instanceof \DateTimeImmutable) {
+                            $claims[$claim] = (int) $claims[$claim]->format('U');
+                        }
+                    }
+
+                    return $claims;
+                }
+            };
+
+            class_alias(get_class($formatter), \Lcobucci\JWT\Encoding\MicrosecondBasedDateConversion::class, false);
+        }
+
+        if (!method_exists(Passport::class, 'routes')) {
+            config(['passport.path' => 'v4/oauth']);
+
+            $this->app->when(\Laravel\Passport\Bridge\ClientRepository::class)
+                ->needs(\Illuminate\Contracts\Hashing\Hasher::class)
+                ->give(\App\Auth\SegredoClienteTextoPuro::class);
+        }
+    }
+
+    /**
      * Register any authentication / authorization services.
      *
      * @return void
@@ -32,6 +69,9 @@ class AuthServiceProvider extends ServiceProvider
             Passport::routes(null, [
                 'prefix' => 'v4/oauth',
             ]);
+        } else {
+            Passport::enablePasswordGrant();
+            $this->app['router']->aliasMiddleware('clientCredential', \Laravel\Passport\Http\Middleware\CheckToken::class);
         }
 
         Passport::tokensExpireIn(Carbon::now()->addDay());
