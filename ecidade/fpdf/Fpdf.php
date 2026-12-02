@@ -628,7 +628,7 @@ function Cell($w, $h=0, $txt='', $border=0, $ln=0, $align='', $fill=false, $link
 	{
 		if(!isset($this->CurrentFont))
 			$this->Error('No font has been set');
-		if($align=='R')
+		if($align === 0 || $align === 0.0 || $align=='R')
 			$dx = $w-$this->cMargin-$this->GetStringWidth($txt);
 		elseif($align=='C')
 			$dx = ($w-$this->GetStringWidth($txt))/2;
@@ -729,7 +729,7 @@ function VCell($w, $h=0, $txt='', $border=0, $ln=0, $align='', $fill=false) {
 			for($l=0;$l<$lines;$l++) {
 				$txt=$txts[$l];
 				$w_txt=$this->GetStringWidth($txt);
-				if ($align=='U')
+				if ($align === 0 || $align === 0.0 || $align=='U')
 					$dy=$this->cMargin+$w_txt;
 				elseif($align=='D')
 					$dy=$h-$this->cMargin;
@@ -752,7 +752,7 @@ function VCell($w, $h=0, $txt='', $border=0, $ln=0, $align='', $fill=false) {
 				$Tz=($h-2*$this->cMargin)/$w_txt*100;
 				$w_txt=$h-2*$this->cMargin;
 			}
-			if ($align=='U')
+			if ($align === 0 || $align === 0.0 || $align=='U')
 				$dy=$this->cMargin+$w_txt;
 			elseif($align=='D')
 				$dy=$h-$this->cMargin;
@@ -867,7 +867,7 @@ function MultiCell($w, $h, $txt, $border=0, $align='J', $fill=false)
 			}
 			else
 			{
-				if($align=='J')
+				if($align === 0 || $align === 0.0 || $align=='J')
 				{
 					$this->ws = ($ns>1) ? ($wmax-$ls)/1000*$this->FontSize/($ns-1) : 0;
 					$this->_out(sprintf('%.3F Tw',$this->ws*$this->k));

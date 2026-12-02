@@ -973,7 +973,7 @@ function Cell($w,$h=0,$txt='',$border=0,$ln=0,$align='',$fill=0,$link='',$preenc
   }
   if($txt!='' && $txt!==0 && $txt!==0.0)
   {
-    if($align=='R')
+    if($align === 0 || $align === 0.0 || $align=='R')
       $dx=$w-$this->cMargin-$this->GetStringWidth($txt);
     elseif($align=='C')
       $dx=($w-$this->GetStringWidth($txt))/2;
@@ -1163,7 +1163,7 @@ function MultiCell($w,$h,$txt,$border=0,$align='J',$fill=0,$indent=0)
             }
             else
             {
-                if($align=='J')
+                if($align === 0 || $align === 0.0 || $align=='J')
                 {
                     $this->ws=($ns>1) ?
 ($wmax-$ls)/1000*$this->FontSize/($ns-1) : 0;
@@ -2913,7 +2913,7 @@ function WriteText($text)
         for($l=0;$l<$lines;$l++) {
           $txt=$txts[$l];
           $w_txt=$this->GetStringWidth($txt);
-          if ($align=='U')
+          if ($align === 0 || $align === 0.0 || $align=='U')
             $dy=$this->cMargin+$w_txt;
           elseif($align=='D')
             $dy=$h-$this->cMargin;
@@ -2936,7 +2936,7 @@ function WriteText($text)
           $Tz=($h-2*$this->cMargin)/$w_txt*100;
           $w_txt=$h-2*$this->cMargin;
         }
-        if ($align=='U')
+        if ($align === 0 || $align === 0.0 || $align=='U')
           $dy=$this->cMargin+$w_txt;
         elseif($align=='D')
           $dy=$h-$this->cMargin;

@@ -166,7 +166,7 @@ class FpdfMultiCellBorder extends scpdf
                     $this->linecell($w, $h, substr($s, $j, $i - $j), $b, 2, $align, $fill, $sTopBorder);
                     $this->SetX($SaveX);
                 } else {
-                    if ($align == 'J') {
+                    if ($align === 0 || $align === 0.0 || $align == 'J') {
                         $this->ws = ($ns > 1) ? ($wmax - $ls) / 1000 * $this->FontSize / ($ns - 1) : 0;
                         $this->_out(sprintf('%.3f Tw', $this->ws * $this->k));
                     }
@@ -299,7 +299,7 @@ class FpdfMultiCellBorder extends scpdf
             }
         }
         if ($txt != '') {
-            if ($align == 'R') {
+            if ($align === 0 || $align === 0.0 || $align == 'R') {
                 $dx = $w - $this->cMargin - $this->GetStringWidth($txt);
             } elseif ($align == 'C') {
                 $dx = ($w - $this->GetStringWidth($txt)) / 2;
