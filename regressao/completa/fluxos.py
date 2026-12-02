@@ -330,9 +330,17 @@ def grava_baseline(diretorio: Path, fluxos: list[dict], dump_sha256: str, commit
 
 
 def _mascara_datas_hidden(obj):
-    """A baseline gravada antes da regra de `_RE_DATA_HIDDEN` guarda o dia do dia da gravacao: aplica a mesma mascara ao carregar."""
+    """A baseline gravada antes da regra de `_RE_DATA_HIDDEN` guarda o dia do dia da gravacao: aplica a mesma mascara ao
+    carregar. Como a comparacao usa `dom_sha256`, ele e recalculado a partir do DOM mascarado; sem isso o hash antigo
+    (do DOM sem mascara) nunca bate e todo passo com campos _dia/_mes/_ano diverge sozinho. So recalcula se o DOM
+    guardado esta inteiro (`dom_truncado` falso): num DOM truncado o hash cobre texto que nao esta guardado."""
     if isinstance(obj, dict):
-        return {k: (_RE_DATA_HIDDEN.sub(r"\1N\2", v) if k == "dom" and isinstance(v, str) else _mascara_datas_hidden(v)) for k, v in obj.items()}
+        novo = {k: (_RE_DATA_HIDDEN.sub(r"\1N\2", v) if k == "dom" and isinstance(v, str) else _mascara_datas_hidden(v))
+                for k, v in obj.items()}
+        antigo, atual = obj.get("dom"), novo.get("dom")
+        if isinstance(antigo, str) and atual != antigo and "dom_sha256" in novo and not novo.get("dom_truncado"):
+            novo["dom_sha256"] = sha(atual)
+        return novo
     if isinstance(obj, list):
         return [_mascara_datas_hidden(v) for v in obj]
     return obj
