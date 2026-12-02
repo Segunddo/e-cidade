@@ -152,3 +152,15 @@ A rodada comparou o checkout `af1ed7a0f` em PHP 8.5.13/Laravel 13.43.0 com a bas
 As quatro rotas da tabela acima, que divergiam na rodada anterior do #89, ficaram `IDENTICO`. A captura de marcadores do PostgreSQL não apresentou os erros da rodada anterior. O erro de ambiente foi um timeout em `GET /v4/api/tributario/cadastro/cidades`. No reteste isolado com limite de 60 segundos, o 7.4 respondeu HTTP 200 e o 8.5 voltou a exceder o limite. A configuração cadastral e o POST de histórico da dívida continuam divergentes.
 
 Em teste HTTP separado, o grant `client_credentials` emitiu Bearer com HTTP 200 nos dois runtimes. O token de integração foi aceito na consulta protegida de CID do Ambulatorial nos dois ambientes.
+
+### Prova HTTP dos grants e erros OAuth
+
+Com PHP 7.4/Laravel 8 e PHP 8.5/Laravel 13 ligados ao banco descartável restaurado do dump oficial, execute na raiz do repositório:
+
+```bash
+regressao/.venv/bin/python ferramentas/laravel-compatibilidade/prova-tokens-cruzados.py \
+  --ref http://localhost:8074 --alvo http://localhost:8187 \
+  --saida /tmp/ecidade-oauth-paridade.json --confirmo-banco-descartavel
+```
+
+A prova compara acesso e revogação de tokens de usuário nos dois sentidos. Também emite Bearer pelo grant `client_credentials` e confirma HTTP 200 na consulta protegida de CID do Ambulatorial nos dois runtimes. Os quatro cenários de erro comparam status, JSON e cabeçalhos de CORS, cache e autenticação. O relatório guarda os resultados e os erros esperados, sem os tokens ou segredos utilizados no teste.
