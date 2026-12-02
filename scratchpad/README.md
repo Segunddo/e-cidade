@@ -112,6 +112,7 @@ sessão de login usado nos testes).
 | --- | --- | --- |
 | `teste_phar.php` | testa o `PHPExcel.phar` (carrega as classes e gera um XLS para comparar o md5 entre os runtimes) | 12ª lacuna, RH |
 | `valida_token.php` | confere se um token do Passport antigo é aceito pelo `league/oauth2-server` novo | migração do Laravel |
+| `teste_fpdf_align.php` | gera um PDF com `Cell`/`MultiCell`/`VCell` para vários alinhamentos (inclusive `0`) numa das 5 cópias do FPDF e imprime o md5 sem a data; comparar o original no 7.4 com o novo no 7.4 e no 8.5 | issue #102 (`docs/registro/fpdf-alinhamento-numerico.md`) |
 | `phar_reempacota.php` | reempacota o `PHPExcel.phar` portado com o mesmo stub, alias, ordem de entradas e assinatura SHA-1 do original (rodar no 7.4, com `phar.readonly=0`) | issue #84 (`docs/registro/issue84-phpexcel-rh.md`) |
 | `teste_refeisul.php` | o caminho do `EmissaoArquivoRefeisul::gerar()` (PHPExcel, `AdvancedValueBinder`, Excel5) com dados fixos, sem banco, para comparar o `.phar` original e o portado nos dois runtimes | issue #84 |
 | `agata_pdf.py` | pede um relatório Agata com parâmetros no 7.4 e no 8.5 com a mesma sessão, segue o redirecionamento até o arquivo gerado e compara tipo, páginas e texto (`pdftotext`, datas normalizadas); só lê, mas o relatório precisa de dados no banco | `dbagata/`, issue #31 (`docs/registro/dbagata.md`) |
