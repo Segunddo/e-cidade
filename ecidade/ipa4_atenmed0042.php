@@ -222,7 +222,7 @@ function js_verificar() {
 	$result = db_query("select *,to_char(ag40_data,'DD') as ag40_data_dia,to_char(ag40_data,'MM') as ag40_data_mes,to_char(ag40_data,'YYYY') as ag40_data_ano 
 	                   from atendmed 
 					   where ag40_codigo = ".db_getsession("COD_atendimento"));
-	if(pg_numrows($result) > 0)
+	if(($result ? pg_numrows($result) : null) > 0)
 	  db_fieldsmemory($result,0);
 	else {
 	  $ag40_data_dia = date("d");
@@ -231,7 +231,7 @@ function js_verificar() {
 	  //$ag40_hora = date("H:i");
 	}
 	$result = db_query("select ag30_hora from agenate where ag30_codigo = ".db_getsession("COD_atendimento"));
-	if(pg_numrows($result) > 0)
+	if(($result ? pg_numrows($result) : null) > 0)
 	  $ag40_hora = pg_result($result,0,0);
 	if(db_getsession("w03_codigo") != "") {
 	  $sql = "select w03_obsmed from depen where w03_codigo = '".db_formatar(db_getsession("w03_codigo"),"s"," ",6)."'";

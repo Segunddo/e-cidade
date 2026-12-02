@@ -40,7 +40,7 @@
   $indice_I = 0;
   $indice_C = 0;
 
-  for ($i=0;$i<sizeof($lista);$i++){
+  for ($i=0;$i<(is_array($lista) || $lista instanceof Countable ? sizeof($lista) : ($lista === null ? 0 : 1));$i++){ // 7.4: sizeof() de nulo dava 0 e de escalar 1, com aviso
     $item =explode("#",$lista[$i]);
 	$primeiraLetra = $item[0];
     if ($primeiraLetra == "L"){
