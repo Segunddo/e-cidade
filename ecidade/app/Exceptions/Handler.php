@@ -67,6 +67,20 @@ class Handler extends ExceptionHandler
         return response()->json($response, $statusCode);
     }
 
+    protected function invalidJson($request, ValidationException $exception)
+    {
+        $response = parent::invalidJson($request, $exception);
+
+        if ($request->is('v4/api/*')) {
+            // Keep the Laravel 8 summary and preserve the field-level validation messages.
+            $data = $response->getData(true);
+            $data['message'] = 'The given data was invalid.';
+            $response->setData($data);
+        }
+
+        return $response;
+    }
+
     /**
      * @param Throwable $exception
      * @return int

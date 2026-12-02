@@ -3,7 +3,6 @@
 namespace App\Providers;
 
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Laravel\Passport\Passport;
 
@@ -72,6 +71,7 @@ class AuthServiceProvider extends ServiceProvider
         } else {
             Passport::enablePasswordGrant();
             $this->app['router']->aliasMiddleware('clientCredential', \Laravel\Passport\Http\Middleware\CheckToken::class);
+            Passport::$clientUuids = false;
         }
 
         Passport::tokensExpireIn(Carbon::now()->addDay());

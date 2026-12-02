@@ -12,8 +12,11 @@ use App\Http\Middleware\LogPhpActivities;
 use App\Http\Middleware\PermissoesMenuMiddleware;
 use App\Http\Middleware\SessionMiddleware;
 use App\Http\Middleware\LegacySessionMiddleware;
+use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
+use Illuminate\Routing\Router;
 use Laravel\Passport\Http\Middleware\CheckClientCredentials;
+use Laravel\Passport\Http\Middleware\CheckToken;
 use Laravel\Passport\Http\Middleware\CreateFreshApiToken;
 
 class Kernel extends HttpKernel
@@ -79,9 +82,17 @@ class Kernel extends HttpKernel
         'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'legacySession' => LegacySessionMiddleware::class,
-        'clientCredential' => CheckClientCredentials::class,
         'AuthSim' => AuthSimMiddleware::class,
         'AuthRedesim' => AuthRedesimMiddleware::class,
         'permissaoMenu' => PermissoesMenuMiddleware::class,
     ];
+
+    public function __construct(Application $app, Router $router)
+    {
+        $this->routeMiddleware['clientCredential'] = class_exists(CheckClientCredentials::class)
+            ? CheckClientCredentials::class
+            : CheckToken::class;
+
+        parent::__construct($app, $router);
+    }
 }
