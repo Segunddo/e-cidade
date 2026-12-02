@@ -139,4 +139,16 @@ Foram comparadas três instâncias locais com o dump oficial: PHP 7.4.33/Laravel
 | `configuracao/instituicao/usuarioLogado` | 2 valores de `tx_banc` |
 | `financeiro/tesouraria/contas` | 12 valores de `saldoImplantacao` e `valorAtual` |
 
-A comparação cobre os tipos e valores desses campos nas respostas testadas. A medição da suíte completa com este ajuste permanece pendente.
+A comparação dirigida cobre os tipos e valores desses campos nas respostas testadas. Em uma verificação isolada da serialização, zero e um decimal negativo saíram como texto, e nulos continuaram nulos. Os atributos internos dos modelos conservaram seus valores e tipos.
+
+#### Bateria completa do PR #109
+
+A rodada comparou o checkout `af1ed7a0f` em PHP 8.5.13/Laravel 13.43.0 com a baseline do PHP 7.4/Laravel 8, usando o dump oficial e a suíte de `regressao-php74` no commit `5d3fec23b`. O vendor veio do lock do PR e foi instalado no laboratório com `--ignore-platform-req=php+`.
+
+| Casos | IDENTICO | DIVERGE | INCONCLUSIVO | ERRO_AMBIENTE |
+| ---: | ---: | ---: | ---: | ---: |
+| 992 | 702 | 189 | 100 | 1 |
+
+As quatro rotas da tabela acima, que divergiam na rodada anterior do #89, ficaram `IDENTICO`. A captura de marcadores do PostgreSQL não apresentou os erros da rodada anterior. O erro de ambiente foi um timeout em `GET /v4/api/tributario/cadastro/cidades`. No reteste isolado com limite de 60 segundos, o 7.4 respondeu HTTP 200 e o 8.5 voltou a exceder o limite. A configuração cadastral e o POST de histórico da dívida continuam divergentes.
+
+Em teste HTTP separado, o grant `client_credentials` emitiu Bearer com HTTP 200 nos dois runtimes. O token de integração foi aceito na consulta protegida de CID do Ambulatorial nos dois ambientes.
