@@ -1,0 +1,50 @@
+name: Guarda das comparacoes frouxas (regressao 7.4 x 8.5)
+
+# Barra o PR que REINTRODUZ uma comparacao frouxa do levantamento (`0 == ''`, `0 == 't'`, `strlen($x) != ''`...). Pontos que ja estavam
+# abertos ficam em regressao/baseline/guarda-aceitos.tsv e nao barram; a lista so deve encolher. Le o codigo, nao precisa de docker nem de banco.
+# Limite: leitura de texto, nao execucao (regressao/rastro/guarda.py). O teste de login (#56) precisa dos conteineres e NAO roda aqui.
+
+on:
+  pull_request:
+    branches: [base-php85, base-php74]
+    paths:
+      - 'ecidade/**'
+      - 'regressao/**'
+      - '.github/workflows/regressao-guarda.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  guarda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0              # o lint dos arquivos do PR precisa do historico ate a base
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+      - name: Instalar as dependencias do harness
+        run: pip install pytest==9.2.0 requests==2.34.2 PyYAML==6.0.3
+      - name: Testes da guarda, do lint, da cobertura e do nucleo de fluxo de dados
+        run: >
+          python -m pytest regressao/tests/test_rastro_guarda.py regressao/tests/test_rastro_lint.py regressao/tests/test_rastro_cobertura.py
+          regressao/tests/test_mapa_proxy.py regressao/tests/test_dataflow_nucleo.py regressao/tests/test_dataflow_regras.py -q
+      # `shell: bash` liga o pipefail: sem ele o `| tee` esconde a saida 1 da guarda e o passo ficaria sempre verde
+      - name: Guarda das comparacoes frouxas
+        shell: bash
+        run: >
+          python -m regressao.rastro guarda regressao/baseline/rastro-comparacoes-conferencia-2026-11-28.tsv
+          --raiz ecidade --aceitos regressao/baseline/guarda-aceitos.tsv | tee "$GITHUB_STEP_SUMMARY"
+      - name: Lint de sintaxe (PHP 8.5) dos arquivos que o PR muda
+        shell: bash
+        run: >
+          python -m regressao.rastro lint --raiz ecidade --php php --mudados "origin/${{ github.base_ref }}" --repo .
+          --aceitos regressao/baseline/lint-aceitos.tsv | tee -a "$GITHUB_STEP_SUMMARY"

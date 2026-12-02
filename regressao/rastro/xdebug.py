@@ -68,8 +68,12 @@ def prepara(container: str) -> str:
 def modo(container: str, qual: str) -> None:
     """`trace` (so grava com o cookie XDEBUG_TRACE) ou `off`. O modo e lido na INICIALIZACAO do PHP: por isso reinicia o Apache.
     `off` deixa a porta 80 (e a bateria) sem custo; `trace` custa alguns ms por requisicao mesmo sem o gatilho."""
-    conf = CONF_TRACE if qual == "trace" else CONF_OFF
-    ligado = qual == "trace"
+    if qual == "cobertura":
+        from regressao.rastro.cobertura import CONF_COBERTURA
+        conf = CONF_COBERTURA
+    else:
+        conf = CONF_TRACE if qual == "trace" else CONF_OFF
+    ligado = qual in ("trace", "cobertura")
     if _e_php74(container):
         cmd = ("tee /etc/php/7.4/cli/conf.d/99-xdebug-rastro.ini > /etc/php/7.4/apache2/conf.d/99-xdebug-rastro.ini && "
                + ("phpenmod xdebug" if ligado else "phpdismod xdebug"))

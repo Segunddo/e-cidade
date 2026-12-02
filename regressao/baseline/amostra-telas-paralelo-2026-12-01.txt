@@ -1,0 +1,9 @@
+== serial 2026-12-01T18:18:52-03:00
+== paralelo4 2026-12-01T18:39:49-03:00
+== fim 2026-12-01T18:48:28-03:00
+tempos serial: {'restauracao_s': 276.3, 'telas_s': 976.9, 'posts_s': 0.0, 'relatorios_s': 2.2, 'total_s': 1258.5}
+tempos par4  : {'restauracao_s': 262.2, 'telas_s': 250.2, 'posts_s': 0.0, 'relatorios_s': 2.4, 'total_s': 517.7}
+telas serial 751 par4 751 paralelo meta: 4
+casos com veredito/detalhe diferente: 0
+serial Counter({'IDENTICO': 714, 'INCONCLUSIVO': 35, 'DIVERGE': 2})
+par4   Counter({'IDENTICO': 714, 'INCONCLUSIVO': 35, 'DIVERGE': 2})
