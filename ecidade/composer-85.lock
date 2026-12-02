@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3542411d9f9e0d57a67350a627b70b20",
+    "content-hash": "314615737d81f37ff92d3ce4354424d1",
     "packages": [
         {
             "name": "aferrandini/phpqrcode",
