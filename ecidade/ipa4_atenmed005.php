@@ -70,11 +70,11 @@ input {
   
   if(!isset($HTTP_POST_VARS["antprox"])) {
     $result = db_query("select count(*) from ($sql) as pedro");
-	$totreg = pg_result($result,0,0);
+	$totreg = ($result ? pg_result($result,0,0) : null);
   }
   $sql .= " limit 1 offset ".(!isset($HTTP_POST_VARS["antprox"])?"0":$HTTP_POST_VARS["antprox"]);
   $result = db_query($conn,$sql);
-  $numrows = pg_numrows($result);
+  $numrows = ($result ? pg_numrows($result) : null);
   if($numrows == 0) {
     echo "<br><BR><Br><center><h3>Sem consultas.</h3></center>";
   } else {

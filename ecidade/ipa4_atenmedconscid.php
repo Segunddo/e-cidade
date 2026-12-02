@@ -63,7 +63,7 @@ if(!empty($codcid))
 else
   $str = " upper(descr) like upper('%$descr%') ";
 $result = db_query("select codcid,descr from cid10 where $str");
-$numrows = pg_numrows($result);
+$numrows = ($result ? pg_numrows($result) : null);
 if($numrows > 0) {
   for($i = 0;$i < $numrows;$i++) {
     db_fieldsmemory($result,$i);

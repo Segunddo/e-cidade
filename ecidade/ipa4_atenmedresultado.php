@@ -42,7 +42,7 @@ $result = db_query("select resultado
                    from atendmedexa 
 				   where codate = ".db_getsession("COD_atendimento")."
 				   and id_exame = $id_exame");
-if(pg_numrows($result) > 0)
+if(($result ? pg_numrows($result) : null) > 0)
   $resultado = pg_result($result,0,0);
 else
   $resultado = "";
