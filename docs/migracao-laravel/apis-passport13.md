@@ -125,3 +125,15 @@ O comportamento observável no PHP 7.4 com Laravel 8 é a referência. Para cada
 Os 461 diffs são o ponto de partida da triagem. Diferenças de porta local, capitalização de charset e redação interna devem ser avaliadas conforme o que os consumidores observam. Os 96 casos com 5xx nos dois runtimes e o erro de ambiente continuam sem comprovação de paridade funcional.
 
 Os PRs #87 e #89 estão abertos. Para seguir diretamente com Laravel 13, a proposta é manter uma única implementação do verificador de segredo no #89 e alinhar a montagem do vendor com o `composer-85.lock`. Se o #87 for integrado primeiro como etapa com Laravel 8 e JWT 4, atualizar o #89 sobre essa base e reaproveitar o verificador já integrado. Em ambos os caminhos, o esquema de clientes e a migração dos segredos ficam para uma mudança coordenada com o desligamento do Passport 10.
+
+### Prova HTTP dos grants e erros OAuth
+
+Com PHP 7.4/Laravel 8 e PHP 8.5/Laravel 13 ligados ao banco descartável restaurado do dump oficial, execute na raiz do repositório:
+
+```bash
+regressao/.venv/bin/python ferramentas/laravel-compatibilidade/prova-tokens-cruzados.py \
+  --ref http://localhost:8074 --alvo http://localhost:8187 \
+  --saida /tmp/ecidade-oauth-paridade.json --confirmo-banco-descartavel
+```
+
+A prova compara acesso e revogação de tokens de usuário nos dois sentidos. Também emite Bearer pelo grant `client_credentials` e confirma HTTP 200 na consulta protegida de CID do Ambulatorial nos dois runtimes. Os quatro cenários de erro comparam status, JSON e cabeçalhos de CORS, cache e autenticação. O relatório guarda os resultados e os erros esperados, sem os tokens ou segredos utilizados no teste.
