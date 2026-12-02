@@ -53,7 +53,7 @@ As migrations descritas acima são as dos pacotes; o formato exato de uma instal
 
 ## 3. Conversão física escolhida e verificada
 
-A migration [2026_12_01_000000_migrate_oauth_schema_to_passport_13.php](../../ecidade/database/migrations/2026_12_01_000000_migrate_oauth_schema_to_passport_13.php) executa a conversão em uma transação e aborta se encontrar tabelas/colunas inesperadas, referências de cliente órfãs ou chaves estrangeiras externas a `oauth_clients`. Ela não tem rollback automático: o `down()` exige restaurar o backup, pois reverter UUIDs e reativar credenciais/tokens seria inseguro.
+A migration [2026_12_01_000000_migrate_oauth_schema_to_passport_13.php](../migracao-laravel/anexos/passport13/2026_12_01_000000_migrate_oauth_schema_to_passport_13.php) executa a conversão em uma transação e aborta se encontrar tabelas/colunas inesperadas, referências de cliente órfãs ou chaves estrangeiras externas a `oauth_clients`. Ela não tem rollback automático: o `down()` exige restaurar o backup, pois reverter UUIDs e reativar credenciais/tokens seria inseguro.
 
 - IDs de cliente: UUID v5 estável derivado de `ecidade:passport10-client:<id-antigo>`. A tabela `oauth_client_id_migration_map` guarda a correspondência para atualizar consumidores externos.
 - Referências internas: `oauth_access_tokens.client_id` e `oauth_auth_codes.client_id` viram UUID; o restante dos IDs de tokens não muda.
