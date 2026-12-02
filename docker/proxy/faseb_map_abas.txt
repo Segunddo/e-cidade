@@ -12207,3 +12207,11 @@ cad4_geracarneiptutxt.php
 cai3_gerfinanc003.php
 cad4_geracarneiptutxt_eldorado.php
 agu4_cancelaleituras_classe.php
+con4_gerenciadortarefas002.php
+orc2_orcprevmensalrec002.php
+sys3_modulos002.php
+con4_gerrrelatorio.php
+cad2_emissaobic_002.php
+cad4_geracarneiptutxt_cli.php
+edu4_informacoesdump.php
+iss4_siss002.php
