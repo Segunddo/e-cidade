@@ -398,7 +398,7 @@ class MarkdownExtra extends \Michelf\Markdown {
 			$parsed .= $parts[0]; # Text before current tag.
 			
 			# If end of $text has been reached. Stop loop.
-			if (count($parts) < 3) {
+			if (!is_array($parts) || count($parts) < 3) { # PHP 8: count(false) do preg_split que falhou (JIT) era 1 no 7.4
 				$text = "";
 				break;
 			}
@@ -595,7 +595,7 @@ class MarkdownExtra extends \Michelf\Markdown {
 			#
 			$parts = preg_split($tag_re, $text, 2, PREG_SPLIT_DELIM_CAPTURE);
 			
-			if (count($parts) < 3) {
+			if (!is_array($parts) || count($parts) < 3) { # PHP 8: count(false) do preg_split que falhou (JIT) era 1 no 7.4
 				#
 				# End of $text reached with unbalenced tag(s).
 				# In that case, we return original text unchanged and pass the
