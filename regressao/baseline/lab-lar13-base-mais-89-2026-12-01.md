@@ -33,3 +33,20 @@ As 2 diferencas sao as rotas `campos-dinamicos/resposta` (GET e POST): saem de D
 - O esquema OAuth migrado pela migration da base (sem `clientUuids = false`).
 - A coexistencia do alias `clientCredential` no `Kernel` (#89) e no `AuthServiceProvider` (#87): a bateria nao acusou falha, mas nao ha caso que a isole.
 - O #90 (refeito em "concilia CORS e Passport com PR 89").
+
+## Acrescimo: base `fdcdd3d97` + #89 + #90 refeito (`da853e9c3`)
+
+O #90 refeito e complementar ao #89 (datas inteiras no JWT, erros legados de `/v4/oauth/token`, provider complementar). Merge sobre o #89
+resolvido sem conflito. A base so mudou roteamento e docs desde a medicao anterior (sem Laravel), entao a comparacao e direta.
+Resumo: `lab-lar13-base-mais-89-90-resumo-bateria-2026-12-01.md`.
+
+| | base + #89 | base + #89 + #90 |
+|---|---|---|
+| IDENTICO | 700 | 700 |
+| DIVERGE | 194 | 190 |
+| INCONCLUSIVO | 98 | 102 |
+
+So 4 casos mudaram: `auth-client-secret-errado`, `auth-sem-grant-type`, `auth-usuario-inexistente` e `rota:POST:/v4/oauth/token`, de DIVERGE para
+INCONCLUSIVO (HTTP 500 nos dois lados: o #90 devolve o erro no formato legado `{"error":true,...}` do 7.4, que o harness nao conta como exercitado).
+As demais 190 divergencias nao mudaram de causa nem de quantidade (110 texto de erro do PHP 8, 31 Guzzle, 17 SQL, 8 `page`, 5 tipo, 5 classe, 3 console, 3 validacao).
+Nao medido: o esquema OAuth migrado pela migration da base; o `Passport13LegacyErrors` em rotas fora de `/v4/oauth/token`.

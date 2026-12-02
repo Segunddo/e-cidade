@@ -1,0 +1,343 @@
+# Resumo da rodada
+
+## AVISOS
+
+- **102 caso(s) INCONCLUSIVO: NAO sao aprovacao (a rota nao foi exercitada). Motivos: 5xx nos dois lados (nao exercitado): 101; resposta sem conteudo nos dois lados: 1**
+
+## Meta
+
+- modo: comparar
+- comparavel: True
+- restauracao_s: 236.0
+- alvo: http://localhost:8187
+- tempo_casos_s: 592.9
+- ids_renomeados: []
+- veredictos: {'IDENTICO': 700, 'DIVERGE': 190, 'INCONCLUSIVO': 102, 'ERRO_AMBIENTE': 0}
+- inconclusivos_por_motivo: {'5xx nos dois lados (nao exercitado)': 101, 'resposta sem conteudo nos dois lados': 1}
+- baseline: {'dump_sha256': '972515745567622ce8394d91e63c481a50d3500104c115c170ba95544b8b0fad', 'commit': '9889fbaef', 'data': '2026-11-18T05:57:22-03:00', 'n_casos': 992, 'alvo': 'ref'}
+- cobertura: {'rotas_cobertas': 969, 'rotas_total': 1434, 'classes_na_referencia': {'2xx': 250, '3xx': 0, '4xx': 452, '5xx': 267, 'sem_baseline': 0}, 'casos_5xx_inconclusivos': 272, 'casos_rejeicao_esperada_5xx': 4}
+- php_ref: 7.4.33
+- laravel_ref: Laravel Framework 8.73.2
+- php_alvo: 8.5.12
+- laravel_alvo: Laravel Framework 13.43.0
+- git_commit: 3ee41af4aa7ae8ad68418300b87123cc96fd07eb
+- git_sujo: True
+- git_sujo_arquivos: ['?? rastro-saida/']
+- dump_sha256: 972515745567622ce8394d91e63c481a50d3500104c115c170ba95544b8b0fad
+- tempo_total_s: 832.2
+
+
+Total de casos: 992
+
+## Por veredito
+
+- IDENTICO: 700
+- DIVERGE: 190
+- INCONCLUSIVO: 102
+- ERRO_AMBIENTE: 0
+
+## Por area
+
+- laravel: IDENTICO=700, DIVERGE=190, INCONCLUSIVO=102, ERRO_AMBIENTE=0
+
+## Divergencias novas
+
+- console-list (laravel): difere em: texto
+- console-env (laravel): difere em: texto
+- console-migrate-status (laravel): difere em: texto
+- rota:POST:/v4/api/configuracao/gerador/relatorios/novo (laravel): difere em: json
+- rota:GET:/v4/api/configuracao/instituicao (laravel): difere em: json
+- rota:GET:/v4/api/configuracao/instituicao/search (laravel): difere em: json
+- rota:GET:/v4/api/configuracao/instituicao/usuarioLogado (laravel): difere em: json
+- rota:POST:/v4/api/configuracao/relatorios-legais/upload/template (laravel): difere em: json
+- rota:POST:/v4/api/educacao/censo/tabelas-censo/unidades-curriculares/salvar (laravel): difere em: json
+- rota:GET:/v4/api/educacao/central-de-matriculas/configuracoes/configuracoes-gerais (laravel): difere em: json
+- rota:GET:/v4/api/educacao/central-de-matriculas/etapas-lista-espera (laravel): difere em: json
+- rota:GET:/v4/api/educacao/central-de-matriculas/listas-impedidas (laravel): difere em: json
+- rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/cor-raca (laravel): difere em: json
+- rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/escolas-origem (laravel): difere em: json
+- rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/escolas-por-bairro (laravel): difere em: json
+- rota:POST:/v4/api/educacao/central-de-matriculas/processo-inscricao/inscricao (laravel): difere em: json
+- rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/redes-origem (laravel): difere em: json
+- rota:GET:/v4/api/educacao/central-de-matriculas/processo-inscricao/tem-fase-abeta (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/alunoAtendimentosEspecial/atualizar (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/alunoAtendimentosEspecial/edita-recursos (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/alunoAtendimentosEspecial/salva-recursos (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/alunoAtendimentosespecial/atendimentos (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/alunos/historicos-alunos-transf-fora (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/bases-curriculares/salvarBaseContinuacao (laravel): difere em: json
+- rota:GET:/v4/api/educacao/escola/diario-classe/registro-aula/get-conteudos-regente-escola (laravel): difere em: json
+- rota:GET:/v4/api/educacao/escola/diario-classe/registro-aula/get-habilidades-bncc (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/diario-classe/registro-aula/salvar-conteudo (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/diario-classe/registro-aula/salvar-habilidade-desenvolvida (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/diario-classe/registro-aula/update-conteudos-lote (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/etapas/etapas-intervalo (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/notas-parciais/periodo (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/regencia/avaliacoes-periodo (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/relatorios/emitirRelatorioTurmasAee (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/relatorios/espelho-anual (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/relatorios/espelho-periodo (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/resultado-parcial/fechar-todos (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/resultado-parcial/reabrir-todos (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/tipoausencia/ausencia (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/transposicao/relatorio (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/transposicao/salvar-candidatos (laravel): difere em: texto
+- rota:POST:/v4/api/educacao/escola/transposicao/salvar-criterios-ordenacao (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/transposicao/toggle (laravel): difere em: json
+- rota:POST:/v4/api/educacao/escola/transposicao/vagas (laravel): difere em: json
+- rota:GET:/v4/api/educacao/matricula-online/configuracoes/parametros-notificacoes/getParametros (laravel): difere em: json
+- rota:POST:/v4/api/educacao/matricula-online/configuracoes/parametros-notificacoes/salvar (laravel): difere em: json
+- rota:POST:/v4/api/educacao/secretaria/cursos/salvar (laravel): difere em: json
+- rota:POST:/v4/api/educacao/secretaria/relatorios/alunos/alunos-estrangeiros (laravel): difere em: json
+- rota:GET:/v4/api/educacao/secretaria/relatorios/funcoes-atividades (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/consulta/lancamento/conta-pcasp/documentos (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/consulta/lancamento/conta-pcasp/info (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/consulta/lancamento/conta-pcasp/recursos (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/conta-corrente/cadastro/configurarSaldoInicialPorRecurso (laravel): difere em: json
+- rota:GET:/v4/api/financeiro/contabilidade/conta-corrente/cadastro/verificaExistenciaExeContaCorrente (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/deliberacao/285/modelo-5 (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/fix/ajuste-saldo-contas-msc (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/fix/gera-csv-ajuste-saldo-contas (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/fix/lancamento/criar-recurso (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/fix/lancamento/documento-142 (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/fix/lancamento/estoque-patrimonio (laravel): difere em: json
+- rota:GET:/v4/api/financeiro/contabilidade/historico (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/lancamento-manual (laravel): difere em: json
+- rota:GET:/v4/api/financeiro/contabilidade/lancamento-manual/nota-lancamento (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/lancamento-manual/retificar (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/msc/emitir (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/plano-contas/consulta/orcamentario/despesa/ecidade (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/plano-contas/consulta/orcamentario/receita/ecidade (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/plano-contas/emitir/orcamentario/despesa/mapeamento (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/plano-contas/emitir/orcamentario/receita/mapeamento (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/plano-contas/emitir/pcasp/mapeamento (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/plano-contas/orcamentario/despesa/vincular (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/plano-contas/orcamentario/receita/vincular (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/plano-contas/orcamentario/receita/vinculo-geral (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/plano-contas/pcasp/editar-estruturais (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/plano-contas/pcasp/salvar-conta-bancaria (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/plano-contas/pcasp/salvar-conta-caixa (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/plano-contas/pcasp/salvar-conta-extra (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/plano-contas/pcasp/salvar-outras-contas (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/plano-contas/pcasp/vincular (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/procedimento/mapeamento-empenho-rp-manual (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/relatorio-legal/emissao/publicar (laravel): difere em: json
+- rota:GET:/v4/api/financeiro/contabilidade/relatorio-legal/emissoes (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/relatorio/balancete-receita-plano-padrao (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/contabilidade/relatorio/balancete-receita-por-complemento (laravel): difere em: json
+- rota:GET:/v4/api/financeiro/empenho/empenhos/dialog-pesquisa (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/empenho/relatorio/relatorio-subcontratacao (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/empenho/relatorio/retencoesEfdReinf (laravel): difere em: json
+- rota:GET:/v4/api/financeiro/orcamento/despesa/dotacoes (laravel): difere em: json
+- rota:GET:/v4/api/financeiro/orcamento/despesa/naturezas-despesas (laravel): difere em: json
+- rota:GET:/v4/api/financeiro/orcamento/receita/natureza-receita (laravel): difere em: json
+- rota:GET:/v4/api/financeiro/orcamento/receita/receitas (laravel): difere em: json
+- rota:GET:/v4/api/financeiro/orcamento/recursos/byFilters (laravel): difere em: json
+- rota:GET:/v4/api/financeiro/orcamento/recursos/confere-vinculo (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/orcamento/relatorios/anexo-2-receita (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/orcamento/relatorios/anexo-3 (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/orcamento/relatorios/siconfi-recursos-2022 (laravel): difere em: texto
+- rota:POST:/v4/api/financeiro/planejamento/configuracao/salvar (laravel): difere em: json
+- rota:GET:/v4/api/financeiro/planejamento/programas-estrategico (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/planejamento/programas-estrategico/salvar (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/planejamento/relatorios/por-elemento (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/planejamento/relatorios/programa-estrategico (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/planejamento/relatorios/projecao-despesa-agrupado (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/planejamento/relatorios/projecao-despesa-agrupado-sintetico (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/planejamento/relatorios/projecao-despesa-conferencia-recurso (laravel): difere em: json
+- rota:GET:/v4/api/financeiro/tesouraria/contas (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/tesouraria/decendio/gerar-slips (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/tesouraria/decendio/tipo-desdobramento (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/tesouraria/relatorio/ExtratoContaBancaria (laravel): difere em: json
+- rota:POST:/v4/api/financeiro/tesouraria/slip/cobertura-recurso-extra/gerar (laravel): difere em: json
+- rota:POST:/v4/api/integracoes/efd-reinf/configuracao/save (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/contratos/enviar-evento-automatico (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/ataRegistroPreco/buscar (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/ataRegistroPreco/incluir (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/ataRegistroPreco/retificar (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/buscar-documentos (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/buscarAmparosLegais (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/buscarEditais (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/buscarLicitacao (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/buscarModoDisputa (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/incluir-documento (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/incluirRespostaItem (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/contratos/buscar-documentos (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/contratos/buscarContratos (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/integracao/bloquear-unidade-requisitante (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/integracao/habilitar (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/integracao/orgao (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/integracao/verificaIntegracao (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/buscar-elemento-despesa (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/buscar-itens (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/buscar-planos (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/buscar-unidades (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/buscarUnidades (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/editar-item (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/editar-plano (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/elaboracao (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/incluir (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/incluir-item (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/planoContratacoes/relatorios/itens-plano (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/termos/buscar (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/termos/documentos/buscar (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/termos/incluir (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/termos/retificar (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/unidades/buscarEntidade (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/pncp/unidades/buscarUnidades (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/protocolo/documentos/atividades-executadas (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/protocolo/documentos/atribuir-permissao (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/protocolo/documentos/conferir (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/protocolo/documentos/substituir-permissao (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/protocolo/pesquisa-geral-cgm (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/protocolo/processo/criarDespacho (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/protocolo/processo/getprocesso (laravel): difere em: json
+- rota:GET:/v4/api/patrimonial/protocolo/processo/search (laravel): difere em: json
+- rota:POST:/v4/api/patrimonial/protocolo/salvar-cgm (laravel): difere em: json
+- rota:GET:/v4/api/recursos-humanos/e-social/index (laravel): difere em: json
+- rota:POST:/v4/api/recursos-humanos/pessoal/ajudacusto/relatorio (laravel): difere em: json
+- rota:POST:/v4/api/recursos-humanos/pessoal/jetom/comissao/tiposessao/update (laravel): difere em: json
+- rota:POST:/v4/api/recursos-humanos/pessoal/relatorios/previdenciaencargostributarios/emitir (laravel): difere em: json
+- rota:POST:/v4/api/recursos-humanos/pessoal/relatorios/tipoguiaprevidencia/emitir (laravel): difere em: json
+- rota:POST:/v4/api/recursos-humanos/pessoal/rhrubricas/gerar-observacoes (laravel): difere em: json
+- rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/assentconcedeconfig (laravel): difere em: json
+- rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/assentform (laravel): difere em: json
+- rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/assentperc (laravel): difere em: json
+- rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/concessaocalculo (laravel): difere em: json
+- rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/concessaocalculolog (laravel): difere em: json
+- rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/configuracao (laravel): difere em: json
+- rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/gravaconcessaoassent (laravel): difere em: json
+- rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/gravarconfiguracao (laravel): difere em: json
+- rota:POST:/v4/api/recursos-humanos/rh/concessaodireitos/stopsprocessamento (laravel): difere em: json
+- rota:GET:/v4/api/saude/ambulatorial/consulta/especialidadeprofissionais/ativas (laravel): difere em: json
+- rota:GET:/v4/api/saude/ambulatorial/consulta/setoresambulatoriais (laravel): difere em: json
+- rota:POST:/v4/api/saude/ambulatorial/consulta/statuspaciente (laravel): difere em: json
+- rota:POST:/v4/api/saude/ambulatorial/procedimento/unificacao-cgs/listar-unificacoes (laravel): difere em: json
+- rota:POST:/v4/api/tributario/cadastro/configuracao/salvar (laravel): difere em: status, json
+- rota:POST:/v4/api/tributario/cadastro/get-macrozonas (laravel): difere em: json
+- rota:POST:/v4/api/tributario/cadastro/get-zonas (laravel): difere em: json
+- rota:POST:/v4/api/tributario/diversos/pesquisa-procedencias (laravel): difere em: json
+- rota:POST:/v4/api/tributario/divida-ativa/lancamento-historico/dividas (laravel): difere em: json
+- rota:POST:/v4/api/tributario/issqn/buscar-historico-inscricoes (laravel): difere em: json
+- rota:POST:/v4/api/tributario/issqn/buscar-inscricoes (laravel): difere em: json
+- rota:POST:/v4/api/tributario/issqn/buscar-iscr-salao-parceiro (laravel): difere em: json
+- rota:POST:/v4/api/tributario/issqn/get-inscr-dialog (laravel): difere em: json
+- rota:POST:/v4/api/tributario/notificacoes/lista/getlista (laravel): difere em: json
+- rota:POST:/v4/login (laravel): difere em: json
+- rota:GET:/v4/oauth/authorize (laravel): difere em: cabecalhos, json
+- rota:GET:/v4/oauth/clients (laravel): difere em: status, json
+- rota:POST:/v4/oauth/clients (laravel): difere em: status, json
+- rota:GET:/v4/oauth/personal-access-tokens (laravel): difere em: status, json
+- rota:POST:/v4/oauth/personal-access-tokens (laravel): difere em: status, json
+- rota:GET:/v4/oauth/scopes (laravel): difere em: status, json
+- rota:GET:/v4/oauth/tokens (laravel): difere em: status, json
+- rota:POST:/v4/unblock (laravel): difere em: json
+
+## Divergencias conhecidas
+
+(nenhum)
+
+## INCONCLUSIVO
+
+- auth-client-secret-errado (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- auth-usuario-inexistente (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- auth-sem-grant-type (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/configuracao/assinantes (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/configuracao/bancos (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/configuracao/documento-assinado (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/configuracao/documentos-assinar/assinante (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/configuracao/documentos-assinar/atualizar-assinado-por (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/configuracao/documentos-assinar/atualizar-assinantes (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/configuracao/documentos-assinar/novo-documento (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/configuracao/gerador/relatorios/create (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/configuracao/jobs (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/configuracao/jobs/create (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/configuracao/jobs/failed (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/configuracao/organograma/filtrar (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/configuracao/usuario/assinantes (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/dbpref/dbpref-pix/validar (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/educacao/central-de-matriculas/configuracoes/campos-opcionais (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/educacao/central-de-matriculas/configuracoes/cores (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/educacao/central-de-matriculas/configuracoes/documentos (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/educacao/central-de-matriculas/configuracoes/imagens (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/educacao/central-de-matriculas/configuracoes/mensagens (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/educacao/central-de-matriculas/configuracoes/noticias (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/educacao/escola/alunoAtendimentosEspecial/save (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/educacao/escola/avaliacaoparcial/salvar-formaobtencao (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/educacao/escola/bases-curriculares/disciplinas/salvar (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/educacao/escola/bases-curriculares/salvar (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/educacao/escola/profissionais-geral (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/educacao/escola/recursos-humanos/buscar-documento-pos-graducao (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/educacao/escola/recursos-humanos/salvar-documento-pos-graducao (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/educacao/escola/regencia/adicionar-avaliacoes-periodo (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/educacao/escola/relatorios/ata-resultados-finais-siga (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/educacao/escola/relatorios/vacinacao (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/educacao/escola/transposicao/aluno-designado (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/educacao/escola/transposicao/matriculas-designados (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/educacao/escola/transposicao/vagas-etapa (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/educacao/escola/turmas/usuario (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/educacao/secretaria/parametros/bloqueio-notas/salvar (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/educacao/secretaria/parametros/notificacoes (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/educacao/secretaria/relatorios/funcionarios-ativos-escola (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/educacao/secretaria/tipos-insturmentos-avaliativos/salvar (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/contabilidade/fix/lancamento/conlancamrecurso (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/contabilidade/fix/lancamento/contas-bancarias (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/contabilidade/fix/lancamento/recurso-empenho (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/contabilidade/relatorio/atributos-plano-conas (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/financeiro/orcamento/buscar-filtros-dotacoes (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/orcamento/cadastro/complemento/salvar (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/orcamento/relatorios/cotas-despesa (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/orcamento/relatorios/meta-arrecadacao (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/orcamento/relatorios/meta-x-cotas (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/planejamento/despesa/cronograma/buscar (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/planejamento/iniciativa-vincular-objetivo/buscar (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/planejamento/iniciativa-vincular-objetivo/vincular (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/planejamento/pib (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/planejamento/projecao/despesa/atualizar/valor-exercicio (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/planejamento/projecao/receita/atualizar/valor-exercicio (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/planejamento/receita/cronograma/buscar (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/planejamento/relatorios/acompanhamento-ppa-ldo (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/planejamento/relatorios/cotas-despesa (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/planejamento/relatorios/planejamento-por-recurso (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/planejamento/relatorios/programa-gestao (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/financeiro/tesouraria/decendio/relatorio (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/integracoes/efd-reinf/retencao/get-retencoes (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/integracoes/efd-reinf/retencao/save-retencao (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/patrimonial/licitacoes/itensBloqueados (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/patrimonial/licitacoes/licitacon/obras/detalhamento-caracteristicas (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/patrimonial/licitacoes/licitacon/obras/familias (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/patrimonial/patrimonio/relatorio/transferencia-bens-aberto (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/patrimonial/pncp/compraEditalAviso/buscarSolicitacao (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/patrimonial/pncp/contratos/incluirDocumento (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/patrimonial/protocolo/documentos/buscar-por-identificador (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/patrimonial/protocolo/processo/andamento-padrao/campos-dinamicos/resposta (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/patrimonial/protocolo/processo/andamento-padrao/campos-dinamicos/resposta (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/patrimonial/protocolo/processo/vincularDespachoMensagem (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/recursos-humanos/pessoal/ajudacusto/lancamento/create (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/recursos-humanos/pessoal/jetom/comissao (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/recursos-humanos/pessoal/jetom/comissao/servidor/show (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/recursos-humanos/pessoal/jetom/comissao/servidor/update (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/recursos-humanos/pessoal/jetom/funcao/all (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/recursos-humanos/pessoal/jetom/funcao/find (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/recursos-humanos/rh/relatorios/configassentperiodo/saveConfig (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/saude/ambulatorial/parametros (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/saude/farmacia/consulta/bnafar/inconsistencias (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/saude/farmacia/procedimento/bnafar/salvar-movimentacao (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/saude/laboratorio/triagem-laboratorial/buscar (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/saude/laboratorio/triagem-laboratorial/buscar-requisicoes (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/saude/laboratorio/triagem-laboratorial/exportar-pendencias (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/tributario/arrecadacao/pix/gerar (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/tributario/cadastro/buscar-condominios (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/tributario/cadastro/buscar-logradouro (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/tributario/cadastro/buscar-loteamento (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/tributario/issqn/buscar-setor-fiscal (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/tributario/issqn/redesim/dados-estabelecimento (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/tributario/issqn/redesim/enviar-resposta (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/tributario/issqn/redesim/eventos (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/tributario/issqn/redesim/inclusao-inscricao (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/api/tributario/issqn/redesim/relatorio-inscricoes (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/api/tributario/itbi/benfeitoria/padrao-construtivo (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:GET:/v4/broadcasting/auth (laravel): resposta sem conteudo nos dois lados
+- rota:POST:/v4/oauth/authorize (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/oauth/token (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
+- rota:POST:/v4/oauth/token/refresh (laravel): HTTP 500 nos dois lados: o caso nao foi exercitado
