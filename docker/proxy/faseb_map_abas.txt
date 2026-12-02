@@ -12178,3 +12178,4 @@ edu4_importarcodigoinep_2009_002.php
 edu4_importarmatriculainep002.php
 edu4_verifexportcenso002.php
 rec2_espelhoponto002.php
+pes2_canefetividade002.php
