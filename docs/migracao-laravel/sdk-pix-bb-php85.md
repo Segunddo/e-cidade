@@ -1,4 +1,80 @@
-# SDK do Pix do BB (`dbseller/sdk-api-pix-bb` 2.0.0) no PHP 8.5 (PHP8-91)
+# SDK do Pix do BB no PHP 8.5 (PHP8-91)
+
+## Estado atual (30/11/2026): SDK 3.1.0, sem alias do Guzzle
+
+O `composer-85.json` agora exige `dbseller/sdk-api-pix-bb ^3.1` e `guzzlehttp/guzzle ^7.8.2`.
+O lock instala o SDK **3.1.0** e continua com Guzzle **7.16.3**; `aliases` fica vazio.
+Foi atualizado somente o SDK, sem alterar os demais 170 pacotes. O `composer.json`, o `composer.lock`
+e o vendor de referencia do PHP 7.4 continuam nas versoes anteriores.
+
+A [tag oficial 3.1.0](https://github.com/DBSeller/sdk-api-pix-bb/tree/3.1.0), commit
+`348ab40d8fca21bcc3965b11a0b8ec9f2edefcb6` (26/11/2026), exige Guzzle `^7.5`.
+Essa faixa inclui `^7.8.2`, exigido pelo Laravel 13; nao precisa de fork, patch ou alias.
+O `git diff 2.0.0 3.1.0 -- lib/` e vazio: os modelos, a autenticacao e as chamadas HTTP do SDK sao os mesmos.
+O Guzzle permanece na linha 7 porque `intervention/image 2.7.2` ainda precisa de PSR-7 1/2.
+
+Validacoes executadas nesta atualizacao:
+
+- `composer validate --no-check-publish`: manifesto e lock sincronizados, somente avisos preexistentes.
+- `composer install --no-scripts --ignore-platform-req=php+`: instalacao completa do vendor isolado do 8.5.
+  A excecao de plataforma ja era necessaria para `bacon/bacon-qr-code` e `khanamiryan/qrcode-detector-decoder`.
+- SDK 2.0.0/Guzzle 7.5.0 no PHP 7.4 versus SDK 3.1.0/Guzzle 7.16.3 no PHP 8.5:
+  **8/8 pedidos HTTP identicos byte a byte**, nos quatro cenarios existentes (sucesso, HTTP 400, HTTP 500, JSON invalido).
+  Com mascara `22517`, toda a saida e igual; com `PIX_LARAVEL=1`, permanece apenas a diferenca conhecida no texto
+  da `ErrorException` do token com JSON invalido. O SDK continua retornando `null` para QR com JSON invalido.
+- O exercicio agora termina com codigo diferente de zero se sucesso ou status de erro nao corresponder ao esperado;
+  `rodar.sh` propaga a falha do PHP.
+- `testar-sandbox.sh`: autenticacao, geracao e consulta com o SDK real contra o duble local, sem rede;
+  verifica tambem erro HTTP, credencial ausente e ausencia dos segredos na mensagem de erro.
+- `composer audit --locked`: **5 avisos nao ignorados em 3 pacotes**, todos identicos aos do lock da base
+  (`symfony/http-kernel`, `symfony/mailer`, `symfony/routing`). Nenhum aviso novo; a lista de excecoes nao mudou.
+
+### Sandbox do Banco do Brasil: pendente de credenciais
+
+O usuario confirmou que nao tem credenciais disponiveis. Nenhum pedido foi enviado ao banco.
+`anexos/pix-bb/sandbox.php` fica pronto para autenticar, gerar um QR Code e consulta-lo pelo identificador retornado.
+Usa somente as URLs `sandbox` da classe `BancoDoBrasil`, ambiente `T`, verificacao TLS ativa e sem redirects.
+Nao efetua pagamentos. Nao imprime token, app-key, dados do contribuinte nem mensagens HTTP do SDK.
+
+Prepare fora do repositorio um arquivo de ambiente com `PIX_BB_CLIENT_ID`, `PIX_BB_CLIENT_SECRET` e `PIX_BB_APP_KEY`,
+e um `corpo.json` com os dados autorizados do sandbox, usando os nomes dos campos do modelo do SDK:
+
+```json
+{
+  "numero_convenio": 1234567,
+  "indicador_codigo_barras": "S",
+  "codigo_guia_recebimento": "SUBSTITUIR_PELA_GUIA_DE_TESTE",
+  "codigo_solicitacao_banco_central_brasil": "SUBSTITUIR_PELA_CHAVE_PIX_DE_TESTE",
+  "valor_original_solicitacao": 10.50,
+  "nome_devedor": "Devedor de Teste",
+  "cpf_devedor": "SUBSTITUIR_PELO_CPF_DE_TESTE",
+  "quantidade_segundo_expiracao": 3600
+}
+```
+
+Da raiz do repositorio, com o vendor do 8.5 instalado:
+
+```bash
+docker run --rm --network host --env-file /caminho/fora-do-repo/pix-sandbox.env \
+  -v "$PWD/ecidade:/app:ro" -v "$PWD/runtime-85/vendor:/app/vendor:ro" \
+  -v "$PWD/docs/migracao-laravel/anexos/pix-bb:/pix:ro" \
+  -v /caminho/fora-do-repo/corpo.json:/corpo.json:ro \
+  ecidade-composer-85:2.11.2 php /pix/sandbox.php /app/vendor/autoload.php /corpo.json
+```
+
+O aceite exige as tres linhas `OK autenticacao`, `OK geracao`, `OK consulta` e codigo de saida zero.
+Esse teste cobre o SDK no sandbox; nao cobre a rota `/v4`, persistencia PostgreSQL nem liquidacao do Pix.
+A homologacao ponta a ponta da aplicacao depende tambem de exercitar a rota e conferir `recibobarpix` em banco de teste.
+
+Para repetir a verificacao local do runner, sem credenciais e sem rede:
+
+```bash
+bash docs/migracao-laravel/anexos/pix-bb/testar-sandbox.sh php:8.5-cli runtime-85/vendor
+```
+
+## Historico: medicao do SDK 2.0.0 antes do Laravel 13
+
+Os trechos abaixo registram a medicao original da PHP8-91; o estado vigente e o descrito acima.
 
 **Resumo:** com o composer do 8.5 de hoje (Laravel 8, `guzzlehttp/guzzle` 7.5.0 exato, como no PR) o SDK 2.0.0 roda no 8.5.12 **sem patch e sem mudar a trava**. Contra um dublê HTTP local, sem rede, os 8 pedidos saem iguais byte a byte ao 7.4 e os 4 casos (sucesso, 400, 500, resposta inválida) dão o mesmo resultado. O patch de 12 linhas só passa a ser necessário com o Guzzle 8 (Laravel 13): fica preparado em `anexos/pix-bb/` para a tarefa que subir o Laravel.
 

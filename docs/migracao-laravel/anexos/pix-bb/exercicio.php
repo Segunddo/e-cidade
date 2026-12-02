@@ -51,15 +51,29 @@ function corpo()
 }
 function tenta($rotulo, $f)
 {
+    global $falhas;
     try {
         $r = $f();
+        if (strpos($rotulo, '[sucesso]') === 0) {
+            $ok = strpos($rotulo, 'gerarAccessToken') !== false
+                ? $r === 'tok-do-duble'
+                : $r instanceof \Swagger\Client\Model\InlineResponse201 && $r->getQrCode() === '00020126duble';
+            if (!$ok) { $falhas++; }
+        } elseif (strpos($rotulo, '[erro') === 0) {
+            $falhas++;
+        }
         echo $rotulo, ' => ', is_object($r) ? get_class($r) . ' ' . json_encode(\Swagger\Client\ObjectSerializer::sanitizeForSerialization($r)) : var_export($r, true), "\n";
     } catch (\Exception $e) {
+        if (strpos($rotulo, '[sucesso]') === 0
+            || (strpos($rotulo, '[erro400]') === 0 && $e->getCode() !== 400)
+            || (strpos($rotulo, '[erro500]') === 0 && $e->getCode() !== 500)) { $falhas++; }
         echo $rotulo, ' => EXCECAO ', get_class($e), ': ', substr($e->getMessage(), 0, 160), "\n";
     } catch (\Throwable $e) {
+        $falhas++;
         echo $rotulo, ' => EXCECAO ', get_class($e), ': ', substr($e->getMessage(), 0, 160), "\n";
     }
 }
+$falhas = 0;
 foreach (array('sucesso', 'erro400', 'erro500', 'invalido') as $modo) {
     $config = cfg($porta, $modo);
     tenta("[$modo] gerarAccessToken", function () use ($config) { return (new Oauth2Api(new Client(['verify' => false]), $config))->gerarAccessToken(); });
@@ -68,3 +82,4 @@ foreach (array('sucesso', 'erro400', 'erro500', 'invalido') as $modo) {
         return (new QrCodesApi(new Client(['verify' => false]), $config))->criaBoletoBancarioId(corpo(), $config->getAccessToken(), $config->getChaveAplicacaoBB());
     });
 }
+exit($falhas === 0 ? 0 : 1);
