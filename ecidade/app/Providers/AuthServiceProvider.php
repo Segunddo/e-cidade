@@ -72,6 +72,10 @@ class AuthServiceProvider extends ServiceProvider
             Passport::enablePasswordGrant();
             $this->app['router']->aliasMiddleware('clientCredential', \Laravel\Passport\Http\Middleware\CheckToken::class);
             Passport::$clientUuids = false;
+            // O Passport 10 (7.4) cria a CryptKey sem conferir a permissao do arquivo; o 13 recusa
+            // oauth-*.key fora de 400/440/600/640/660 (o chmod -R 777 storage do ambiente.md deixa 777)
+            // e o login do 8.5 cai. Mesmo comportamento do 7.4; recomendado: chaves em 600 ou 660.
+            Passport::$validateKeyPermissions = false;
         }
 
         Passport::tokensExpireIn(Carbon::now()->addDay());
