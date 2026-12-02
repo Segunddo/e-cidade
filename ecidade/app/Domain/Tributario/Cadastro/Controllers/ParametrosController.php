@@ -33,14 +33,21 @@ class ParametrosController extends Controller
     public function salvar(Request $request)
     {
         try {
+            $configuracao = $request->input('configuracao');
+            $json = is_string($configuracao) ? stripslashes($configuracao) : '';
+            $itens = json_decode($json);
+            if (!is_array($itens)) {
+                throw new \InvalidArgumentException('Invalid cadastral configuration');
+            }
+
             $parametros = new ParametrosNumeroCadastral();
             $parametros->j180_instit           = $request->DB_instit;
             $parametros->j180_separadormascara = $request->separador == ""?null:$request->separador;
-            $parametros->j180_configuracao     = stripslashes($request->configuracao);
+            $parametros->j180_configuracao     = $json;
             $parametros->destroy($request->DB_instit);
             $status    = 200;
             $mensagem  = 'Configuração excluída';
-            if (count(json_decode(stripslashes($request->configuracao))) > 0) {
+            if ($itens !== []) {
                 $parametros->save();
                 $mensagem = 'Configuração salva';
             }
