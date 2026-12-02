@@ -44,8 +44,8 @@ from regressao.php.relatorios import CATALOGO as CATALOGO_RELATORIOS
 from regressao.php.relatorios import carrega_catalogo_relatorios, roda_relatorio
 from regressao.php.arvore import lista_arvore, roda_lint_arvore
 from regressao.php.sintaxe import roda_lint
-from regressao.php.telas import (Sessao, nova_sessao_paralela, lista_telas, obtem_sid, renova_sessao, roda_telas,
-                                 sessao_autenticada)
+from regressao.php.telas import (TELAS_PENDURAM, Sessao, nova_sessao_paralela, lista_telas, obtem_sid, renova_sessao,
+                                 roda_telas, sessao_autenticada)
 
 RAIZ = Path(__file__).resolve().parents[2]
 CONHECIDAS = Path(__file__).resolve().parents[1] / "conhecidas.tsv"
@@ -358,6 +358,22 @@ def _paralelo_telas(grupos: int) -> int:
     return max(1, min(n, grupos))
 
 
+def _separa_penduram(grupos: list) -> tuple[list, list[str]]:
+    """Tira de cada grupo as telas de TELAS_PENDURAM (regex do grupo ganha um lookahead negativo; cmp.py usa re.match).
+    Devolve (grupos sem elas, telas isoladas ordenadas). Grupo que ficar sem telas some da fase normal."""
+    fora = sorted({t for _p, _rx, ts in grupos for t in ts if t in TELAS_PENDURAM})
+    if not fora:
+        return list(grupos), []
+    excl = "(?!(?:" + "|".join(re.escape(t) for t in fora) + ")$)"
+    novos = []
+    for p, rx, ts in grupos:
+        resto = [t for t in ts if t not in TELAS_PENDURAM]
+        if not resto:
+            continue
+        novos.append((p, excl + "(?:" + rx + ")" if len(resto) != len(ts) else rx, resto))
+    return novos, fora
+
+
 def _sessao_morreu(casos: list[Caso]) -> bool:
     """O prefixo falhou por sessao (nao autenticada, expirou ao buscar corpo ou no meio da rodada)."""
     return any(c.veredito == Veredito.ERRO_AMBIENTE and c.detalhe.startswith("sessao") for c in casos)
@@ -429,14 +445,19 @@ def _passos(termina, meta, tempos, sessao, nomes, prefixos, grupos, erros_lista,
         return out, h, f, pico
 
     def _telas():
-        n = _paralelo_telas(len(grupos))
-        resultados: list = [None] * len(grupos)
+        grupos_ok, penduram = _separa_penduram(grupos)
+        if penduram:
+            meta["telas_isoladas"] = penduram
+        todos = grupos_ok  # a fase paralela/serial so ve os grupos sem as telas que penduram
+        n = _paralelo_telas(len(todos))
+        resultados: list = [None] * len(todos)
         if n <= 1:
-            for i, (p, rx, _ts) in enumerate(grupos):
+            for i, (p, rx, _ts) in enumerate(todos):
                 resultados[i] = _grupo(sessao, p, rx)
         else:
             meta["telas_paralelo"] = n
-            fila = sorted(range(len(grupos)), key=lambda i: -len(grupos[i][2]))  # maiores primeiro
+            grupos_p = todos
+            fila = sorted(range(len(grupos_p)), key=lambda i: -len(grupos_p[i][2]))  # maiores primeiro
             trava = threading.Lock()
 
             def worker(k):
@@ -452,16 +473,19 @@ def _passos(termina, meta, tempos, sessao, nomes, prefixos, grupos, erros_lista,
                         if not fila:
                             return
                         i = fila.pop(0)
-                    p, rx, _ts = grupos[i]
+                    p, rx, _ts = todos[i]
                     resultados[i] = _grupo(sess, p, rx)
 
             with ThreadPoolExecutor(max_workers=n) as pool:
                 list(pool.map(worker, range(n)))
             for i, r in enumerate(resultados):
                 if r is None:  # nenhum worker pegou (todos sem sessao): o grupo vira ERRO_AMBIENTE, nunca some
-                    p = grupos[i][0]
+                    p = todos[i][0]
                     resultados[i] = ([Caso(f"tela-run:{p}:telas", rotulo, Veredito.ERRO_AMBIENTE,
                                            "worker paralelo sem sessao")], {}, {}, 0)
+        if penduram:  # por ultimo e sozinhas, na sessao principal: o que prender nao contamina nenhuma outra tela
+            rx_p = "^(?:" + "|".join(re.escape(t) for t in penduram) + ")$"
+            resultados.append(_grupo(sessao, "isoladas", rx_p))
         saida: list[Caso] = []
         for cs, h, f, pico in resultados:
             meta["pico_corpos_em_memoria"] = max(meta["pico_corpos_em_memoria"], pico)

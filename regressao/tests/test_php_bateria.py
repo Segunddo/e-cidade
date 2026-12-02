@@ -455,3 +455,25 @@ def test_defeito_na_arvore_aparece_como_diverge_e_nao_some(amb, monkeypatch, tmp
                         lambda arqs: [Caso(a, "php-sintaxe", V.DIVERGE, "php8.5: Parse error") for a in arqs])
     bateria.roda_bateria_php(tmp_path)
     assert ids(tmp_path)["sintaxe:ext/B.php"] == "DIVERGE"
+
+
+def test_separa_penduram_tira_a_tela_do_grupo_e_o_regex_nao_a_casa_mais():
+    penduro = "edu4_importarcodigoinep002.php"
+    grupos = [("edu", "^edu", ["edu4_a001.php", penduro]), ("pes", "^pes", ["pes2_a001.php"])]
+    novos, fora = bateria._separa_penduram(grupos)
+    assert fora == [penduro]
+    assert [(p, ts) for p, _rx, ts in novos] == [("edu", ["edu4_a001.php"]), ("pes", ["pes2_a001.php"])]
+    rx_edu = novos[0][1]
+    assert re.match(rx_edu, "edu4_a001.php", re.I) and not re.match(rx_edu, penduro, re.I)
+    assert novos[1][1] == "^pes"  # grupo sem penduro fica intacto
+
+
+def test_grupo_so_de_penduros_some_da_fase_normal():
+    novos, fora = bateria._separa_penduram([("rec", "^rec2_espelhoponto002", ["rec2_espelhoponto002.php"])])
+    assert novos == [] and fora == ["rec2_espelhoponto002.php"]
+
+
+def test_sem_penduros_os_grupos_nao_mudam():
+    grupos = [("pes", "^pes", ["pes2_a001.php"])]
+    novos, fora = bateria._separa_penduram(grupos)
+    assert novos == grupos and fora == []
