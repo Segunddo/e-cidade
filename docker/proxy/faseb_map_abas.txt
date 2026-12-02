@@ -12169,3 +12169,12 @@ vei4_autorizacaocirculacaoveiculo.rpc.php
 vei4_emiteautorizacaocirculacaoveiculo.php
 vei4_manutencaomedida.rpc.php
 vei4_manutencaoordemservico002.php
+edu4_atualizacadastrocenso002.php
+edu4_atualizacadastrocenso_2009_002.php
+edu4_exportarsituacaoaluno002.php
+edu4_importacaoatualizacaoaluno002.php
+edu4_importarcodigoinep002.php
+edu4_importarcodigoinep_2009_002.php
+edu4_importarmatriculainep002.php
+edu4_verifexportcenso002.php
+rec2_espelhoponto002.php

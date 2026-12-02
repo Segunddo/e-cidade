@@ -196,14 +196,21 @@ get_element = document.all ?
 
 var TREE_ITEMS = [
                    <?php
-                   $ponteiro = fopen($arquivogerado,"r");
+                   try {
+                       $ponteiro = fopen(PHP_VERSION_ID >= 80000 ? ($arquivogerado ?? '') : $arquivogerado,"r");
+                   } catch (ValueError | TypeError $e) {
+                       if (PHP_VERSION_ID < 80000) {
+                           throw $e;
+                       }
+                       $ponteiro = false;
+                   }
                    $soma_turman = 0;
                    $soma_turmaac = 0;
                    $soma_turmaaee = 0;
                    $soma_docente = 0;
                    $soma_aluno = 0;
-                   while (!feof($ponteiro)){
-                    $linha = " ".fgets($ponteiro);
+                   while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)){
+                    $linha = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro));
                     $explode_linha = explode("|",$linha);
                     if($explode_linha[0]=="00"){
                      $nomeescola = trim($linha[5]);
@@ -235,8 +242,8 @@ var TREE_ITEMS = [
                        ['Turmas Regular / Especial / EJA: <b>Turmas Regular / Especial / EJA (<?=$soma_turman?>)</b>', 'edu4_verifexportcenso003.php?registro=null',
                         <?php
                         $ponteiro = fopen($arquivogerado,"r");
-                        while (!feof($ponteiro)){
-                         $linha = " ".fgets($ponteiro);
+                        while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)){
+                         $linha = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro));
                          $explode_linha = explode("|",$linha);
                          if($explode_linha[0]=="20" && trim($explode_linha[9])<4){
                           $codigoturma = trim($explode_linha[3]);
@@ -246,8 +253,8 @@ var TREE_ITEMS = [
                           $qtd_vinculo = 0;
                           $qtd_docente = 0;
                           $ponteiro3 = fopen($arquivogerado,"r");
-                          while (!feof($ponteiro3)){
-                           $linha = " ".fgets($ponteiro3);
+                          while ((PHP_VERSION_ID >= 80000 && $ponteiro3 === false) || !feof($ponteiro3)){
+                           $linha = " ".(PHP_VERSION_ID >= 80000 && $ponteiro3 === false ? null : fgets($ponteiro3));
                            $explode_linha = explode("|",$linha);
                            if($explode_linha[0]=="80" && trim($explode_linha[3])==$codigoturma){
                             $qtd_vinculo++;
@@ -273,8 +280,8 @@ var TREE_ITEMS = [
                        ['Turmas Atividade Complementar: <b>Turmas Atividade Complementar (<?=$soma_turmaac?>)</b>', 'edu4_verifexportcenso003.php?registro=null',
                         <?php
                         $ponteiro = fopen($arquivogerado,"r");
-                        while (!feof($ponteiro)){
-                         $linha = " ".fgets($ponteiro);
+                        while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)){
+                         $linha = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro));
                          $explode_linha = explode("|",$linha);
                          if($linha[0]=="20" && trim($explode_linha[9])==4){
                           $codigoturma = trim($explode_linha[3]);
@@ -284,8 +291,8 @@ var TREE_ITEMS = [
                           $qtd_vinculo = 0;
                           $qtd_docente = 0;
                           $ponteiro3 = fopen($arquivogerado,"r");
-                          while (!feof($ponteiro3)){
-                           $linha = " ".fgets($ponteiro3);
+                          while ((PHP_VERSION_ID >= 80000 && $ponteiro3 === false) || !feof($ponteiro3)){
+                           $linha = " ".(PHP_VERSION_ID >= 80000 && $ponteiro3 === false ? null : fgets($ponteiro3));
                            $explode_linha = explode("|",$linha);
                            if($explode_linha[0]=="80" && trim($explode_linha[3])==$codigoturma){
                             $qtd_vinculo++;
@@ -312,8 +319,8 @@ var TREE_ITEMS = [
                        ['Turmas AEE: <b>Turmas AEE (<?=$soma_turmaaee?>)</b>', 'edu4_verifexportcenso003.php?registro=null',
                         <?php
                         $ponteiro = fopen($arquivogerado,"r");
-                        while (!feof($ponteiro)){
-                         $linha = " ".fgets($ponteiro);
+                        while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)){
+                         $linha = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro));
                          $explode_linha = explode("|",$linha);
                          if($explode_linha[0]=="20" && trim($explode_linha[9])==5){
                           $codigoturma = trim($explode_linha[3]);
@@ -323,8 +330,8 @@ var TREE_ITEMS = [
                           $qtd_vinculo = 0;
                           $qtd_docente = 0;
                           $ponteiro3 = fopen($arquivogerado,"r");
-                          while (!feof($ponteiro3)){
-                           $linha = " ".fgets($ponteiro3);
+                          while ((PHP_VERSION_ID >= 80000 && $ponteiro3 === false) || !feof($ponteiro3)){
+                           $linha = " ".(PHP_VERSION_ID >= 80000 && $ponteiro3 === false ? null : fgets($ponteiro3));
                            $explode_linha = explode("|",$linha);
                            if($explode_linha[0]=="80" && trim($explode_linha[3])==$codigoturma){
                             $qtd_vinculo++;
@@ -348,8 +355,8 @@ var TREE_ITEMS = [
                      ['Docentes: <b>Docentes (<?=$soma_docente?>)</b>', 'edu4_verifexportcenso003.php?registro=null',
                        <?php
                        $ponteiro = fopen($arquivogerado,"r");
-                       while (!feof($ponteiro)){
-                        $linha = " ".fgets($ponteiro);
+                       while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)){
+                        $linha = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro));
                         $explode_linha = explode("|",$linha);
                         if($explode_linha[0]=="30"){
                          $codigodocente = trim($explode_linha[3]);
@@ -357,8 +364,8 @@ var TREE_ITEMS = [
                          $nometurma = trim($explode_linha[5]);
                          $qtd_docente = 0;
                          $ponteiro3 = fopen($arquivogerado,"r");
-                         while (!feof($ponteiro3)){
-                          $linha = " ".fgets($ponteiro3);
+                         while ((PHP_VERSION_ID >= 80000 && $ponteiro3 === false) || !feof($ponteiro3)){
+                          $linha = " ".(PHP_VERSION_ID >= 80000 && $ponteiro3 === false ? null : fgets($ponteiro3));
                           $explode_linha = explode("|",$linha);
                           if($explode_linha[0]=="51" && trim($explode_linha[3])==$codigodocente){
                            $qtd_docente++;
@@ -381,16 +388,16 @@ var TREE_ITEMS = [
                      ['Alunos: <b>Alunos (<?=$soma_aluno?>)</b>', 'edu4_verifexportcenso003.php?registro=null',
                        <?php
                        $ponteiro = fopen($arquivogerado,"r");
-                       while (!feof($ponteiro)){
-                        $linha = " ".fgets($ponteiro);
+                       while ((PHP_VERSION_ID >= 80000 && $ponteiro === false) || !feof($ponteiro)){
+                        $linha = " ".(PHP_VERSION_ID >= 80000 && $ponteiro === false ? null : fgets($ponteiro));
                         $explode_linha = explode("|",$linha);
                         if($explode_linha[0]=="60"){
                          $codigoaluno = trim($explode_linha[3]);
                          $nomealuno = trim($explode_linha[4]);
                          $qtd_vinculo = 0;
                          $ponteiro3 = fopen($arquivogerado,"r");
-                         while (!feof($ponteiro3)){
-                          $linha = " ".fgets($ponteiro3);
+                         while ((PHP_VERSION_ID >= 80000 && $ponteiro3 === false) || !feof($ponteiro3)){
+                          $linha = " ".(PHP_VERSION_ID >= 80000 && $ponteiro3 === false ? null : fgets($ponteiro3));
                           $explode_linha = explode("|",$linha);
                           if($explode_linha[0]=="80" && trim($explode_linha[3])==$codigoaluno){
                            $qtd_vinculo++;
