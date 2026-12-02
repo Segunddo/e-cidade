@@ -3,7 +3,7 @@
 namespace App\Traits;
 
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Pagination\LengthAwarePaginator;
+use App\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
 
 trait Pagination

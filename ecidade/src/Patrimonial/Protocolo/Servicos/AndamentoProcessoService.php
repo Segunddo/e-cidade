@@ -25,7 +25,7 @@ use App\Domain\Configuracao\Helpers\StorageHelper;
 use ECidade\Patrimonial\Protocolo\Repositorio\AndamentoProcessoInternoRepository;
 use Exception;
 use App\Domain\Patrimonial\Protocolo\Model\Processo\ProcessoDocumento as DocumentoProcesso;
-use Illuminate\Pagination\LengthAwarePaginator;
+use App\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use ProcessoDocumento;
