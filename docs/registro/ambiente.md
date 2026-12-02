@@ -228,7 +228,7 @@ recriá-la a cada chamada.
 
 ```bash
 # ambiente de referência (PHP 5.6) + volume de sessão compartilhada
-docker volume create ecidade_sessions
+docker volume create ecidade_sessions && docker volume create ecidade_tmp   # os dois sao external no docker-compose.php85.yml
 docker compose -f docker-compose.yml -f docker-compose.sessions.yml up -d   # :8080
 
 # permissões exigidas por Laravel e pelo logger (senão /v4/oauth/token dá 500)

@@ -28,6 +28,15 @@ services:
       DB_DATABASE: ecidade
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
+      # O 8.5 monta o mesmo ./ecidade do 7.4. Sem nomes proprios, os dois Laravel dividem
+      # bootstrap/cache/packages.php e services.php: se o 8.5 gera primeiro, o Laravel 8 do 7.4
+      # cai com "Class 'Termwind\Laravel\TermwindServiceProvider' not found"; se o 7.4 gera
+      # primeiro, o Laravel 13 roda com o manifesto do Laravel 8 (122 servicos adiados a menos).
+      APP_PACKAGES_CACHE: bootstrap/cache/php85-packages.php
+      APP_SERVICES_CACHE: bootstrap/cache/php85-services.php
+      APP_CONFIG_CACHE: bootstrap/cache/php85-config.php
+      APP_ROUTES_CACHE: bootstrap/cache/php85-routes.php
+      APP_EVENTS_CACHE: bootstrap/cache/php85-events.php
     volumes:
       - ./ecidade:/var/www/html/
       # Mantem os pacotes do PHP 8.5 separados do vendor/ em ecidade/, usado pelo 7.4.
