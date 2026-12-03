@@ -63,6 +63,16 @@ Regra de leitura de tudo abaixo: **"igual" quer dizer igual ao 7.4 nos casos exe
 6. **Bug que já existia no 7.4 não é regressão.** A regra do projeto é reproduzir o 7.4, inclusive o erro; o teste precisa distinguir "piorou" de "sempre foi assim".
 7. **Automação é parte do resultado.** Paralelizar telas e `php -l` reduziu a rodada de 4h55 para ~2h, e isso permitiu repetir a medição a cada merge.
 
+### Slide extra: O que fizemos além dos testes
+
+1. **Correção automatizada do código (PHP8-31):** `parse_str` de 1 argumento trocado por 2 argumentos + `extract` em cerca de **7,5 mil arquivos**, em lotes por área (Financeiro 1.203; Tributário e Patrimonial 1.283; janelas `func_` 2.913; Saúde 798; Pessoal 391; Educação 384; núcleo 27 e demais 531), mais guardas `pg_*` que devolvem `null` como o 7.4. Regra do projeto: atualizar sem mudar comportamento.
+2. **Servidor MCP para a equipe (`.mcp/`):** valida arquivo PHP (`php -l`, PHPStan, Pint, PHPCS nos contêineres 7.4 e 8.5), analisa o `composer.json` contra o PHP 8.5, tem catálogo de padrões legados (PHP 7.4→8.5, Laravel 8→12), coordena o trabalho (reivindicar, liberar, quadro, próximo trabalho) e roda e lê a regressão. 311 testes, com allowlist de `docker exec`, caminhos confinados e segredos negados.
+3. **Rastreador de fluxo de dados:** método de diagnóstico que diz em que linha o dado se separou entre 7.4 e 8.5 (182 telas analisadas, 163 com a mesma linha causal).
+4. **Guarda automática no PR (CI):** workflow que barra novo ponto de comparação frouxa (`==`) e ponto novo de erro conhecido; já aceita 12 pontos antigos.
+5. **Laboratório isolado:** ambiente Docker com 5 contêineres, proxy nginx com mapa de 16,3 mil telas migradas, laboratório Laravel e trava que só deixa apagar banco de contêiner do projeto.
+6. **Documentação e triagem:** guia de uso, passo a passo e tutorial para quem não participou, método de rastreio diferencial, decisões de migração, triagem das divergências, listas de pendências por frente e textos para as equipes PHP e Laravel.
+7. **Integração com o grupo:** a suíte entrou na base por PRs (#77, #115, #118) e verificamos com medição os PRs dos colegas (#97, #109 a #113, #117), levando evidências em vez de opinião.
+
 ---
 
 ## 1. Visão geral: o que a regressão é e o que ela prova
