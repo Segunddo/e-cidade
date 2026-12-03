@@ -58,6 +58,9 @@ NORM_FIXAS = [
     # requisicoes cairem em segundos diferentes. Passou a aparecer depois que
     # tmp/ virou gravavel e os relatorios comecaram a ser gerados de fato.
     (re.compile(rb'/(CreationDate|ModDate) ?\(D:[0-9]{14}[^)]*\)'), b'/DateX'),
+    # Id aleatorio do dump do Symfony VarDumper (sf-dump-<numero>): muda a cada chamada, ate entre duas chamadas ao proprio 7.4
+    # (lic1_trocpcorcamtroca001: 182 bytes diferentes 7.4 x 7.4; 0 depois de mascarar, tambem 7.4 x 8.5).
+    (re.compile(rb'sf-dump-[0-9]+'), b'sf-dump-X'),
     # PHP 8: "failed to open stream" -> "Failed to open stream" (mesmo warning nos dois runtimes)
     (re.compile(rb'[Ff]ailed to open stream'), b'failed to open stream'),
 ]
