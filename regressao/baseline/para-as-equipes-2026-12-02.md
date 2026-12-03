@@ -9,7 +9,7 @@ Base `e4ff39b7d` (#114). Medido na rodada completa de 19:04 e nos laboratorios d
 
 1. **10 telas que penduram no 7.4 quando nao recebem arquivo.** `con4_gerenciadortarefas002`, `edu4_verifexportcenso002` e `rec2_espelhoponto002` nao respondem em lado nenhum; as outras 7
    do Censo (`edu4_atualizacadastrocenso002` e `_2009_002`, `edu4_exportarsituacaoaluno002`, `edu4_importacaoatualizacaoaluno002`, `edu4_importarcodigoinep002` e `_2009_002`,
-   `edu4_importarmatriculainep002`) pendurar no 7.4 e terminam em 500 por memoria esgotada no 8.5 (laco em `fpdf151/fpdf.php:2099`). **Com arquivo valido o #97 se confirma**: 14 chamadas das telas do Censo
+   `edu4_importarmatriculainep002`) penduram no 7.4 e terminam em 500 por memoria esgotada no 8.5 (laco em `fpdf151/fpdf.php:2099`). **Com arquivo valido o #97 se confirma**: 14 chamadas das telas do Censo
    deram a mesma resposta nos dois lados. Decisao: manter "pendura sem entrada" ou corrigir o laco.
 2. **6 DIVERGE de codigo ou ambiente:** `con4_dbProcesso.RPC` (200 no 7.4 e 500 no 8.5), `orc2_receitasDespesasPrevidenciariasServidores002` (23.769 B x 23.770 B), `pes2_osocontramatricial002`
    (4.196 B x 4.151 B), `lic1_trocpcorcamtroca001` (mesmo tamanho, hash diferente), `soc2_declaracaoinss002` (ambiente: faltam `file` no 7.4 e `soffice` no 8.5) e `con3_usuonline002` (instavel; IDENTICO isolada).
