@@ -4,9 +4,8 @@ Reproduz `docs/registro/login-direto-php85-fluxo.sh` (PR #57): login.php, carreg
 Bearer invalido, PUT /v4/logout e o Bearer depois do logout. Usa o usuario dbseller/dbseller do baseline. O login grava o token em
 `oauth_access_tokens` e o logout o revoga: e o mesmo que a sessao do harness ja faz.
 
-Integracao: pula se os dois runtimes nao respondem. O teste de igualdade esta como `xfail(strict=True)` ENQUANTO o 8.5 do laboratorio montar o
-`vendor/` do 7.4 (lcobucci/jwt 3.4 nao reconhece o `OpenSSLAsymmetricKey` do PHP 8: 500 no POST /v4/login). Quando o 8.5 passar, o teste
-vira XPASS e FALHA de proposito: remova o marcador e feche a issue #56.
+Integracao: pula se os dois runtimes nao respondem. Era `xfail(strict=True)` pela issue #56 (lcobucci/jwt 3.4 no 8.5: 500 no
+POST /v4/login); com o jwt 4 do 7.4 e com o Laravel 13 do 8.5 os 7 passos sao iguais ao 7.4 e o marcador saiu.
 """
 import http.cookiejar
 import json
@@ -98,6 +97,5 @@ def test_o_login_direto_no_74_emite_o_token_e_o_logout_o_revoga(fluxo_74):
     assert f["Bearer invalido"][0] != 200
 
 
-@pytest.mark.xfail(strict=True, reason="#56: o 8.5 do laboratorio monta o vendor/ do 7.4 (lcobucci/jwt 3.4): POST /v4/login da 500")
 def test_o_login_direto_no_85_e_igual_ao_74(fluxo_74):
     assert _fluxo(ALVOS.php_novo) == fluxo_74
