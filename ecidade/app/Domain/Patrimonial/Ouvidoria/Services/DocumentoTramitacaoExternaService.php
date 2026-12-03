@@ -3,7 +3,7 @@
 namespace App\Domain\Patrimonial\Ouvidoria\Services;
 
 use App\Domain\Patrimonial\Protocolo\Model\Cgm;
-use Illuminate\Pagination\LengthAwarePaginator;
+use App\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 
 class DocumentoTramitacaoExternaService

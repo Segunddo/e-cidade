@@ -23,6 +23,15 @@ PULAR = {"iss4_siss002.php"}
 # Telas que DESTROEM a sessao autenticada (session_destroy): dispara-las mata tudo o que vem depois. Achadas na
 # rodada antes; espelha PULAR_SESSAO do cmp.py.
 PULAR_SESSAO = {"edu4_informacoesdump.php", "cad4_geracarneiptutxt_cli.php"}
+# Telas que penduram nos DOIS lados (timeout em 7.4 e 8.5; laco sem fim). O processo preso continua ocupando o Apache e o banco
+# e faz as telas vizinhas darem timeout (rodada de 02/12: 11 ERRO_AMBIENTE falsos, IDENTICO quando retestadas isoladas).
+# A bateria roda estas por ultimo, sozinhas, depois de todas as outras. Saiu da lista (IDENTICO isolada na rodada de 02/12 19:04):
+# edu4_verifexportcenso003 (corrigida pelo #114) e mer3_mer_nutriitem002.
+TELAS_PENDURAM = frozenset({
+    "con4_gerenciadortarefas002.php", "edu4_atualizacadastrocenso002.php", "edu4_atualizacadastrocenso_2009_002.php",
+    "edu4_exportarsituacaoaluno002.php", "edu4_importacaoatualizacaoaluno002.php", "edu4_importarcodigoinep002.php",
+    "edu4_importarcodigoinep_2009_002.php", "edu4_importarmatriculainep002.php", "edu4_verifexportcenso002.php",
+    "rec2_espelhoponto002.php"})
 TIMEOUT_SID = 30
 TIMEOUT_CMP = 6 * 3600
 

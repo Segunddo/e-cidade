@@ -125,3 +125,64 @@ O comportamento observável no PHP 7.4 com Laravel 8 é a referência. Para cada
 Os 461 diffs são o ponto de partida da triagem. Diferenças de porta local, capitalização de charset e redação interna devem ser avaliadas conforme o que os consumidores observam. Os 96 casos com 5xx nos dois runtimes e o erro de ambiente continuam sem comprovação de paridade funcional.
 
 Os PRs #87 e #89 estão abertos. Para seguir diretamente com Laravel 13, a proposta é manter uma única implementação do verificador de segredo no #89 e alinhar a montagem do vendor com o `composer-85.lock`. Se o #87 for integrado primeiro como etapa com Laravel 8 e JWT 4, atualizar o #89 sobre essa base e reaproveitar o verificador já integrado. Em ambos os caminhos, o esquema de clientes e a migração dos segredos ficam para uma mudança coordenada com o desligamento do Passport 10.
+
+### Tipos JSON em Instituição e Tesouraria
+
+Na referência, `tx_banc`, `saldoImplantacao` e `valorAtual` são enviados como texto. No alvo anterior ao ajuste, o mesmo dump produzia números JSON. A conversão acontece na serialização do modelo de instituição e no recurso de contas da Tesouraria. Valores ausentes continuam ausentes e valores nulos continuam nulos.
+
+Foram comparadas três instâncias locais com o dump oficial: PHP 7.4.33/Laravel 8.73.2, PHP 8.5.13/Laravel 13.43.0 antes do ajuste e o mesmo alvo com os dois arquivos candidatos montados. As quatro consultas autenticadas retornaram HTTP 200.
+
+| Rota GET em `/v4/api/` | Campos que voltaram a coincidir com a referência |
+| --- | --- |
+| `configuracao/instituicao` | 2 valores de `tx_banc` |
+| `configuracao/instituicao/search` | 2 valores de `tx_banc` |
+| `configuracao/instituicao/usuarioLogado` | 2 valores de `tx_banc` |
+| `financeiro/tesouraria/contas` | 12 valores de `saldoImplantacao` e `valorAtual` |
+
+A comparação dirigida cobre os tipos e valores desses campos nas respostas testadas. Em uma verificação isolada da serialização, zero e um decimal negativo saíram como texto, e nulos continuaram nulos. Os atributos internos dos modelos conservaram seus valores e tipos.
+
+#### Bateria completa do PR #109
+
+A rodada comparou o checkout `af1ed7a0f` em PHP 8.5.13/Laravel 13.43.0 com a baseline do PHP 7.4/Laravel 8, usando o dump oficial e a suíte de `regressao-php74` no commit `5d3fec23b`. O vendor veio do lock do PR e foi instalado no laboratório com `--ignore-platform-req=php+`.
+
+| Casos | IDENTICO | DIVERGE | INCONCLUSIVO | ERRO_AMBIENTE |
+| ---: | ---: | ---: | ---: | ---: |
+| 992 | 702 | 189 | 100 | 1 |
+
+As quatro rotas da tabela acima, que divergiam na rodada anterior do #89, ficaram `IDENTICO`. A captura de marcadores do PostgreSQL não apresentou os erros da rodada anterior. O erro de ambiente foi um timeout em `GET /v4/api/tributario/cadastro/cidades`. No reteste isolado com limite de 60 segundos, o 7.4 respondeu HTTP 200 e o 8.5 voltou a exceder o limite. A configuração cadastral e o POST de histórico da dívida continuam divergentes.
+
+Em teste HTTP separado, o grant `client_credentials` emitiu Bearer com HTTP 200 nos dois runtimes. O token de integração foi aceito na consulta protegida de CID do Ambulatorial nos dois ambientes.
+
+### Prova HTTP dos grants e erros OAuth
+
+Com PHP 7.4/Laravel 8 e PHP 8.5/Laravel 13 ligados ao banco descartável restaurado do dump oficial, execute na raiz do repositório:
+
+```bash
+regressao/.venv/bin/python ferramentas/laravel-compatibilidade/prova-tokens-cruzados.py \
+  --ref http://localhost:8074 --alvo http://localhost:8187 \
+  --saida /tmp/ecidade-oauth-paridade.json --confirmo-banco-descartavel
+```
+
+A prova compara acesso e revogação de tokens de usuário nos dois sentidos. Também emite Bearer pelo grant `client_credentials` e confirma HTTP 200 na consulta protegida de CID do Ambulatorial nos dois runtimes. Os quatro cenários de erro comparam status, JSON e cabeçalhos de CORS, cache e autenticação. O relatório guarda os resultados e os erros esperados, sem os tokens ou segredos utilizados no teste.
+
+### Paridade das respostas do Laravel 13 com o Laravel 8 (PHP8-112 e PHP8-113)
+
+Medido no laboratório `e74` com o dump oficial (sha256 `97251574…0fad`): bateria Laravel de 992 casos contra a gravação de referência do 7.4. Base `e4ff39b7d` mais os PRs #109 a #113 e #115.
+
+| Alvo | IDENTICO | DIVERGE | INCONCLUSIVO |
+| --- | ---: | ---: | ---: |
+| 8.5, só os PRs | 705 | 185 | 102 |
+| 8.5, com PHP8-112 e PHP8-113 | 716 | 149 | 127 |
+| 7.4, com PHP8-112 e PHP8-113 (contra a própria gravação) | 719 | 1 | 272 |
+
+O único DIVERGE do 7.4 é o POST de histórico da dívida sem a lista: o #113 trocou a mensagem nos dois runtimes, e a gravação é anterior a ele. Os INCONCLUSIVO que sobem no 8.5 são casos que passaram a responder igual ao 7.4 com HTTP 500. A bateria não aprova 5xx nos dois lados.
+
+O que foi igualado:
+
+- **Rotas OAuth do navegador (PHP8-112).** O Passport 13 só registra tokens, clients, scopes e personal-access-tokens com `Passport::$registersJsonApiRoutes`. O `GET /authorize` precisa do `authorizationView` e voltou com `web,auth`. As 14 rotas respondem como no 7.4: 500 `Unauthenticated.`, com o mesmo `Cache-Control`.
+- **Paginação.** O Laravel 11+ acrescenta `page` a cada item de `links`. `App\Pagination\LengthAwarePaginator` tira a chave; ele está ligado no container e nos 4 `new LengthAwarePaginator`. Resolveu 8 rotas.
+- **Validação.** A mensagem da `ValidationException` volta a ser sempre `The given data was invalid.`, também nas rotas fora de `v4/api/*` e nos controllers que devolvem `getMessage()`. Resolveu 3 rotas, inclusive o texto com acento duplicado do EFD-Reinf.
+- **Floats.** No PHP 8.4+, o `pdo_pgsql` traz `float4`/`float8` como `float`; no 7.4 vinham como texto. São 1.331 colunas em 583 tabelas. `App\Database\PostgresConnection` devolve o texto do Postgres. Em 6.031 valores conferidos contra o 7.4, a saída é igual até ~1e19; acima disso o Postgres às vezes usa 17 dígitos. Cobre o `tx_banc` do e-Social, que o #109 não alcançava.
+- **Mensagem de SQL.** O `QueryException` volta ao formato `(SQL: ...)`, sem `Connection/Host/Port/Database`. Resolveu 16 rotas.
+
+O que continua diferente no 8.5: 147 casos só de texto. São 108 mensagens de erro do PHP 8 (`Undefined index` → `Undefined array key` e similares), 31 do Guzzle, 5 de aspas no `Class not found` e 3 da saída do console. Em todos, o status é o mesmo e os dois lados falham com a entrada vazia da sonda. Exigir texto igual nesses casos é decisão da equipe. Sobra também um caso de acentuação na mensagem de erro do `pg_query` em `siconfi-recursos-2022`, ainda sem correção.

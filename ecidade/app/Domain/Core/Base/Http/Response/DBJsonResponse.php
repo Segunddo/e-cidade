@@ -30,7 +30,7 @@ class DBJsonResponse extends JsonResponse
     ) {
         if ($encode) {
             if ($encodeMessage) {
-                $message = utf8_encode($message);
+                $message = mb_convert_encoding($message, 'UTF-8', 'ISO-8859-1');
             }
             $data = self::convertFromLatin1ToUTF8Recursively($data);
         }
@@ -83,10 +83,8 @@ class DBJsonResponse extends JsonResponse
             }
 
             return $data;
-        } else {
-            if (!mb_detect_encoding($data, 'utf-8', true)) {
-                return utf8_encode($data);
-            }
+        } elseif (is_string($data) && !mb_check_encoding($data, 'UTF-8')) {
+            return mb_convert_encoding($data, 'UTF-8', 'ISO-8859-1');
         }
 
         return $data;

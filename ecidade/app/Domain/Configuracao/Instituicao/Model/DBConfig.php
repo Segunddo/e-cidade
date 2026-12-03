@@ -71,6 +71,17 @@ class DBConfig extends Model
     protected $primaryKey = 'codigo';
     public $timestamps = false;
 
+    public function attributesToArray()
+    {
+        $attributes = parent::attributesToArray();
+
+        if (isset($attributes['tx_banc'])) {
+            $attributes['tx_banc'] = (string) $attributes['tx_banc'];
+        }
+
+        return $attributes;
+    }
+
     public function scopeIsPrefeitura(Builder $query)
     {
         return $query->where("prefeitura", true);

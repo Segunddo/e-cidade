@@ -8,8 +8,11 @@ parser.add_argument('--alvo',default='http://localhost:8187')
 parser.add_argument('--saida',required=True,type=Path)
 parser.add_argument('--confirmo-banco-descartavel',action='store_true')
 args=parser.parse_args()
-if not args.confirmo_banco_descartavel:parser.error('Confirme o laboratorio descartavel. A prova emite tokens e faz logout/revogacao dos tokens que ela propria criou.')
+if not args.confirmo_banco_descartavel:parser.error('Confirme o laboratorio descartavel. A prova emite tokens de teste e revoga os tokens de usuario por logout.')
 urls={'74':args.ref.rstrip('/'),'13':args.alvo.rstrip('/')};origin='https://origem.exemplo';out={}
+client_route = '/v4/api/saude/ambulatorial/cid?descricao=A00'
+oauth_headers = ('Access-Control-Allow-Origin', 'Vary', 'Access-Control-Allow-Credentials',
+                 'Cache-Control', 'Pragma', 'WWW-Authenticate')
 def summary(r):
  try:j=r.json()
  except ValueError:j={}
@@ -27,7 +30,7 @@ for emitter,token in tokens.items():
  for validator,url in urls.items():
   headers={'Authorization':'Bearer '+token,'Origin':origin}
   good=summary(requests.get(url+'/v4/api/financeiro/contabilidade/sistemas',headers=headers,timeout=30))
-  client=summary(requests.get(url+'/v4/api/tributario/cadastro/cidades',headers=headers,timeout=30))
+  client=summary(requests.get(url+client_route,headers=headers,timeout=30))
   assert good['status']==200 and client['status']==200,(emitter,validator,good,client)
   out[emitter][validator]={'protegida':good,'clientCredential':client}
  # Actual HTTP logout, then reject the revoked token on BOTH validators.
@@ -38,22 +41,47 @@ for emitter,token in tokens.items():
   revoked=summary(requests.get(url+'/v4/api/financeiro/contabilidade/sistemas',headers={'Authorization':'Bearer '+token},timeout=30))
   out[emitter][validator]['revogado']=revoked
   assert revoked['status']==500 and revoked['erro'] is True and revoked['json'],(emitter,validator,revoked)
-  revoked_client=summary(requests.get(url+'/v4/api/tributario/cadastro/cidades',headers={'Authorization':'Bearer '+token},timeout=30))
+  revoked_client=summary(requests.get(url+client_route,headers={'Authorization':'Bearer '+token},timeout=30))
   out[emitter][validator]['clientCredential_revogado']=revoked_client
   assert revoked_client['status']==500 and revoked_client['erro'] is True and revoked_client['json'],(emitter,validator,revoked_client)
 for emitter in tokens:
  assert out[emitter]['74']['revogado']==out[emitter]['13']['revogado'],'Resposta de revogacao diverge entre runtimes.'
  assert out[emitter]['74']['clientCredential_revogado']==out[emitter]['13']['clientCredential_revogado'],'Resposta clientCredential revogado diverge entre runtimes.'
-# Direct token errors: compare exact status/body and CORS; never persist tokens, secrets, cookies or credentials.
-errors={};base={'grant_type':'password','client_id':'9999999','client_secret':_segredo_cliente(),'username':'dbseller','password':'dbseller'}
-for runtime,url in urls.items():
- rows={}
- for name,changes in [('cliente',{'client_secret':'valor-sintetico-incorreto'}),('senha',{'password':'valor-sintetico-incorreto'}),('usuario',{'username':'usuario-sintetico-inexistente'}),('grant',{'grant_type':''})]:
-  r=requests.post(url+'/v4/oauth/token',data=dict(base,**changes),headers={'Origin':origin},timeout=30)
-  rows[name]={'status':r.status_code,'body':r.json(),'cors':r.headers.get('Access-Control-Allow-Origin'),'vary':r.headers.get('Vary'),'credentials':r.headers.get('Access-Control-Allow-Credentials')}
- errors[runtime]=rows
-assert errors['74']==errors['13'],'Status, corpo ou CORS divergente; conferir resultado local sem publicar segredos.'
-out['erros_oauth']=errors
+# Confirm authorization with a token issued without a user, through the client credentials grant.
+client = {'client_id': '9999999', 'client_secret': _segredo_cliente()}
+out['client_credentials'] = {}
+for runtime, url in urls.items():
+    issued = requests.post(url + '/v4/oauth/token', data={**client, 'grant_type': 'client_credentials'},
+                           headers={'Accept': 'application/json', 'Origin': origin}, timeout=30)
+    assert issued.status_code == 200, (runtime, issued.status_code)
+    payload = issued.json()
+    assert payload.get('token_type') == 'Bearer' and payload.get('access_token'), runtime
+    authorized = requests.get(url + client_route, headers={'Authorization': 'Bearer ' + payload['access_token'],
+                                                           'Accept': 'application/json'}, timeout=30)
+    assert authorized.status_code == 200, (runtime, authorized.status_code)
+    out['client_credentials'][runtime] = {'emissao': issued.status_code, 'consulta': authorized.status_code}
+
+# Save only the expected error body and selected headers. A surprise token must never reach the report.
+base = {**client, 'username': 'dbseller', 'password': 'dbseller'}
+expected = {
+    'cliente': ({'grant_type': 'password', 'client_secret': 'valor-sintetico-incorreto'}, 'Client authentication failed'),
+    'usuario': ({'grant_type': 'password', 'username': 'usuario-sintetico-inexistente'}, 'The user credentials were incorrect.'),
+    'sem_grant': ({}, 'The authorization grant type is not supported by the authorization server.'),
+    'grant_invalido': ({'grant_type': 'grant-nao-suportado'}, 'The authorization grant type is not supported by the authorization server.'),
+}
+errors = {}
+for runtime, url in urls.items():
+    rows = {}
+    for name, (changes, message) in expected.items():
+        r = requests.post(url + '/v4/oauth/token', data={**base, **changes},
+                          headers={'Accept': 'application/json', 'Origin': origin}, timeout=30)
+        body = {'error': True, 'message': message}
+        assert r.status_code == 500 and r.json() == body, (runtime, name, r.status_code)
+        rows[name] = {'status': r.status_code, 'body': body,
+                      'headers': {header: r.headers.get(header) for header in oauth_headers}}
+    errors[runtime] = rows
+assert errors['74'] == errors['13'], 'Status, corpo ou cabeçalhos OAuth divergentes.'
+out['erros_oauth'] = errors
 args.saida.parent.mkdir(parents=True,exist_ok=True)
 args.saida.write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8')
-print('4 combinacoes emissor/validador: protegida e clientCredential HTTP 200, logout 200, revogacao rejeitada em ambos; quatro erros OAuth equivalentes com CORS.')
+print('4 combinacoes emissor/validador: protegida e clientCredential HTTP 200, logout 200, revogacao rejeitada em ambos; client_credentials HTTP 200 nos dois runtimes; quatro erros OAuth equivalentes com cabeçalhos.')

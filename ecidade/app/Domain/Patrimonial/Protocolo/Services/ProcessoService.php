@@ -32,7 +32,7 @@ use App\Domain\Configuracao\Helpers\StorageHelper;
 use ECidade\Patrimonial\Protocolo\Repositorio\TransferenciaRepositorio;
 use ECidade\Patrimonial\Protocolo\Servicos\AndamentoProcessoService;
 use Exception;
-use Illuminate\Pagination\LengthAwarePaginator;
+use App\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use \processoProtocolo;

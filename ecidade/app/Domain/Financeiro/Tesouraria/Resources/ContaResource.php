@@ -49,9 +49,9 @@ class ContaResource
         return (object)[
             "conta" => $conta->k13_conta,
             "nome" => $conta->k13_descr,
-            "saldoImplantacao" => $conta->k13_saldo,
+            "saldoImplantacao" => $conta->k13_saldo === null ? null : (string) $conta->k13_saldo,
             "identificacao" => $conta->k13_ident,
-            "valorAtual" => $conta->k13_vlratu,
+            "valorAtual" => $conta->k13_vlratu === null ? null : (string) $conta->k13_vlratu,
             "dataAtualizacao" => $conta->k13_datvlr,
             "dataLimite" => $conta->k13_limite, // se informado, desativa a conta da data para frente
             "dataImplantacao" => $conta->k13_dtimplantacao,

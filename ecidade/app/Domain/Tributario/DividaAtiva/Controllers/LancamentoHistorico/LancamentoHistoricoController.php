@@ -116,6 +116,10 @@ class LancamentoHistoricoController extends Controller
             'data' => 'string'
         ]);
 
+        if (!$request->has('dividas')) {
+            throw new \InvalidArgumentException('Informe a lista de dívidas.');
+        }
+
         try {
             $dadosHistorico = SaveHistoricoDTO::fromArray($request->all());
             $service->saveHistorico($dadosHistorico);

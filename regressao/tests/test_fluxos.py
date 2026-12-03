@@ -436,3 +436,17 @@ def test_gravar_aceita_quando_todos_os_passos_vieram_do_7_4(gravacao, tmp_path, 
     monkeypatch.setattr(fluxos, "executa_fluxos", lambda proxy, ids, versoes: [so74])
     assert fluxos.grava_fluxos(tmp_path / "s", "http://proxy") == 0
     assert gravacao == [["nav"]]
+
+
+def test_baseline_antiga_com_data_hidden_tem_o_hash_recalculado_do_dom_mascarado():
+    """O hash gravado antes da mascara e o do DOM sem mascara: se nao for recalculado, o passo diverge sozinho."""
+    bruto = '<input name="z01_cadast_dia" type="hidden" id="z01_cadast_dia" value="18" size="2"><p>x</p>'
+    baseline = {"passos": [{"nome": "p", "dom": bruto, "dom_sha256": fluxos.sha(bruto), "dom_truncado": False}]}
+    p = fluxos._mascara_datas_hidden(baseline)["passos"][0]
+    assert p["dom_sha256"] == fluxos.sha(p["dom"]) and 'value="N"' in p["dom"]
+    # truncado: o hash cobre texto que nao esta guardado; nao se mexe nele
+    baseline["passos"][0]["dom_truncado"] = True
+    assert fluxos._mascara_datas_hidden(baseline)["passos"][0]["dom_sha256"] == fluxos.sha(bruto)
+    # sem campo de data: nada muda
+    sem = {"passos": [{"nome": "p", "dom": "<p>x</p>", "dom_sha256": "abc", "dom_truncado": False}]}
+    assert fluxos._mascara_datas_hidden(sem)["passos"][0]["dom_sha256"] == "abc"
