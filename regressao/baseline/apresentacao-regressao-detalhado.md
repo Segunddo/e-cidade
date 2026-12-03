@@ -31,23 +31,27 @@ Regra de leitura de tudo abaixo: **"igual" quer dizer igual ao 7.4 nos casos exe
 
 ### Slide 2: Resultados (do início ao final)
 
-**Início = primeira rodada completa (30/11; Laravel: primeira medição com o Laravel 13, 01/12). Final = última rodada (03/12).**
+**Início = 18/11, primeira rodada completa contra o 7.4 com o código ainda sem migrar (o trabalho começou em 14/11, primeiro commit às 18h). Final = 03/12 (última rodada, base do PR #117).**
 
-| O que foi medido | Início | Final |
+| O que foi medido | Início (18/11) | Final (03/12) |
 |---|---|---|
-| Telas PHP com divergência | **171** | **4** |
-| Telas PHP idênticas ao 7.4 | 12.041 (92,4%) | **12.201** (93,6%) de 13.036 |
-| Divergências PHP no total (telas, classes, sintaxe) | 183 | **4** |
-| API Laravel idêntica ao 7.4 | 700 de 992 | **716** de 992 |
-| API Laravel com divergência | 196 | **35** |
+| Divergências PHP no total | **9.205** | **4** |
+| Telas com divergência | 6.598 de 13.036 (50,6%) | **4** |
+| Classes com divergência | 2.532 de 2.629 | **0** |
+| POSTs reais com divergência (SQL de escrita) | 35 de 48 | **0** |
+| Relatórios (PDF/CSV) com divergência | 36 de 37 | **0** |
+| Arquivos que não compilam só no 8.5 | 4 | **0** (em 36.685 arquivos) |
 | Fluxos de navegador completos | 31 de 32 | **32 de 32** |
-| Duração de uma rodada completa | 4h55 | **2h09** |
+| API Laravel 13 idêntica ao 7.4 | não medida (alvo ainda não existia; primeira medição em 01/12: 700 de 992) | **716** de 992 (35 divergentes) |
+| Duração de uma rodada completa | 5h26 | **2h09** |
 
-**Por área (telas PHP com divergência, início → final):** tributário 109 → 1; saúde 34 → 0; configuração 18 → 0; recursos humanos 7 → 1; patrimonial 2 → 1; assistência social 1 → 1; educação, financeiro, gestor e integrações já estavam sem divergência.
+**Por área (telas PHP com divergência, 30/11 → 03/12):** tributário 109 → 1; saúde 34 → 0; configuração 18 → 0; recursos humanos 7 → 1; patrimonial 2 → 1; assistência social 1 → 1; educação, financeiro, gestor e integrações já estavam sem divergência na primeira rodada por área.
 
 **Por área (API Laravel com divergência, 01/12 → 03/12):** financeiro 60 → 0; educação 40 → 1; patrimonial 45 → 30; recursos humanos 15 → 0; tributário 10 → 1; configuração 5 → 0; OAuth/Passport 8 → 0.
 
 **O que ainda não está provado:** 893 casos PHP e 241 Laravel não foram exercitados (INCONCLUSIVO), e 10 telas travam no 7.4 quando não recebem arquivo de entrada.
+
+**Escala do trabalho:** 19 dias (14/11 a 03/12), cerca de 270 commits, 4 sessões de trabalho com o Claude, 856 testes automatizados da própria suíte.
 
 ### Slide 3: Aprendizados
 
