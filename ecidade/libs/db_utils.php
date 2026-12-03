@@ -266,10 +266,9 @@ class db_utils
      */
     static function isUTF8($sString)
     {
-        if (mb_detect_encoding($sString . 'x', 'UTF-8, ISO-8859-1') == 'UTF-8') {
-            return true;
-        }
-        return false;
+        // PHP 8.1+: o mb_detect_encoding sem modo estrito mudou (texto UTF-8 com U+FFFD sai ISO-8859-1);
+        // o mb_check_encoding da a resposta do 7.4 nos dois runtimes.
+        return mb_check_encoding($sString . 'x', 'UTF-8');
     }
 
     /**
@@ -279,10 +278,7 @@ class db_utils
      */
     static function isLATIN1($sString)
     {
-        if (mb_detect_encoding($sString . 'x', 'UTF-8, ISO-8859-1') == 'ISO-8859-1') {
-            return true;
-        }
-        return false;
+        return !mb_check_encoding($sString . 'x', 'UTF-8');
     }
 
     /**
