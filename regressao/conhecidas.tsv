@@ -4,3 +4,7 @@
 # Bateria Laravel (regressao/laravel/bateria.py): ids de caso como escritos: rota:<METHOD>:<uri>, auth-..., escrita-...
 # (ex.: rota:GET:/v4/api/xyz); laravel:boot/laravel:baseline etc. sao erros de ambiente e nao entram aqui.
 # So entra divergencia PREEXISTENTE com prova (rodada na baseline antes da migracao); decisao do usuario.
+tela:pes2_osocontramatricial002.php	imprime $_SERVER e o ambiente (porta, versao do Apache, variaveis DB*): difere entre runtimes por construcao (7.4 x 7.4 tambem difere); explicado na #84 e confirmado no reteste de 02/12 (3/3 DIVERGE, 4195-4196 B x 4150-4151 B)
+tela:con3_usuonline002.php	lista os usuarios online, que mudam de uma chamada para outra; instavel (reteste de 02/12: 1 DIVERGE e 2 IDENTICO em 3 passadas isoladas)
+tela:orc2_receitasDespesasPrevidenciariasServidores002.php	a hora vai dentro do PDF comprimido (explicacao da equipe, area-saude.md); no reteste de 02/12 divergiu 3/3, com diferenca de 0 a 1 byte, entao NAO ficou identica em repeticoes isoladas
+tela:soc2_declaracaoinss002.php	ambiente, nao codigo: o 7.4 e o 8.5 tem ferramentas diferentes para converter em PDF (falta `file` no 7.4; `soffice` ainda nao esta na imagem 8.5 da regressao); 3/3 DIVERGE no reteste de 02/12
