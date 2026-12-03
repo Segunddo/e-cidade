@@ -999,9 +999,8 @@
   ],
   "n_casos": 992,
   "novos_gravados": [
-    "rota:GET:/v4/api/patrimonial/contratos/acordo/buscar-configuracoes",
-    "rota:POST:/v4/api/educacao/escola/transposicao/relatorio-inscritos"
+    "rota:POST:/v4/api/tributario/divida-ativa/lancamento-historico/dividas"
   ],
-  "novos_gravados_no_commit": "d05818582",
-  "removidos_no_commit": "d05818582"
+  "novos_gravados_no_commit": "c842983ec",
+  "removidos_no_commit": "c842983ec"
 }
