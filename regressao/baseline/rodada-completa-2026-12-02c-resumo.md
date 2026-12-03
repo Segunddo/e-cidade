@@ -35,3 +35,12 @@ das telas que penduram (`TELAS_PENDURAM`, 12 telas rodando por ultimo e sozinhas
 
 `soc2_declaracaoinss002` (ambiente: `file`/`soffice`), `con4_dbProcesso.RPC` (200 no 7.4, 500 no 8.5), `orc2_receitasDespesasPrevidenciariasServidores002`, `pes2_osocontramatricial002`,
 `lic1_trocpcorcamtroca001` e `con3_usuonline002` (mesmo tamanho nos dois lados, 3.334 B, hash diferente; IDENTICO em reteste isolado de 12:46: tela de usuarios online, instavel).
+
+## Medicao com entrada valida (fixture ficticia do Censo, 02/12 pos-rodada)
+
+`regressao/php/fixtures/gera_censo_ficticio.py` gera um arquivo de exportacao do Censo com dados inventados e `mede_entrada_valida.py` chama 14 vezes as telas
+`edu4_verifexportcenso002/003` (registros 00, 10, 20, 21, 30, 81) e as de importar/atualizar/exportar do Censo com esse arquivo, no 7.4 e no 8.5.
+Resultado: **as 14 chamadas respondem 200 na hora (0 s) nos dois lados, com o mesmo tamanho**. Em 11 o corpo normalizado e identico; em 3 (`edu4_importarcodigoinep002`,
+`edu4_importarmatriculainep002`, `edu4_atualizacadastrocenso_2009_002`) a primeira passada deu hash diferente por algo que muda no tempo; repetidas byte a byte, 0 bytes diferentes.
+Isso confirma, para entrada valida, o que o #97 afirma (mesmo resultado que o 7.4). Sem arquivo (caminho invalido) as mesmas telas seguem penduradas no 7.4, como acima.
+Nao coberto: `con4_gerenciadortarefas002` e `rec2_espelhoponto002` (outro tipo de entrada).
