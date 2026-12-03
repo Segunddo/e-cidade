@@ -29,22 +29,25 @@ Regra de leitura de tudo abaixo: **"igual" quer dizer igual ao 7.4 nos casos exe
 
 **O que não ficou coberto:** 893 casos PHP e 127 Laravel INCONCLUSIVOS (não exercitados); telas que precisam de arquivo de entrada ou serviço externo (Pix do BB, `iss4_siss002`); rotas com parâmetro de caminho (`{id}`) e verbos destrutivos, por segurança; 465 das 1.434 rotas sem caso; só 32 fluxos de navegador; **a bateria PHP só detecta diferença entre 7.4 e 8.5, não erro comum aos dois**; desempenho, carga, segurança e migração de dados não foram testados.
 
-### Slide 2: Resultados (do início da migração até hoje)
+### Slide 2: Resultados (do início ao final)
 
-| | 27/11 | 30/11 | 01/12 18:50 | 02/12 22:26 |
-|---|---|---|---|---|
-| Telas PHP DIVERGE | 383 | 171 | 12 | **5** |
-| Telas PHP IDENTICO | — | 12.041 | 12.192 | **12.198** de 13.036 |
-| PHP total IDENTICO | — | — | — | **51.525** de 52.435 (98,3%) |
-| Laravel IDENTICO / DIVERGE | — | alvo fora do ar | 700 / 196 | **716 / 149** de 992 |
-| Fluxos de navegador | — | 31 de 32 | 30 de 32 | **32 de 32** |
-| Duração da rodada | — | 4h55 | ~1h52 | **2h09** |
+**Início = primeira rodada completa (30/11; Laravel: primeira medição com o Laravel 13, 01/12). Final = última rodada (03/12).**
 
-**Por área (telas PHP, IDENTICO/DIVERGE: 30/11 → 02/12):** tributário 5.463/109 → 5.563/2; saúde 1.405/34 → 1.438/0; configuração 187/18 → 205/0; recursos humanos 1.349/7 → 1.355/1; patrimonial 1.964/2 → 1.965/1; educação 1.423/0 → 1.422/0; assistência social 83/1 → 83/1; financeiro, gestor e integrações sem divergência.
+| O que foi medido | Início | Final |
+|---|---|---|
+| Telas PHP com divergência | **171** | **4** |
+| Telas PHP idênticas ao 7.4 | 12.041 (92,4%) | **12.201** (93,6%) de 13.036 |
+| Divergências PHP no total (telas, classes, sintaxe) | 183 | **4** |
+| API Laravel idêntica ao 7.4 | 700 de 992 | **716** de 992 |
+| API Laravel com divergência | 196 | **35** |
+| Fluxos de navegador completos | 31 de 32 | **32 de 32** |
+| Duração de uma rodada completa | 4h55 | **2h09** |
 
-**Laravel por área (01/12 → 02/12, DIVERGE):** financeiro 60 → 53; educação 40 → 31; patrimonial 45 → 41; tributário 10 → 2; recursos humanos 15 → 13; configuração 5 → 2; OAuth 8 → 0.
+**Por área (telas PHP com divergência, início → final):** tributário 109 → 1; saúde 34 → 0; configuração 18 → 0; recursos humanos 7 → 1; patrimonial 2 → 1; assistência social 1 → 1; educação, financeiro, gestor e integrações já estavam sem divergência.
 
-Nenhum caso IDENTICO piorou nas rodadas de 02/12. Restam 5 divergências PHP (4 já explicadas) e 149 no Laravel (maioria texto de erro do PHP 8, Guzzle/cURL e `Class not found`).
+**Por área (API Laravel com divergência, 01/12 → 03/12):** financeiro 60 → 0; educação 40 → 1; patrimonial 45 → 30; recursos humanos 15 → 0; tributário 10 → 1; configuração 5 → 0; OAuth/Passport 8 → 0.
+
+**O que ainda não está provado:** 893 casos PHP e 241 Laravel não foram exercitados (INCONCLUSIVO), e 10 telas travam no 7.4 quando não recebem arquivo de entrada.
 
 ### Slide 3: Aprendizados
 
