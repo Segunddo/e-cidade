@@ -186,3 +186,19 @@ O que foi igualado:
 - **Mensagem de SQL.** O `QueryException` volta ao formato `(SQL: ...)`, sem `Connection/Host/Port/Database`. Resolveu 16 rotas.
 
 O que continua diferente no 8.5: 147 casos só de texto. São 108 mensagens de erro do PHP 8 (`Undefined index` → `Undefined array key` e similares), 31 do Guzzle, 5 de aspas no `Class not found` e 3 da saída do console. Em todos, o status é o mesmo e os dois lados falham com a entrada vazia da sonda. Exigir texto igual nesses casos é decisão da equipe. Sobra também um caso de acentuação na mensagem de erro do `pg_query` em `siconfi-recursos-2022`, ainda sem correção.
+
+#### Texto dos erros e codificação (PHP8-116 e PHP8-117)
+
+A equipe decidiu igualar também o texto. Com o PHP8-116 (texto de erro do PHP 7.4 nas respostas JSON do 8.5) e o PHP8-117 (`db_utils::isUTF8`/`isLATIN1` com `mb_check_encoding`), a bateria de 992 casos ficou assim:
+
+| Alvo | IDENTICO | DIVERGE | INCONCLUSIVO |
+| --- | ---: | ---: | ---: |
+| 8.5 | 716 | 34 | 242 |
+| 7.4 (contra a própria gravação) | 719 | 0 | 273 |
+
+A gravação do POST de histórico da dívida foi refeita no 7.4 com `caso remove` e `bateria gravar --apenas-novos`, porque o #113 mudou a mensagem nos dois runtimes.
+
+O que sobra no 8.5:
+
+- **31 Guzzle.** As URLs do PNCP e do OAuth interno não estão configuradas no laboratório. O Guzzle 6 (7.4) tenta a requisição e devolve `cURL error 6: Could not resolve host`. O Guzzle 7 (8.5) recusa antes, com `URI must include a scheme and host`, e a mensagem não traz a URL para reconstruir o texto do 7.4. Com a URL configurada, os dois runtimes fazem a mesma chamada.
+- **3 console.** A saída de `artisan list`, `env` e `migrate:status` é a do Laravel 13.
