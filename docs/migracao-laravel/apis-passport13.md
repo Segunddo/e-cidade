@@ -164,3 +164,25 @@ regressao/.venv/bin/python ferramentas/laravel-compatibilidade/prova-tokens-cruz
 ```
 
 A prova compara acesso e revogação de tokens de usuário nos dois sentidos. Também emite Bearer pelo grant `client_credentials` e confirma HTTP 200 na consulta protegida de CID do Ambulatorial nos dois runtimes. Os quatro cenários de erro comparam status, JSON e cabeçalhos de CORS, cache e autenticação. O relatório guarda os resultados e os erros esperados, sem os tokens ou segredos utilizados no teste.
+
+### Paridade das respostas do Laravel 13 com o Laravel 8 (PHP8-112 e PHP8-113)
+
+Medido no laboratório `e74` com o dump oficial (sha256 `97251574…0fad`): bateria Laravel de 992 casos contra a gravação de referência do 7.4. Base `e4ff39b7d` mais os PRs #109 a #113 e #115.
+
+| Alvo | IDENTICO | DIVERGE | INCONCLUSIVO |
+| --- | ---: | ---: | ---: |
+| 8.5, só os PRs | 705 | 185 | 102 |
+| 8.5, com PHP8-112 e PHP8-113 | 716 | 149 | 127 |
+| 7.4, com PHP8-112 e PHP8-113 (contra a própria gravação) | 719 | 1 | 272 |
+
+O único DIVERGE do 7.4 é o POST de histórico da dívida sem a lista: o #113 trocou a mensagem nos dois runtimes, e a gravação é anterior a ele. Os INCONCLUSIVO que sobem no 8.5 são casos que passaram a responder igual ao 7.4 com HTTP 500. A bateria não aprova 5xx nos dois lados.
+
+O que foi igualado:
+
+- **Rotas OAuth do navegador (PHP8-112).** O Passport 13 só registra tokens, clients, scopes e personal-access-tokens com `Passport::$registersJsonApiRoutes`. O `GET /authorize` precisa do `authorizationView` e voltou com `web,auth`. As 14 rotas respondem como no 7.4: 500 `Unauthenticated.`, com o mesmo `Cache-Control`.
+- **Paginação.** O Laravel 11+ acrescenta `page` a cada item de `links`. `App\Pagination\LengthAwarePaginator` tira a chave; ele está ligado no container e nos 4 `new LengthAwarePaginator`. Resolveu 8 rotas.
+- **Validação.** A mensagem da `ValidationException` volta a ser sempre `The given data was invalid.`, também nas rotas fora de `v4/api/*` e nos controllers que devolvem `getMessage()`. Resolveu 3 rotas, inclusive o texto com acento duplicado do EFD-Reinf.
+- **Floats.** No PHP 8.4+, o `pdo_pgsql` traz `float4`/`float8` como `float`; no 7.4 vinham como texto. São 1.331 colunas em 583 tabelas. `App\Database\PostgresConnection` devolve o texto do Postgres. Em 6.031 valores conferidos contra o 7.4, a saída é igual até ~1e19; acima disso o Postgres às vezes usa 17 dígitos. Cobre o `tx_banc` do e-Social, que o #109 não alcançava.
+- **Mensagem de SQL.** O `QueryException` volta ao formato `(SQL: ...)`, sem `Connection/Host/Port/Database`. Resolveu 16 rotas.
+
+O que continua diferente no 8.5: 147 casos só de texto. São 108 mensagens de erro do PHP 8 (`Undefined index` → `Undefined array key` e similares), 31 do Guzzle, 5 de aspas no `Class not found` e 3 da saída do console. Em todos, o status é o mesmo e os dois lados falham com a entrada vazia da sonda. Exigir texto igual nesses casos é decisão da equipe. Sobra também um caso de acentuação na mensagem de erro do `pg_query` em `siconfi-recursos-2022`, ainda sem correção.
